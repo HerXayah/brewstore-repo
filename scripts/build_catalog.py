@@ -104,7 +104,6 @@ def request_json(url: str, *, api: bool = True) -> Any:
 
 
 def normalized_version(tag: str) -> str:
-    """Keep in sync with scripts/update_manifests.py."""
     for prefix in ("switch2-v", "switch2-"):
         if tag.lower().startswith(prefix):
             return tag[len(prefix):]

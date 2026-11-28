@@ -16,10 +16,10 @@ Common optional fields:
 | `title`, `author`, `description`, `icon` | Shop card metadata. `icon` must be HTTPS. |
 | `version` | Displayed/installed-version hint; the build replaces it with the resolved release version. |
 | `release` | `latest` (default) auto-updates; any other value pins that tag. |
-| `asset` | Concrete legacy asset name; `update_manifests.py` keeps this current. |
-| `assetTemplate` | Template used by the new build/update path: `{release_tag}`, `{tag}`, `{version}`. |
-| `stripPrefix` | Concrete legacy archive prefix; `update_manifests.py` keeps this current. |
-| `stripPrefixTemplate` | Template for the archive prefix; also supports `{asset}` and `{asset_stem}`. |
+| `asset` | Static asset filename or suffix hint (also supports templates). |
+| `assetTemplate` | Asset filename template preferred over `asset`: `{release_tag}`, `{tag}`, `{version}`. |
+| `stripPrefix` | Static archive prefix to strip (also supports templates). |
+| `stripPrefixTemplate` | Archive prefix template preferred over `stripPrefix`; also supports `{asset}` and `{asset_stem}`. |
 | `target` | Fixed install path. Omit to use the user's Default install path. |
 | `marker` | File that proves the package is installed. |
 | `sha256` | Source hint only; `catalog.json` receives the resolved hash. |
@@ -32,19 +32,15 @@ Common optional fields:
 
 ### Templates
 
-Use templates in separate fields, keeping the concrete fields for legacy
-clients:
+Use template fields for asset names or archive prefixes that change per release:
 
 ```json
-"asset": "OpenRAC-Switch2-v0.2.zip",
 "assetTemplate": "{release_tag}.zip",
-"stripPrefix": "OpenRAC-Switch2-v0.2/bundle/",
 "stripPrefixTemplate": "{asset_stem}/bundle/"
 ```
 
-`build_catalog.py` prefers the template fields. `update_manifests.py` expands
-them and rewrites the concrete `asset` / `stripPrefix` so old Brewstore builds
-that read the legacy fields continue to work.
+`build_catalog.py` prefers `assetTemplate` / `stripPrefixTemplate` over `asset`
+/ `stripPrefix`.
 
 `release_tag` is the upstream tag (`v1.2.3`), `asset` is the resolved asset
 filename and `asset_stem` is that filename without its final extension.
@@ -55,9 +51,9 @@ filename and `asset_stem` is that filename without its final extension.
 matching asset.
 
 `release: v1.2.3` pins that tag. Pinned packages do **not** auto-update in
-`update_manifests.py` or `build_catalog.py`; a daily bump workflow proposes a
-PR when a newer stable release exists. Merging that PR is the approval step.
-Pinned packages only update when that bump PR is merged.
+`build_catalog.py`; the scheduled bump workflow proposes a PR when a newer
+stable release exists. Merging that PR is the approval step. Pinned packages
+only update when that bump PR is merged.
 
 ## Client limits
 
@@ -82,8 +78,7 @@ The generator enforces the same limits as the client:
 | `marker` | `sdmc:/...`, not root, 511 chars |
 | `stripPrefix` | relative, no `..`, 127 chars |
 
-Catalogue files are capped at 1 MiB by the client. Legacy manifests keep the
-256 KiB cap.
+Catalogue files are capped at 1 MiB by the client.
 
 ## Sensitive targets
 
@@ -143,6 +138,3 @@ catalogue builds do **not** use `--strict`; pull requests do.
 A package is installable only when it has `download_url`, a valid `sha256` and
 `release_tag`. `count` must equal the number of package entries. Output is
 sorted by case-insensitive `name`.
-
-Legacy clients still use `packages.json` and the per-package include layout; it
-is intentionally kept unchanged.

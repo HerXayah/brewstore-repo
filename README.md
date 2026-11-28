@@ -4,19 +4,18 @@ Catalogue for [brewstore](https://github.com/HerXayah/brewstore).
 
 ```text
 packages/<name>/manifest.json   one source package per file
-packages.json                   legacy include index
 catalog.json                    generated client catalogue
 scripts/                        generators and maintenance tools
 docs/CATALOG.md                 field, template and limit reference
 ```
 
-New Brewstore clients read `catalog.json`. It is generated from the source
-manifests and contains the resolved release tag, asset name, download URL,
-SHA-256 and optional size for every package. Clients do not call the GitHub API
-to resolve catalogue releases.
+Brewstore reads `catalog.json`. It is generated automatically from the source
+manifests in `packages/<name>/manifest.json` and contains the resolved release
+tag, asset name, download URL, SHA-256 and optional size for every package.
+Clients do not call the GitHub API to resolve catalogue releases.
 
-`packages.json` and the per-package manifests are kept for older Brewstore
-clients. Do not edit `catalog.json` by hand.
+Do not edit or commit `catalog.json` by hand — the workflow regenerates it
+automatically after merge.
 
 ## Adding a package
 
@@ -41,17 +40,17 @@ one entry:
 }
 ```
 
-Required fields are `name` and `url`. Then add the same path to the
-`packages.json` include list and run:
+Required fields are `name` and `url`. Validate your manifest locally before
+opening a PR:
 
 ```bash
 python3 scripts/build_catalog.py --validate-only
-python3 scripts/build_catalog.py
 ```
 
-The scheduled `.github/workflows/catalog.yml` workflow refreshes `version`,
-`sha256`, `published` and `catalog.json` every eight hours, and on manifest
-changes to `main`.
+Only commit your `packages/<name>/manifest.json` file in your PR. Do **not**
+commit `catalog.json` — the `.github/workflows/catalog.yml` workflow validates
+your PR automatically and regenerates `catalog.json` once merged to `main` (and
+on an eight-hour schedule).
 
 ## Release metadata
 
@@ -68,17 +67,15 @@ The source manifest provides hints; `catalog.json` receives the resolved values:
 `published` is the release publication time in Unix seconds, used by the
 **Updated newest** sort.
 
-Use the separate template fields for values that follow the release:
+Use templates for asset names or archive prefixes that follow the release:
 
 ```json
-"asset": "OpenRAC-Switch2-v0.2.zip",
 "assetTemplate": "{release_tag}.zip",
-"stripPrefix": "OpenRAC-Switch2-v0.2/bundle/",
 "stripPrefixTemplate": "{asset_stem}/bundle/"
 ```
 
-The build prefers templates. `update_manifests.py` expands them back into the
-concrete `asset` and `stripPrefix` fields so legacy clients keep working.
+`build_catalog.py` prefers `assetTemplate` / `stripPrefixTemplate` when present
+and falls back to `asset` / `stripPrefix`.
 
 `release: latest` follows the newest stable release with a matching asset. A
 pinned value such as `"release": "v1.2.3"` only changes when a bump PR is
