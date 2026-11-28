@@ -5,15 +5,15 @@
       "title": "hbmenu",
       "author": "HerXayah / nx-hbmenu",
       "description": "Custom homebrew menu for kaiHEN.",
-      "version": "1.2",
-      "url": "https://github.com/HerXayah/brewstore-repo",
+      "version": "build-e8a265b",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu",
       "release": "latest",
       "asset": "hbmenu.nro",
       "target": "sdmc:/",
       "marker": "sdmc:/hbmenu.nro",
       "shortcut": false,
-      "sha256": "53e3a3c630cdfcd4ea96e756ff4a3076af59cfeef7ae47e876c34ad555430342",
-      "published": 1795171718,
+      "sha256": "5e82f3c82b63f02ee70e562d795a14de447c45021621fe20274ff5790f284506",
+      "published": 1795883919,
       "allowUnsafeTarget": true
     }
   ]

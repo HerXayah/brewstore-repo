@@ -107,6 +107,12 @@ def normalized_version(tag: str) -> str:
     for prefix in ("switch2-v", "switch2-"):
         if tag.lower().startswith(prefix):
             return tag[len(prefix):]
+    # Per-commit release tags use the full 40-character SHA, which exceeds the
+    # catalogue's 31-character version limit. Keep the short SHA the client can
+    # display; release_tag still carries the full tag used to fetch the asset.
+    build_tag = re.fullmatch(r"build-([0-9a-f]{40})", tag, re.IGNORECASE)
+    if build_tag:
+        return f"build-{build_tag.group(1)[:7]}"
     return tag
 
 

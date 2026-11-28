@@ -121,6 +121,17 @@ class ReleaseSelectionTests(Base):
         self.assertEqual(tag, "v1")
         self.assertIn("newest release has no matching asset", note)
 
+    def test_commit_release_tag_normalized_to_short_version(self):
+        tag = "build-" + "a" * 40
+        _, _, resolved_tag, version, _ = catalog.choose_release(
+            "github", [release(tag)], package()
+        )
+        self.assertEqual(resolved_tag, tag)
+        self.assertEqual(version, "build-" + "a" * 7)
+        catalog.validate_resolved_package(
+            catalog_entry(release_tag=resolved_tag, version=version)
+        )
+
     def test_template_fields_preferred(self):
         self.assertEqual(
             catalog.candidate_asset_hint(
