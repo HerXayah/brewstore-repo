@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 87,
+  "count": 90,
   "packages": [
     {
       "name": "90dns-tester",
@@ -36,13 +36,13 @@
       "title": "Chiaki-ng/Akira",
       "author": "xlanor, streetpea, kkwong, and others",
       "description": "Chiaki-ng remote streaming client.",
-      "version": "v1.0.4",
+      "version": "v1.0.5",
       "url": "https://github.com/chiaki-ng/akira-ounce",
-      "sha256": "e0df5b221465c8879f78ec2e087a6d9d41a3cfee5edd382d36a982985990c199",
-      "published": 1795823574,
-      "release_tag": "v1.0.4",
+      "sha256": "3f7f27ffc6e86bda0fb11e8579710f1bbf016e8198681904d832794778a7625c",
+      "published": 1795866458,
+      "release_tag": "v1.0.5",
       "asset": "akira.nro",
-      "download_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.0.4/akira.nro",
+      "download_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.0.5/akira.nro",
       "size": 23195068
     },
     {
@@ -108,6 +108,23 @@
       "release_tag": "1.3.1",
       "download_url": "https://github.com/HerXayah/brewstore/releases/download/1.3.1/brewstore.nro",
       "size": 967718
+    },
+    {
+      "name": "ButtonBreakSwitch2",
+      "title": "ButtonBreakSwitch 2",
+      "author": "StrongEnough",
+      "description": "Button Break for Switch 2. A port of the ButtonBreakSwitch homebrew app.",
+      "url": "https://github.com/StrongEnough295/ButtonBreakSwitch2",
+      "icon": "https://raw.githubusercontent.com/StrongEnough295/ButtonBreakSwitch2/refs/heads/main/icon.jpg",
+      "asset": "ButtonBreakSwitch2.nro",
+      "target": "sdmc:/switch/ButtonBreakSwitch2",
+      "marker": "sdmc:/switch/ButtonBreakSwitch2/ButtonBreakSwitch2.nro",
+      "release_tag": "v0.8",
+      "version": "v0.8",
+      "download_url": "https://github.com/StrongEnough295/ButtonBreakSwitch2/releases/download/v0.8/ButtonBreakSwitch2.nro",
+      "sha256": "1ba157f31e2975a385858ab738a25238b171aab1462dea316086530e73b00ef6",
+      "size": 521732,
+      "published": 1795745266
     },
     {
       "name": "cemu",
@@ -316,17 +333,17 @@
       "title": "hbmenu",
       "author": "HerXayah / nx-hbmenu",
       "description": "Custom homebrew menu for kaiHEN.",
-      "version": "1.2",
-      "url": "https://github.com/HerXayah/brewstore-repo",
+      "version": "build-e8a265b",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu",
       "asset": "hbmenu.nro",
       "target": "sdmc:/",
       "marker": "sdmc:/hbmenu.nro",
       "shortcut": false,
-      "sha256": "53e3a3c630cdfcd4ea96e756ff4a3076af59cfeef7ae47e876c34ad555430342",
-      "published": 1795171718,
-      "release_tag": "1.2",
-      "download_url": "https://github.com/HerXayah/brewstore-repo/releases/download/1.2/hbmenu.nro",
-      "size": 11804538
+      "sha256": "5e82f3c82b63f02ee70e562d795a14de447c45021621fe20274ff5790f284506",
+      "published": 1795883919,
+      "release_tag": "build-e8a265b92d0056e5f8e278af3f35952d0726477d",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu/releases/download/build-e8a265b92d0056e5f8e278af3f35952d0726477d/hbmenu.nro",
+      "size": 12271338
     },
     {
       "name": "internal-speakers",
@@ -498,6 +515,23 @@
       "size": 32743652
     },
     {
+      "name": "melonds-nx2",
+      "title": "melonDS NX2",
+      "author": "Clutch0011, melonDS team",
+      "description": "Nintendo DS/DSi emulator for Switch 2 (kaiHEN), a port of melonDS 1.1: JIT, OpenGL renderer up to 4x, save states shared with melonDS on PC, cheats, 8 interface languages.",
+      "icon": "https://raw.githubusercontent.com/Clutch0011/melonDS-NX2/main/res/switch2/icon.jpg",
+      "url": "https://github.com/Clutch0011/melonDS-NX2",
+      "asset": "melonDS-NX2.nro",
+      "target": "sdmc:/switch/melonDS-NX2",
+      "marker": "sdmc:/switch/melonDS-NX2/melonDS-NX2.nro",
+      "release_tag": "v1.0-beta",
+      "version": "v1.0-beta",
+      "download_url": "https://github.com/Clutch0011/melonDS-NX2/releases/download/v1.0-beta/melonDS-NX2.nro",
+      "sha256": "15dec1c3d0e760b8ac0d7b4b883c7987e78a85465dedaf821ccaa7c99402b81d",
+      "size": 20903462,
+      "published": 1795796607
+    },
+    {
       "name": "melonds-switch2",
       "title": "melonDS",
       "author": "ac1dburnz, Hydr8gon",
@@ -624,6 +658,23 @@
       "release_tag": "v1.2.0",
       "download_url": "https://github.com/onijuiku-rgb/NS2-FWFTP/releases/download/v1.2.0/ns2-fwftp.nro",
       "size": 425086
+    },
+    {
+      "name": "nup-loader",
+      "title": "NUP Loader",
+      "author": "Doofenshmirtz-Homebrew-Incorporated",
+      "description": "Standalone backup loader for kaiHEN. Needs our kaiHEN and hbmenu builds plus a donor game.",
+      "version": "build-df7a5ff",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader",
+      "asset": "nup-loader.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/kaihen/plugins/nupvfs.nso",
+      "shortcut": false,
+      "sha256": "35797e8753ca937314319efa8f8f2aefb18f82c009d88340de78e151c01cd29a",
+      "published": 1795884540,
+      "release_tag": "build-df7a5ff27337e1cdaae84884605c838249ecb12a",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader/releases/download/build-df7a5ff27337e1cdaae84884605c838249ecb12a/nup-loader.zip",
+      "size": 669662
     },
     {
       "name": "nx-torrent-player",
@@ -896,16 +947,16 @@
       "author": "Prlxd",
       "description": "Phantasy Star Portable 2 Infinity native port. Requires your own English-patched ISO and PSP fonts.",
       "icon": "https://raw.githubusercontent.com/Prlxd/psp2i-switch2-port/main/docs/screenshot.jpg",
-      "version": "v0.9.1",
+      "version": "v0.9.4",
       "url": "https://github.com/Prlxd/psp2i-switch2-port",
       "asset": "psp2i.nro",
       "target": "sdmc:/switch/psp2i",
       "marker": "sdmc:/switch/psp2i/psp2i.nro",
-      "sha256": "f8a9b2fb928a5fbe2ac50af7a8c239ce0fd2df316424b85cfde78592e397baaa",
-      "published": 1795094361,
-      "release_tag": "v0.9.1",
-      "download_url": "https://github.com/Prlxd/psp2i-switch2-port/releases/download/v0.9.1/psp2i.nro",
-      "size": 100129520
+      "sha256": "1404aeb9f16e25deacdafc2bab329c6e2eba394da917c77df8f6dfd894d8c04c",
+      "published": 1795882207,
+      "release_tag": "v0.9.4",
+      "download_url": "https://github.com/Prlxd/psp2i-switch2-port/releases/download/v0.9.4/psp2i.nro",
+      "size": 112237296
     },
     {
       "name": "punktfunk",
