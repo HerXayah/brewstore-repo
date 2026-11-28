@@ -13,7 +13,6 @@ on:
     paths:
       - "packages/**/manifest.json"
       - "scripts/build_catalog.py"
-      - "scripts/update_manifests.py"
       - "scripts/propose_bumps.py"
       - "tests/**"
       - ".github/workflows/catalog.yml"
@@ -68,10 +67,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Refresh manifests
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/update_manifests.py
       - name: Build catalogue
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -80,17 +75,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- packages catalog.json packages.json; then
+          if git diff --quiet -- catalog.json; then
             exit 0
           fi
-          git add packages catalog.json packages.json
-          git diff --cached --quiet || git commit -m "chore: update package manifests"
+          git add catalog.json
+          git diff --cached --quiet || git commit -m "chore: update catalog.json"
           git push
 
   propose-bumps:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: update
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,27 +102,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Propose bumps
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          set -u
+          set -euo pipefail
           git fetch origin main
-          mapfile -t names < <(python3 -c 'import json,pathlib; print("\n".join(p["name"] for f in pathlib.Path("packages").glob("*/manifest.json") for p in json.loads(f.read_text()).get("packages", []) if isinstance(p.get("name"), str) and str(p.get("release") or "latest").strip().lower() not in ("", "latest")))')
+          mapfile -t names < <(python3 -c 'import json,pathlib; names=[p["name"] for f in sorted(pathlib.Path("packages").glob("*/manifest.json")) for p in json.loads(f.read_text()).get("packages", []) if isinstance(p.get("name"), str) and str(p.get("release") or "latest").strip().lower() not in ("", "latest")]; print("\n".join(names), end="")')
           for name in "${names[@]}"; do
+            if [ -z "$name" ]; then
+              continue
+            fi
             git reset --hard origin/main
             git clean -fd
             python3 scripts/propose_bumps.py --only "$name" > /tmp/bump.json
             if [ ! -s /tmp/bump.json ]; then
               continue
             fi
-            read -r pkg old new asset sha url < <(python3 -c 'import json; d=json.load(open("/tmp/bump.json")); print(d["name"], d["old"], d["new"], d["asset"], d["sha256"], d["release_url"])')
+            IFS=$'\t' read -r pkg old new asset sha url < <(python3 -c 'import json; d=json.load(open("/tmp/bump.json")); print("\t".join([d["name"], d["old"], d["new"], d["asset"], d["sha256"], d["release_url"]]))')
             branch="bump/${pkg}-$(printf '%s' "$new" | tr '/' '-')"
-            if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-              echo "skip: branch $branch already exists"
-              continue
-            fi
-            if [ "$(gh pr list --head "$branch" --state all --json number --jq 'length')" != "0" ]; then
+            existing_prs=$(gh pr list --head "$branch" --state all --json number --jq 'length')
+            if [ "$existing_prs" != "0" ]; then
               echo "skip: PR for $branch already exists"
               continue
             fi
@@ -133,7 +131,7 @@ jobs:
             git commit -m "chore: bump $pkg to $new"
             python3 scripts/build_catalog.py --validate-only
             python3 scripts/build_catalog.py --strict --only "$pkg"
-            git push origin "$branch"
+            git push --force origin "$branch"
             cat > /tmp/bump-body.md <<EOF
           Pinned release bump for \`$pkg\`.
           
