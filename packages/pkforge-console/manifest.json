@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "pkforge-console",
+      "title": "PKForge Console",
+      "author": "silver115, sofianeelhor",
+      "description": "Pokémon save editor that opens the console's own saves and edits them in place, with no exporting: box browser, Pokémon editor with a legality check, Mystery Gifts, restore points and save backups. Saves to Legends: Z-A, Violet, Legends: Arceus and Let's Go Pikachu.",
+      "icon": "https://raw.githubusercontent.com/silver115/PKForge-Switch2/source/switch2/host/icon.jpg",
+      "url": "https://github.com/silver115/PKForge-Switch2",
+      "release": "latest",
+      "asset": "PKForge.nro",
+      "target": "sdmc:/switch",
+      "marker": "sdmc:/switch/PKForge.nro"
+    }
+  ]
+}
