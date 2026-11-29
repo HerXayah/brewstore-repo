@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 91,
+  "count": 92,
   "packages": [
     {
       "name": "90dns-tester",
@@ -895,6 +895,23 @@
       "release_tag": "v0.7.3",
       "download_url": "https://github.com/sh00kapic/PKForge-Switch2/releases/download/v0.7.3/PKForge.nro",
       "size": 64510445
+    },
+    {
+      "name": "pkforge-console",
+      "title": "PKForge Console",
+      "author": "silver115, sofianeelhor",
+      "description": "Pokémon save editor that opens the console's own saves and edits them in place, with no exporting: box browser, Pokémon editor with a legality check, Mystery Gifts, restore points and save backups. Saves to Legends: Z-A, Violet, Legends: Arceus and Let's Go Pikachu.",
+      "icon": "https://raw.githubusercontent.com/silver115/PKForge-Switch2/source/switch2/host/icon.jpg",
+      "url": "https://github.com/silver115/PKForge-Switch2",
+      "asset": "PKForge.nro",
+      "target": "sdmc:/switch",
+      "marker": "sdmc:/switch/PKForge.nro",
+      "release_tag": "v0.4.2",
+      "version": "v0.4.2",
+      "download_url": "https://github.com/silver115/PKForge-Switch2/releases/download/v0.4.2/PKForge.nro",
+      "sha256": "5e6fd8451b3ee23bf459076ea90c1d7fba2d0a67ac43be5c2e607ddc45b15022",
+      "size": 184966001,
+      "published": 1795926363
     },
     {
       "name": "pksm",
