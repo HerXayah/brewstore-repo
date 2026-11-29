@@ -1,0 +1,14 @@
+{
+  "packages": [
+    {
+      "name": "kaicards",
+      "title": "KaiCards",
+      "author": "Mizuiro",
+      "description": "Flashcards for Switch 2 that study your Anki decks: import an .apkg or .colpkg exported from Anki, with its note types, scheduling, review history, pictures and sounds, and review with Again, Hard, Good and Easy, scheduled by FSRS-6 or SM-2. Cloze deletions, furigana over the kanji, typed answers, a card browser with Anki-style searches, stats, and English and Spanish. Not affiliated with Anki.",
+      "icon": "https://raw.githubusercontent.com/mizuiroame/kaicards/main/icon.jpg",
+      "url": "https://github.com/mizuiroame/kaicards",
+      "release": "latest",
+      "asset": "KaiCards.nro"
+    }
+  ]
+}
