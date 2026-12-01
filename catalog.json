@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 92,
+  "count": 96,
   "packages": [
     {
       "name": "90dns-tester",
@@ -296,6 +296,20 @@
       "size": 18192371
     },
     {
+      "name": "gdash-ounce",
+      "title": "Geometry Dash",
+      "author": "bigbigrat18",
+      "description": "Geometry Dash port for Switch 2. Requires files from your own arm64 Android copy (2.2.14x) next to the NRO.",
+      "url": "https://github.com/bigbigrat18/gdash_ounce",
+      "asset": "gdash_ounce.nro",
+      "release_tag": "v1.1.2",
+      "version": "v1.1.2",
+      "download_url": "https://github.com/bigbigrat18/gdash_ounce/releases/download/v1.1.2/gdash_ounce.nro",
+      "sha256": "e98ca05b4623c9d90546985556a66005fe1524c91690181d58d10f339f6748b6",
+      "size": 17574316,
+      "published": 1795986015
+    },
+    {
       "name": "gmca",
       "title": "GMCA",
       "author": "thcolin",
@@ -358,6 +372,22 @@
       "release_tag": "v1.0.0-ounce",
       "download_url": "https://github.com/souldbminerr/switch_internal_speakers_nro/releases/download/v1.0.0-ounce/switch_internal_speakers_nro.nro",
       "size": 364711
+    },
+    {
+      "name": "jak-s2",
+      "title": "OpenGOAL (Jak and Daxter)",
+      "author": "fildicio, CL0SSIFY",
+      "description": "OpenGOAL launcher for Jak 1, Jak II and Jak 3 on Switch 2. Beta. Game data must be built from your own ISOs with the PC SD Tool.",
+      "url": "https://github.com/CL0SSIFY/jak-S2",
+      "asset": "opengoal.nro",
+      "target": "sdmc:/switch/opengoal",
+      "marker": "sdmc:/switch/opengoal/opengoal.nro",
+      "release_tag": "v1.1.3-switch2-beta1",
+      "version": "v1.1.3-switch2-beta1",
+      "download_url": "https://github.com/CL0SSIFY/jak-S2/releases/download/v1.1.3-switch2-beta1/opengoal.nro",
+      "sha256": "917da88ac1c43548a358893fe47a187a1bb36b3c3fd0e9c20bee5e134eada71c",
+      "size": 11687894,
+      "published": 1795213441
     },
     {
       "name": "kai-menu-music",
@@ -774,6 +804,20 @@
       "size": 34373336
     },
     {
+      "name": "ounce-avatar-tool",
+      "title": "Ounce Avatar Tool",
+      "author": "0400c3f00006e000",
+      "description": "Load custom profile icons on Switch 2. Place a 256x256 JPG in sdmc:/avatars.",
+      "url": "https://github.com/0400c3f00006e000/ounce-avatar-tool",
+      "asset": "ounce-avatar-tool.nro",
+      "release_tag": "release",
+      "version": "release",
+      "download_url": "https://github.com/0400c3f00006e000/ounce-avatar-tool/releases/download/release/ounce-avatar-tool.nro",
+      "sha256": "237cce09dfd6537fdac46ce79f77a9d2d32633cbb0435445735e817b9c82e07a",
+      "size": 376888,
+      "published": 1795674538
+    },
+    {
       "name": "ounce-junkbot",
       "title": "Junkbot",
       "author": "mysterypaintwo",
@@ -1005,6 +1049,23 @@
       "release_tag": "v0.1.0",
       "download_url": "https://github.com/d0vere/punktfunk-client-switch2/releases/download/v0.1.0/punktfunk-switch2.nro",
       "size": 41140096
+    },
+    {
+      "name": "reblue",
+      "title": "re:Blue",
+      "author": "Jorsall1",
+      "description": "Native Switch 2 port of Blue Dragon via static recompilation. Copy your game files to sdmc:/switch/reblue/game/.",
+      "url": "https://github.com/Jorsall1/reblue",
+      "target": "sdmc:/switch/reblue",
+      "marker": "sdmc:/switch/reblue/reblue.nro",
+      "release_tag": "v0.1.0",
+      "version": "v0.1.0",
+      "asset": "reblue-switch2-v0.1.0.zip",
+      "download_url": "https://github.com/Jorsall1/reblue/releases/download/v0.1.0/reblue-switch2-v0.1.0.zip",
+      "sha256": "306488cbe309681e7c99ab770c9c89d226ddd68750931368d44d3e78e785b7e1",
+      "size": 22158224,
+      "published": 1795617579,
+      "stripPrefix": "switch/reblue/"
     },
     {
       "name": "reset-launch-version",
