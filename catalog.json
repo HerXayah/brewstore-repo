@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 104,
+  "count": 107,
   "packages": [
     {
       "name": "90dns-tester",
@@ -265,6 +265,27 @@
       "size": 24994521
     },
     {
+      "name": "drako3d",
+      "title": "drako3d",
+      "author": "ouncebrew",
+      "description": "Shared library: a low-level 3D graphics API for the Switch 2's GPU. Apps that use it install it automatically.",
+      "icon": "https://raw.githubusercontent.com/ouncebrew/drako3d/master/res/logo-300w.png",
+      "url": "https://github.com/ouncebrew/drako3d",
+      "asset": "libdrako3d.so.1",
+      "target": "sdmc:/kaihen/lib",
+      "marker": "sdmc:/kaihen/lib/libdrako3d.so.1",
+      "provides": [
+        "libdrako3d.so.1"
+      ],
+      "shortcut": false,
+      "release_tag": "0.5.1",
+      "version": "0.5.1",
+      "download_url": "https://github.com/ouncebrew/drako3d/releases/download/0.5.1/libdrako3d.so.1",
+      "sha256": "f92e9d8f89032ba75989544a08629c9827e2d5bf59187d5440778583030b4629",
+      "size": 135168,
+      "published": 1796077423
+    },
+    {
       "name": "dusklight",
       "title": "Dusklight",
       "author": "wowilookgood, Twilit Realm",
@@ -502,6 +523,39 @@
       "release_tag": "1.1.1",
       "download_url": "https://github.com/BlafKing/KaiDump/releases/download/1.1.1/KaiDump.nro",
       "size": 19840553
+    },
+    {
+      "name": "kaihen-libs",
+      "title": "kaiHEN shared libraries",
+      "author": "ouncebrew",
+      "description": "The shared libraries that dynamically linked apps use (libounce, libstdc++, OunceVK's Vulkan and OpenGL), from the latest kaiHEN release. Installs only sdmc:/kaihen/lib and system.json; kaiHEN itself is not changed.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "target": "sdmc:/kaihen",
+      "stripPrefix": "sdcard/kaihen/",
+      "extractOnly": [
+        "lib/",
+        "system.json"
+      ],
+      "marker": "sdmc:/kaihen/system.json",
+      "provides": [
+        "libounce.so.1",
+        "libstdc++.so.6",
+        "libouncevk.so.1",
+        "libouncevk-gl.so.1",
+        "libvulkan.so.1",
+        "libEGL.so.1",
+        "libGLESv2.so.2",
+        "libGL.so.1"
+      ],
+      "system": true,
+      "shortcut": false,
+      "release_tag": "20261201.1",
+      "version": "20261201.1",
+      "asset": "kaiHEN-20261201.1.zip",
+      "download_url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
+      "sha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
+      "size": 20965958,
+      "published": 1796144439
     },
     {
       "name": "kaikart",
@@ -1259,6 +1313,27 @@
       "sha256": "6828ce9ac7a0a6dcac2586f7b317876bf2d4462c42a4b69e3916d65357908b90",
       "size": 6272776,
       "published": 1795299816
+    },
+    {
+      "name": "sdl3",
+      "title": "SDL3",
+      "author": "SDL, ouncebrew",
+      "description": "Shared library: SDL3 (Simple DirectMedia Layer) for Switch 2 homebrew. Apps that use it install it automatically.",
+      "icon": "https://github.com/ouncebrew/SDL/releases/latest/download/icon.png",
+      "url": "https://github.com/ouncebrew/SDL",
+      "asset": "libSDL3.so.0",
+      "target": "sdmc:/kaihen/lib",
+      "marker": "sdmc:/kaihen/lib/libSDL3.so.0",
+      "provides": [
+        "libSDL3.so.0"
+      ],
+      "shortcut": false,
+      "release_tag": "ounce-3.4.0",
+      "version": "ounce-3.4.0",
+      "download_url": "https://github.com/ouncebrew/SDL/releases/download/ounce-3.4.0/libSDL3.so.0",
+      "sha256": "d9e977d33e1113e9f9efb85be2ebdf0875b6ac15c900796ce19f2075f4a4ccbd",
+      "size": 1474560,
+      "published": 1795635888
     },
     {
       "name": "shipwright",
