@@ -265,6 +265,49 @@ class HashTests(Base):
 
 
 class ValidationTests(Base):
+    def test_library_packages(self):
+        path = Path("packages/drako3d/manifest.json")
+        lib = package("drako3d", asset="libdrako3d.so.1", target=catalog.LIBRARY_TARGET,
+                      provides=["libdrako3d.so.1"])
+        catalog.validate_package_source(lib, path)
+        for bad in (
+            dict(lib, target="sdmc:/switch/drako3d"),       # provides outside the library folder
+            dict(lib, provides=[]),
+            dict(lib, provides=["drako3d.nro"]),
+            dict(lib, provides=["../libx.so.1"]),
+            dict(lib, provides=["libounce.so.1"]),          # kaiHEN's own library
+            dict(lib, provides=["liba.so.1", "liba.so.1"]),
+            package("app", target=catalog.LIBRARY_TARGET),  # library folder without provides
+        ):
+            with self.assertRaises(catalog.BuildError, msg=bad):
+                catalog.validate_package_source(bad, path)
+
+    def test_system_package(self):
+        path = Path("packages/kaihen-libs/manifest.json")
+        system = package("kaihen-libs", url=catalog.SYSTEM_REPOSITORY,
+                         assetTemplate="kaiHEN-{release_tag}.zip", target=catalog.SYSTEM_TARGET,
+                         stripPrefix="sdcard/kaihen/", extractOnly=["lib/", "system.json"],
+                         provides=sorted(catalog.KAIHEN_SYSTEM_LIBRARIES), system=True)
+        catalog.validate_package_source(system, path)
+        for bad in (
+            dict(system, url="https://github.com/someone/kaihen"),
+            dict(system, target=catalog.LIBRARY_TARGET),
+            {k: v for k, v in system.items() if k != "extractOnly"},
+            dict(system, extractOnly=["../bin/"]),
+            dict(system, system="yes"),
+            {k: v for k, v in system.items() if k != "system"},   # kaiHEN's names, sdmc:/kaihen
+        ):
+            with self.assertRaises(catalog.BuildError, msg=bad):
+                catalog.validate_package_source(bad, path)
+
+    def test_resolved_library_asset_must_be_provided(self):
+        entry = catalog_entry("drako3d", asset="libdrako3d.so.1", target=catalog.LIBRARY_TARGET,
+                              provides=["libdrako3d.so.1"])
+        catalog.validate_resolved_package(entry)
+        catalog.validate_resolved_package(dict(entry, asset="sdout.zip"))
+        with self.assertRaises(catalog.BuildError):
+            catalog.validate_resolved_package(dict(entry, asset="libdrako3dd.so.1"))
+
     def test_paths(self):
         catalog.validate_sdmc_path("sdmc:/switch/foo", "target")
         for bad in ("sdmc:/switch/../foo", "sdmc:/switch\\foo", "sdmc:/switch/a:b"):

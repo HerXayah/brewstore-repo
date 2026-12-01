@@ -46,6 +46,23 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 PACKAGE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$")
+# Library packages install shared libraries (NROs named by DT_SONAME) into
+# kaiHEN's library folder, where the loader finds them for every program.
+LIBRARY_TARGET = "sdmc:/kaihen/lib"
+SONAME_RE = re.compile(r"lib[A-Za-z0-9._+-]*\.so(\.[0-9]+)*")
+MAX_PROVIDES = 8
+# kaiHEN's release ships these in sdmc:/kaihen/lib and lists them in
+# sdmc:/kaihen/system.json; kaiHEN owns them, so no package may provide them.
+KAIHEN_SYSTEM_LIBRARIES = frozenset({
+    "libounce.so.1", "libstdc++.so.6", "libouncevk.so.1", "libouncevk-gl.so.1",
+    "libvulkan.so.1", "libEGL.so.1", "libGLESv2.so.2", "libGL.so.1",
+})
+ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz", ".tar.xz", ".txz")
+# The system package installs kaiHEN's libraries and system.json from kaiHEN's
+# release into sdmc:/kaihen; it is the only package that may provide them.
+SYSTEM_TARGET = "sdmc:/kaihen"
+SYSTEM_REPOSITORY = "https://github.com/ouncebrew/kaihen"
+MAX_EXTRACT_ONLY = 8
 
 # A run-local cache avoids querying the same repository more than once.
 _RELEASE_CACHE: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -498,8 +515,12 @@ def validate_target(value: Any) -> None:
         raise BuildError("target must be a non-empty sdmc:/ path")
     if len(value) > 255:
         raise BuildError("target is longer than 255 characters")
-    if value not in ("sdmc:/", "sdmc:/switch") and not value.startswith("sdmc:/switch/"):
-        raise BuildError("target must be sdmc:/, sdmc:/switch, or sdmc:/switch/<path>")
+    if (value not in ("sdmc:/", "sdmc:/switch", LIBRARY_TARGET, SYSTEM_TARGET)
+            and not value.startswith("sdmc:/switch/")):
+        raise BuildError(
+            "target must be sdmc:/, sdmc:/switch, sdmc:/switch/<path>, "
+            f"{LIBRARY_TARGET} or {SYSTEM_TARGET}"
+        )
     validate_sdmc_path(value, "target")
 
 
@@ -535,6 +556,52 @@ def validate_package_template(package: dict[str, Any], field: str, *, prefix: bo
     expand_template(value, tag="tag", version="version", extra=extra)
 
 
+def validate_extract_only(package: dict[str, Any]) -> None:
+    if "extractOnly" not in package:
+        return
+    name = package.get("name", "?")
+    paths = package["extractOnly"]
+    if not isinstance(paths, list) or not 1 <= len(paths) <= MAX_EXTRACT_ONLY:
+        raise BuildError(f"{name}: extractOnly must list 1 to {MAX_EXTRACT_ONLY} paths")
+    for path in paths:
+        if not isinstance(path, str) or len(path) > 127:
+            raise BuildError(f"{name}: extractOnly entry {path!r} is invalid")
+        validate_strip_prefix(path)
+
+
+def validate_provides(package: dict[str, Any]) -> None:
+    name = package.get("name", "?")
+    provides = package.get("provides")
+    target = package.get("target")
+    system = package.get("system", False)
+    if not isinstance(system, bool):
+        raise BuildError(f"{name}: system must be true or false")
+    if system:
+        if (package.get("url") != SYSTEM_REPOSITORY or target != SYSTEM_TARGET
+                or not provides or not package.get("extractOnly")):
+            raise BuildError(
+                f"{name}: a system package installs {SYSTEM_REPOSITORY}'s release into "
+                f"{SYSTEM_TARGET} and needs provides and extractOnly"
+            )
+    elif target == SYSTEM_TARGET:
+        raise BuildError(f"{name}: target {SYSTEM_TARGET} is only for the system package")
+    if provides is None:
+        if target == LIBRARY_TARGET:
+            raise BuildError(f"{name}: target {LIBRARY_TARGET} is only for packages with provides")
+        return
+    if (not isinstance(provides, list) or not 1 <= len(provides) <= MAX_PROVIDES
+            or len(set(provides)) != len(provides)):
+        raise BuildError(f"{name}: provides must list 1 to {MAX_PROVIDES} distinct library names")
+    for soname in provides:
+        if (not isinstance(soname, str) or len(soname) > 63
+                or not SONAME_RE.fullmatch(soname)):
+            raise BuildError(f"{name}: provides entry {soname!r} is not a library name like libfoo.so.1")
+        if soname in KAIHEN_SYSTEM_LIBRARIES and not system:
+            raise BuildError(f"{name}: {soname} comes with kaiHEN and cannot be provided by a package")
+    if not system and target != LIBRARY_TARGET:
+        raise BuildError(f"{name}: a package with provides needs target {LIBRARY_TARGET}")
+
+
 def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitive: bool = False) -> dict[str, Any]:
     if not isinstance(package, dict):
         raise BuildError("package entry must be a JSON object")
@@ -565,6 +632,8 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
                 f"{name}: target {package['target']!r} is a sensitive system path; "
                 "set allowUnsafeTarget only as a maintainer"
             )
+    validate_extract_only(package)
+    validate_provides(package)
     if "marker" in package:
         validate_marker(package["marker"])
     published = package.get("published")
@@ -595,6 +664,10 @@ def validate_resolved_package(package: dict[str, Any]) -> None:
         raise BuildError(f"{name}: sha256 must be 64 lowercase hex characters")
     if not isinstance(package.get("release_tag"), str) or len(package["release_tag"]) > 63:
         raise BuildError(f"{name}: release_tag is too long")
+    asset = package["asset"]
+    if ("provides" in package and not asset.lower().endswith(ARCHIVE_SUFFIXES)
+            and asset not in package["provides"]):
+        raise BuildError(f"{name}: library asset {asset!r} is not one of its provides")
     if package.get("size") is not None:
         size = package["size"]
         if isinstance(size, bool) or not isinstance(size, int) or size < 0:

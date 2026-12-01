@@ -29,6 +29,9 @@ Common optional fields:
 | `rehash` | Force the build to download/hash the asset instead of reusing a previous hash. |
 | `allowUnsafeTarget` | Maintainer-only opt-in for sensitive targets. |
 | `branch` | README fallback branch. |
+| `extractOnly` | Archive paths (after `stripPrefix`) to install; everything else in the archive is skipped. A path ending in `/` takes that folder. |
+| `system` | Only for `kaihen-libs`; see [kaiHEN's libraries](#kaihens-libraries). |
+| `provides` | Library packages only: the shared libraries (`libfoo.so.1`) the package installs into `sdmc:/kaihen/lib`. See [Library packages](#library-packages). |
 
 ### Templates
 
@@ -75,11 +78,58 @@ The generator enforces the same limits as the client:
 | `sha256` | required, 64 lowercase hex |
 | `size` | optional non-negative integer |
 | `published` | integer epoch |
-| `target` | `sdmc:/`, `sdmc:/switch`, or `sdmc:/switch/<path>`, 255 chars |
+| `target` | `sdmc:/`, `sdmc:/switch`, `sdmc:/switch/<path>`, `sdmc:/kaihen/lib` (library packages only) or `sdmc:/kaihen` (the system package only), 255 chars |
+| `extractOnly` | 1 to 8 relative paths, no `..`, 127 chars each |
+| `provides` | 1 to 8 distinct names like `libfoo.so.1`, 63 chars each; only with target `sdmc:/kaihen/lib` |
 | `marker` | `sdmc:/...`, not root, 511 chars |
 | `stripPrefix` | relative, no `..`, 127 chars |
 
 Catalogue files are capped at 1 MiB by the client.
+
+## Library packages
+
+Dynamically linked homebrew names its shared libraries in the NRO
+(`DT_NEEDED`). kaiHEN's loader looks for each one in the program's folder, then
+in `sdmc:/kaihen/lib`. kaiHEN's release already puts its own libraries there
+(`libounce.so.1`, `libstdc++.so.6` and OunceVK's Vulkan/GL set) and lists them
+in `sdmc:/kaihen/system.json`; those belong to kaiHEN and no package may
+provide them.
+
+Any other shared library is a library package:
+
+```json
+{
+  "name": "drako3d",
+  "url": "https://github.com/ouncebrew/drako3d",
+  "asset": "libdrako3d.so.1",
+  "target": "sdmc:/kaihen/lib",
+  "marker": "sdmc:/kaihen/lib/libdrako3d.so.1",
+  "provides": ["libdrako3d.so.1"]
+}
+```
+
+The asset is either one library file whose name is in `provides`, or an
+archive extracted into `sdmc:/kaihen/lib` (use `stripPrefix` for a
+`kaihen/lib/` folder inside it).
+
+### kaiHEN's libraries
+
+`kaihen-libs` keeps kaiHEN's own libraries current from kaiHEN's latest
+release: it downloads `kaiHEN-<tag>.zip` and, with `stripPrefix`
+`sdcard/kaihen/` and `extractOnly` `["lib/", "system.json"]`, installs only
+`sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json`. Everything else in the zip
+(RO, HEN, hbloader, hbmenu, OunceShell, `bootstrap.bin`) is skipped: those
+must stay at the version the PC's acquisition tool runs. It is the one package
+with `system: true`, which lets it write the files `system.json` lists; the
+builder allows it only for `https://github.com/ouncebrew/kaihen` with target
+`sdmc:/kaihen`. Brewstore never removes it.
+
+Apps do not declare their libraries: after installing an app, brewstore reads
+its NRO and installs every missing library that a catalogue package
+`provides`. It records which libraries each installed package uses, keeps a
+library while any installed package still uses it, and removes a library that
+it installed as a dependency together with the last package that used it.
+Brewstore versions before library support skip these packages.
 
 ## Sensitive targets
 

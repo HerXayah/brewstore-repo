@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "drako3d",
+      "title": "drako3d",
+      "author": "ouncebrew",
+      "description": "Shared library: a low-level 3D graphics API for the Switch 2's GPU. Apps that use it install it automatically.",
+      "icon": "https://raw.githubusercontent.com/ouncebrew/drako3d/master/res/logo-300w.png",
+      "url": "https://github.com/ouncebrew/drako3d",
+      "release": "latest",
+      "asset": "libdrako3d.so.1",
+      "target": "sdmc:/kaihen/lib",
+      "marker": "sdmc:/kaihen/lib/libdrako3d.so.1",
+      "provides": ["libdrako3d.so.1"],
+      "shortcut": false
+    }
+  ]
+}

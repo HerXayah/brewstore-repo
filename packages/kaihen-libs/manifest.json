@@ -1,0 +1,29 @@
+{
+  "packages": [
+    {
+      "name": "kaihen-libs",
+      "title": "kaiHEN shared libraries",
+      "author": "ouncebrew",
+      "description": "The shared libraries that dynamically linked apps use (libounce, libstdc++, OunceVK's Vulkan and OpenGL), from the latest kaiHEN release. Installs only sdmc:/kaihen/lib and system.json; kaiHEN itself is not changed.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "release": "latest",
+      "assetTemplate": "kaiHEN-{release_tag}.zip",
+      "target": "sdmc:/kaihen",
+      "stripPrefix": "sdcard/kaihen/",
+      "extractOnly": ["lib/", "system.json"],
+      "marker": "sdmc:/kaihen/system.json",
+      "provides": [
+        "libounce.so.1",
+        "libstdc++.so.6",
+        "libouncevk.so.1",
+        "libouncevk-gl.so.1",
+        "libvulkan.so.1",
+        "libEGL.so.1",
+        "libGLESv2.so.2",
+        "libGL.so.1"
+      ],
+      "system": true,
+      "shortcut": false
+    }
+  ]
+}

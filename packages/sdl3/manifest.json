@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "sdl3",
+      "title": "SDL3",
+      "author": "SDL, ouncebrew",
+      "description": "Shared library: SDL3 (Simple DirectMedia Layer) for Switch 2 homebrew. Apps that use it install it automatically.",
+      "icon": "https://github.com/ouncebrew/SDL/releases/latest/download/icon.png",
+      "url": "https://github.com/ouncebrew/SDL",
+      "release": "latest",
+      "asset": "libSDL3.so.0",
+      "target": "sdmc:/kaihen/lib",
+      "marker": "sdmc:/kaihen/lib/libSDL3.so.0",
+      "provides": ["libSDL3.so.0"],
+      "shortcut": false
+    }
+  ]
+}
