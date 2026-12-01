@@ -1,0 +1,20 @@
+{
+  "packages": [
+    {
+      "name": "kaihen",
+      "title": "kaiHEN",
+      "author": "ouncebrew",
+      "description": "kaiHEN from its latest release: RO, HEN, the game loader, the attach module, the shared libraries and OunceShell. hbmenu is kept. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so update the launcher's kaiHEN folder too.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "release": "latest",
+      "assetTemplate": "kaiHEN-{release_tag}.zip",
+      "target": "sdmc:/",
+      "allowUnsafeTarget": true,
+      "stripPrefix": "sdcard/",
+      "extractOnly": ["kaihen/bin/", "kaihen/lib/", "kaihen/system.json", "switch/ounceshell/"],
+      "marker": "sdmc:/kaihen/bin/hen/main",
+      "system": true,
+      "shortcut": false
+    }
+  ]
+}

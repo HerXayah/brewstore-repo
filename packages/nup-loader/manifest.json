@@ -14,7 +14,11 @@
       "shortcut": false,
       "sha256": "0c1a31bc4c3acc2030fa8938b0f3f5ca678b1d12c5a06795d11352e1fc497d6e",
       "published": 1795883914,
-      "allowUnsafeTarget": true
+      "allowUnsafeTarget": true,
+      "suggests": [
+        "okaihen",
+        "hbmenu"
+      ]
     }
   ]
 }

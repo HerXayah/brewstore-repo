@@ -30,7 +30,7 @@ Common optional fields:
 | `allowUnsafeTarget` | Maintainer-only opt-in for sensitive targets. |
 | `branch` | README fallback branch. |
 | `extractOnly` | Archive paths (after `stripPrefix`) to install; everything else in the archive is skipped. A path ending in `/` takes that folder. |
-| `system` | Only for `kaihen-libs`; see [kaiHEN's libraries](#kaihens-libraries). |
+| `system` | Only for kaiHEN's own packages (`kaihen-libs`, `kaihen`, `okaihen`); see [kaiHEN's libraries](#kaihens-libraries). |
 | `provides` | Library packages only: the shared libraries (`libfoo.so.1`) the package installs into `sdmc:/kaihen/lib`. See [Library packages](#library-packages). |
 
 ### Templates
@@ -78,7 +78,7 @@ The generator enforces the same limits as the client:
 | `sha256` | required, 64 lowercase hex |
 | `size` | optional non-negative integer |
 | `published` | integer epoch |
-| `target` | `sdmc:/`, `sdmc:/switch`, `sdmc:/switch/<path>`, `sdmc:/kaihen/lib` (library packages only) or `sdmc:/kaihen` (the system package only), 255 chars |
+| `target` | `sdmc:/`, `sdmc:/switch`, `sdmc:/switch/<path>`, `sdmc:/kaihen/lib` (library packages only) or `sdmc:/kaihen` or `sdmc:/kaihen/bin` (system packages only), 255 chars |
 | `extractOnly` | 1 to 8 relative paths, no `..`, 127 chars each |
 | `provides` | 1 to 8 distinct names like `libfoo.so.1`, 63 chars each; only with target `sdmc:/kaihen/lib` |
 | `marker` | `sdmc:/...`, not root, 511 chars |
@@ -121,8 +121,17 @@ release: it downloads `kaiHEN-<tag>.zip` and, with `stripPrefix`
 (RO, HEN, hbloader, hbmenu, OunceShell, `bootstrap.bin`) is skipped: those
 must stay at the version the PC's acquisition tool runs. It is the one package
 with `system: true`, which lets it write the files `system.json` lists; the
-builder allows it only for `https://github.com/ouncebrew/kaihen` with target
-`sdmc:/kaihen`. Brewstore never removes it.
+builder allows system packages only from `https://github.com/ouncebrew/kaihen`
+and `https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen`, with
+target `sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin`, and always with
+`extractOnly`. Brewstore never removes a system package.
+
+`kaihen` installs the rest of kaiHEN's release the same way: `sdcard/` minus
+`hbmenu.nro` (`kaihen/bin/`, `kaihen/lib/`, `system.json`, OunceShell).
+`okaihen` installs okaiHEN's `ro/main` and `hen/main` into
+`sdmc:/kaihen/bin`. Neither writes `bootstrap.bin`: nothing on the console
+reads it, and the PC launcher reads its own and copies its own kaiHEN to the
+SD card on every run, so the launcher's kaiHEN folder must be updated too.
 
 Apps do not declare their libraries: after installing an app, brewstore reads
 its NRO and installs every missing library that a catalogue package

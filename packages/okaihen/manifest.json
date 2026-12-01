@@ -1,0 +1,21 @@
+{
+  "packages": [
+    {
+      "name": "okaihen",
+      "title": "okaiHEN",
+      "author": "Doofenshmirtz Homebrew Incorporated (Miella Selene)",
+      "description": "okaiHEN's RO and HEN from its latest build, in place of kaiHEN's. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so use okaiHEN's bootstrap.bin there too.",
+      "icon": "https://raw.githubusercontent.com/HerXayah/brewstore-repo/main/packages/okaihen/icon.jpg",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
+      "release": "latest",
+      "asset": "okaihen.zip",
+      "target": "sdmc:/kaihen/bin",
+      "extractOnly": [
+        "ro/main",
+        "hen/main"
+      ],
+      "system": true,
+      "shortcut": false
+    }
+  ]
+}

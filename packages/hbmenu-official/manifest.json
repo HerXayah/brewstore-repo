@@ -1,0 +1,19 @@
+{
+  "packages": [
+    {
+      "name": "hbmenu-official",
+      "title": "hbmenu (official)",
+      "author": "ouncebrew",
+      "description": "The stock ounce-hbmenu from the latest kaiHEN release, in place of a custom hbmenu. It updates when kaiHEN does.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "release": "latest",
+      "assetTemplate": "kaiHEN-{release_tag}.zip",
+      "target": "sdmc:/",
+      "allowUnsafeTarget": true,
+      "stripPrefix": "sdcard/",
+      "extractOnly": ["hbmenu.nro"],
+      "marker": "sdmc:/hbmenu.nro",
+      "shortcut": false
+    }
+  ]
+}

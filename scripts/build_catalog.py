@@ -58,11 +58,20 @@ KAIHEN_SYSTEM_LIBRARIES = frozenset({
     "libvulkan.so.1", "libEGL.so.1", "libGLESv2.so.2", "libGL.so.1",
 })
 ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz", ".tar.xz", ".txz")
-# The system package installs kaiHEN's libraries and system.json from kaiHEN's
-# release into sdmc:/kaihen; it is the only package that may provide them.
+# System packages install parts of kaiHEN from kaiHEN's or okaiHEN's releases:
+# its libraries and system.json, or RO, HEN and the rest of sdcard/. Only they
+# may write into sdmc:/kaihen or provide kaiHEN's libraries, and only from these
+# repositories, into these targets.
 SYSTEM_TARGET = "sdmc:/kaihen"
+SYSTEM_BIN_TARGET = "sdmc:/kaihen/bin"
 SYSTEM_REPOSITORY = "https://github.com/ouncebrew/kaihen"
+SYSTEM_REPOSITORIES = frozenset({
+    SYSTEM_REPOSITORY,
+    "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
+})
+SYSTEM_TARGETS = frozenset({"sdmc:/", SYSTEM_TARGET, SYSTEM_BIN_TARGET})
 MAX_EXTRACT_ONLY = 8
+MAX_SUGGESTS = 4
 
 # A run-local cache avoids querying the same repository more than once.
 _RELEASE_CACHE: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -515,11 +524,11 @@ def validate_target(value: Any) -> None:
         raise BuildError("target must be a non-empty sdmc:/ path")
     if len(value) > 255:
         raise BuildError("target is longer than 255 characters")
-    if (value not in ("sdmc:/", "sdmc:/switch", LIBRARY_TARGET, SYSTEM_TARGET)
+    if (value not in ("sdmc:/", "sdmc:/switch", LIBRARY_TARGET, SYSTEM_TARGET, SYSTEM_BIN_TARGET)
             and not value.startswith("sdmc:/switch/")):
         raise BuildError(
             "target must be sdmc:/, sdmc:/switch, sdmc:/switch/<path>, "
-            f"{LIBRARY_TARGET} or {SYSTEM_TARGET}"
+            f"{LIBRARY_TARGET}, {SYSTEM_TARGET} or {SYSTEM_BIN_TARGET}"
         )
     validate_sdmc_path(value, "target")
 
@@ -569,6 +578,21 @@ def validate_extract_only(package: dict[str, Any]) -> None:
         validate_strip_prefix(path)
 
 
+def validate_suggests(package: dict[str, Any]) -> None:
+    if "suggests" not in package:
+        return
+    name = package.get("name", "?")
+    suggests = package["suggests"]
+    if (not isinstance(suggests, list) or not 1 <= len(suggests) <= MAX_SUGGESTS
+            or len({str(item).casefold() for item in suggests}) != len(suggests)):
+        raise BuildError(f"{name}: suggests must list 1 to {MAX_SUGGESTS} distinct package names")
+    for item in suggests:
+        if not isinstance(item, str) or not PACKAGE_NAME_RE.fullmatch(item):
+            raise BuildError(f"{name}: suggests entry {item!r} is not a package name")
+        if item.casefold() == str(name).casefold():
+            raise BuildError(f"{name}: a package cannot suggest itself")
+
+
 def validate_provides(package: dict[str, Any]) -> None:
     name = package.get("name", "?")
     provides = package.get("provides")
@@ -577,14 +601,15 @@ def validate_provides(package: dict[str, Any]) -> None:
     if not isinstance(system, bool):
         raise BuildError(f"{name}: system must be true or false")
     if system:
-        if (package.get("url") != SYSTEM_REPOSITORY or target != SYSTEM_TARGET
-                or not provides or not package.get("extractOnly")):
+        if (package.get("url") not in SYSTEM_REPOSITORIES or target not in SYSTEM_TARGETS
+                or not package.get("extractOnly")):
             raise BuildError(
-                f"{name}: a system package installs {SYSTEM_REPOSITORY}'s release into "
-                f"{SYSTEM_TARGET} and needs provides and extractOnly"
+                f"{name}: a system package installs a release of "
+                f"{', '.join(sorted(SYSTEM_REPOSITORIES))} into one of "
+                f"{', '.join(sorted(SYSTEM_TARGETS))} and needs extractOnly"
             )
-    elif target == SYSTEM_TARGET:
-        raise BuildError(f"{name}: target {SYSTEM_TARGET} is only for the system package")
+    elif target in (SYSTEM_TARGET, SYSTEM_BIN_TARGET):
+        raise BuildError(f"{name}: target {target} is only for kaiHEN's own packages")
     if provides is None:
         if target == LIBRARY_TARGET:
             raise BuildError(f"{name}: target {LIBRARY_TARGET} is only for packages with provides")
@@ -633,6 +658,7 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
                 "set allowUnsafeTarget only as a maintainer"
             )
     validate_extract_only(package)
+    validate_suggests(package)
     validate_provides(package)
     if "marker" in package:
         validate_marker(package["marker"])
@@ -800,6 +826,7 @@ def atomic_write(path: Path, content: bytes) -> None:
 def validate_sources() -> list[str]:
     errors: list[str] = []
     seen: dict[str, str] = {}
+    suggestions: list[tuple[str, str, str]] = []
     for manifest_path in sorted(PACKAGES_DIR.glob("*/manifest.json")):
         relpath = manifest_path.relative_to(ROOT).as_posix()
         try:
@@ -824,8 +851,13 @@ def validate_sources() -> list[str]:
                         f"already defined by {seen[key]}"
                     )
                 seen[key] = relpath
+                for suggested in package.get("suggests", []):
+                    suggestions.append((relpath, package["name"], suggested))
             except BuildError as exc:
                 errors.append(f"{relpath}: {exc}")
+    for relpath, name, suggested in suggestions:
+        if suggested.casefold() not in seen:
+            errors.append(f"{relpath}: {name} suggests {suggested!r}, which is not a package")
     return errors
 
 
