@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 96,
+  "count": 104,
   "packages": [
     {
       "name": "90dns-tester",
@@ -58,6 +58,22 @@
       "release_tag": "bad_apple_ounce",
       "download_url": "https://github.com/souldbminerr/bad-apple-switch/releases/download/bad_apple_ounce/bad-apple-switch.nro",
       "size": 59259489
+    },
+    {
+      "name": "balatro-switch2",
+      "title": "Balatro",
+      "author": "OverkillLabs3, LocalThunk",
+      "description": "Balatro for Switch 2. Extract your own Steam copy into switch/balatro/game.",
+      "url": "https://github.com/OverkillLabs3/balatro-switch2",
+      "asset": "balatro-switch2-1.0.0.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/balatro.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "download_url": "https://github.com/OverkillLabs3/balatro-switch2/releases/download/v1.0.0/balatro-switch2-1.0.0.zip",
+      "sha256": "656b51887a0523356299c4f260951a5f038a25c03fcaf141922891effbd9834e",
+      "size": 9209455,
+      "published": 1795092500
     },
     {
       "name": "beatsaber",
@@ -263,6 +279,22 @@
       "size": 58616767
     },
     {
+      "name": "eden-switch2",
+      "title": "Eden",
+      "author": "Olmectron",
+      "description": "Proof of concept: Eden (Switch 1 emulator) on Switch 2 homebrew. Unstable.",
+      "url": "https://github.com/Olmectron/eden-switch2-poc",
+      "asset": "eden.nro",
+      "target": "sdmc:/switch/eden",
+      "marker": "sdmc:/switch/eden/eden.nro",
+      "release_tag": "v0.5.0",
+      "version": "v0.5.0",
+      "download_url": "https://github.com/Olmectron/eden-switch2-poc/releases/download/v0.5.0/eden.nro",
+      "sha256": "038a70a35c59be1ea132749bfe879c44dc02b2eefe1fb8b4d18131d663906068",
+      "size": 42522821,
+      "published": 1795175319
+    },
+    {
       "name": "ftpd-plugin",
       "title": "FTPD Plugin",
       "author": "NerdsMcGee",
@@ -343,6 +375,22 @@
       "size": 18087287
     },
     {
+      "name": "halflife-switch2",
+      "title": "Half-Life",
+      "author": "OverkillLabs3, Valve, FWGS",
+      "description": "Half-Life for Switch 2 via Xash3D. Copy your own valve folder into switch/xash3d.",
+      "url": "https://github.com/OverkillLabs3/halflife-switch2",
+      "asset": "halflife-switch2-1.0.0.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/halflife.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "download_url": "https://github.com/OverkillLabs3/halflife-switch2/releases/download/v1.0.0/halflife-switch2-1.0.0.zip",
+      "sha256": "d78c8582fd0516ec3881b5d28a7ad63b6090383d6d43a9ebeb5f228d884c643d",
+      "size": 10690996,
+      "published": 1795092465
+    },
+    {
       "name": "hbmenu",
       "title": "hbmenu",
       "author": "HerXayah / nx-hbmenu",
@@ -388,6 +436,22 @@
       "sha256": "917da88ac1c43548a358893fe47a187a1bb36b3c3fd0e9c20bee5e134eada71c",
       "size": 11687894,
       "published": 1795213441
+    },
+    {
+      "name": "jksv-ns2",
+      "title": "JKSV-NS2",
+      "author": "Aster145, J-D-K",
+      "description": "JKSV save manager for Switch 2 (kaiHEN), maintained by 果冻扭扭; based on JKSV by J-D-K.",
+      "url": "https://github.com/Aster145/JKSV-NS2",
+      "asset": "JKSV-NS2-1.0.2.nro",
+      "target": "sdmc:/switch/JKSV-NS2",
+      "marker": "sdmc:/switch/JKSV-NS2/JKSV-NS2-1.0.1.nro",
+      "release_tag": "v1.0.2",
+      "version": "v1.0.2",
+      "download_url": "https://github.com/Aster145/JKSV-NS2/releases/download/v1.0.2/JKSV-NS2-1.0.2.nro",
+      "sha256": "0ecc78915df63cefba0229102e7b378d1fefcbcfe424345125e2998553ca317c",
+      "size": 20666727,
+      "published": 1796138488
     },
     {
       "name": "kai-menu-music",
@@ -438,6 +502,21 @@
       "release_tag": "1.1.1",
       "download_url": "https://github.com/BlafKing/KaiDump/releases/download/1.1.1/KaiDump.nro",
       "size": 19840553
+    },
+    {
+      "name": "kaikart",
+      "title": "KaiKart",
+      "author": "6rimson",
+      "description": "KaiKart: Switch 2 port of WiiCompiled, with Retro Rewind tracks.",
+      "url": "https://github.com/6rimson/KaiKart",
+      "asset": "KaiKart-0.5.0.nro",
+      "target": "sdmc:/switch/kaikart",
+      "release_tag": "v0.5.0",
+      "version": "v0.5.0",
+      "download_url": "https://github.com/6rimson/KaiKart/releases/download/v0.5.0/KaiKart-0.5.0.nro",
+      "sha256": "d4e605294be234463752cfb4b086ab7a789c72d943ffdb1fe0d49ff1462ab79c",
+      "size": 2349978,
+      "published": 1795669277
     },
     {
       "name": "kaiplayer",
@@ -527,6 +606,22 @@
       "release_tag": "2126.2-kaizhar3",
       "download_url": "https://github.com/wowilookgood/kaizhar/releases/download/2126.2-kaizhar3/kaizhar.nro",
       "size": 34447882
+    },
+    {
+      "name": "kodi-ns2",
+      "title": "Kodi",
+      "author": "ignotusbucius, XBMC Foundation",
+      "description": "Kodi 21.3 ported to Nintendo Switch 2 homebrew: real-time playback up to 4K, HEVC/HDR10, DTS-HD MA, HTTP streaming.",
+      "url": "https://github.com/ignotusbucius/kodi-ns2",
+      "asset": "kodi-ns2-rev39e.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/kodi.nro",
+      "release_tag": "v0.3.0-rev39e",
+      "version": "v0.3.0-rev39e",
+      "download_url": "https://github.com/ignotusbucius/kodi-ns2/releases/download/v0.3.0-rev39e/kodi-ns2-rev39e.zip",
+      "sha256": "e3f355ab9c827be2a8afe8dcc97539a169e96af6ffa27c1d36b4840106fa260c",
+      "size": 75260928,
+      "published": 1795819525
     },
     {
       "name": "lswtcs-sx2",
@@ -852,24 +947,6 @@
       "size": 58013138
     },
     {
-      "name": "ouncedash",
-      "title": "OunceDash",
-      "author": "Malev0",
-      "description": "Geometry Dash loader for Switch 2. Requires your own Android APK in /switch/OunceDash/.",
-      "icon": "https://raw.githubusercontent.com/Malev0/OunceDash/main/port/OunceDash.jpg",
-      "version": "v1.0.0",
-      "url": "https://github.com/Malev0/OunceDash",
-      "asset": "OunceDash.nro",
-      "target": "sdmc:/switch/OunceDash",
-      "marker": "sdmc:/switch/OunceDash/OunceDash.nro",
-      "sha256": "0a82553c57c5c396ae8ca0c89ed4ecc212785e6b2a5af99bc2a63dc70c48027c",
-      "published": 1795146615,
-      "shortcut": true,
-      "release_tag": "v1.0.0",
-      "download_url": "https://github.com/Malev0/OunceDash/releases/download/v1.0.0/OunceDash.nro",
-      "size": 17041462
-    },
-    {
       "name": "ouncemtp",
       "title": "OunceMTP",
       "author": "venustrikes",
@@ -922,6 +999,22 @@
       "release_tag": "2026.1117.0",
       "download_url": "https://github.com/NoelleTGS/ounsu/releases/download/2026.1117.0/ounsu-2026.1117.0.zip",
       "size": 186145460
+    },
+    {
+      "name": "perfectdark-switch2",
+      "title": "Perfect Dark",
+      "author": "OverkillLabs3, Rare",
+      "description": "Perfect Dark for Switch 2. Drop your own ROM into switch/pd/data.",
+      "url": "https://github.com/OverkillLabs3/perfectdark-switch2",
+      "asset": "perfectdark-switch2-1.0.0.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/perfectdark.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "download_url": "https://github.com/OverkillLabs3/perfectdark-switch2/releases/download/v1.0.0/perfectdark-switch2-1.0.0.zip",
+      "sha256": "cf8b1935d9b231626dfe85304bc68c5f57eca13621728ba5f083bbe71f77366f",
+      "size": 6808489,
+      "published": 1795092482
     },
     {
       "name": "pkforge",
@@ -1150,6 +1243,22 @@
       "release_tag": "v2026.4.0-s2.5",
       "download_url": "https://github.com/Netfreak25/scummvm-s2/releases/download/v2026.4.0-s2.5/scummvm-s2-2026.4.0-s2.5-default-engines.zip",
       "size": 121614261
+    },
+    {
+      "name": "sdbench-nx2",
+      "title": "SDBench NX2",
+      "author": "OverkillLabs3",
+      "description": "SD card storage benchmark for Nintendo Switch 2.",
+      "url": "https://github.com/OverkillLabs3/sdbench-nx2",
+      "asset": "sdbench-nx2-1.0.0.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/sdbench.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "download_url": "https://github.com/OverkillLabs3/sdbench-nx2/releases/download/v1.0.0/sdbench-nx2-1.0.0.zip",
+      "sha256": "6828ce9ac7a0a6dcac2586f7b317876bf2d4462c42a4b69e3916d65357908b90",
+      "size": 6272776,
+      "published": 1795299816
     },
     {
       "name": "shipwright",
@@ -1490,6 +1599,22 @@
       "release_tag": "1.0.0",
       "download_url": "https://github.com/Lightmaxifrvr/UnleashedRecomp-NX2/releases/download/1.0.0/UnleashedRecomp.nro",
       "size": 84844494
+    },
+    {
+      "name": "vicecity-switch2",
+      "title": "GTA: Vice City",
+      "author": "OverkillLabs3, Rockstar Games",
+      "description": "Grand Theft Auto: Vice City for Switch 2. Requires your own PC game files in switch/gtavc.",
+      "url": "https://github.com/OverkillLabs3/vicecity-switch2",
+      "asset": "vicecity-switch2-1.0.0.zip",
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/vicecity.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "download_url": "https://github.com/OverkillLabs3/vicecity-switch2/releases/download/v1.0.0/vicecity-switch2-1.0.0.zip",
+      "sha256": "7e312271585fec5d2acffe0dec97a3ba3b1c98905fbd230cb5be295cbcf361b4",
+      "size": 10207485,
+      "published": 1795092518
     },
     {
       "name": "vita3k-nx",
