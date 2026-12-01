@@ -148,6 +148,21 @@ class ReleaseSelectionTests(Base):
             "thing-v2/bundle/",
         )
 
+    def test_version_template_drops_leading_v(self):
+        hint = {"assetTemplate": "balatro-switch2-{version}.zip"}
+        self.assertEqual(
+            catalog.candidate_asset_hint(hint, "v1.0.0", "v1.0.0"),
+            "balatro-switch2-1.0.0.zip",
+        )
+        self.assertEqual(
+            catalog.candidate_asset_hint(hint, "1.2.0", "1.2.0"),
+            "balatro-switch2-1.2.0.zip",
+        )
+        self.assertEqual(
+            catalog.candidate_asset_hint({"assetTemplate": "{release_tag}.zip"}, "v2", "v2"),
+            "v2.zip",
+        )
+
     def test_openrac_template(self):
         self.assertEqual(
             catalog.candidate_asset_hint(

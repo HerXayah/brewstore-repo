@@ -206,6 +206,11 @@ def release_assets(provider: str, release: dict[str, Any]) -> list[dict[str, Any
 def expand_template(
     value: str, *, tag: str, version: str, extra: dict[str, str] | None = None
 ) -> str:
+    # Release tags are usually "v1.2.3" while asset names carry "1.2.3", so the
+    # template {version} drops a leading "v" before a digit. Use {release_tag}
+    # for the tag exactly as published.
+    if re.match(r"[vV]\d", version):
+        version = version[1:]
     variables = {"release_tag": tag, "tag": tag, "version": version}
     if extra:
         variables.update(extra)

@@ -10,7 +10,8 @@
       "asset": "eden.nro",
       "assetTemplate": "eden.nro",
       "target": "sdmc:/switch/eden",
-      "marker": "sdmc:/switch/eden/eden.nro"
+      "marker": "sdmc:/switch/eden/eden.nro",
+      "prerelease": true
     }
   ]
 }

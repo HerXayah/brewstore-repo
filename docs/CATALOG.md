@@ -42,7 +42,8 @@ Use template fields for asset names or archive prefixes that change per release:
 `build_catalog.py` prefers `assetTemplate` / `stripPrefixTemplate` over `asset`
 / `stripPrefix`.
 
-`release_tag` is the upstream tag (`v1.2.3`), `asset` is the resolved asset
+`release_tag` is the upstream tag (`v1.2.3`), `version` is that tag without a
+leading `v` before a digit (`1.2.3`), `asset` is the resolved asset
 filename and `asset_stem` is that filename without its final extension.
 
 ### Pinned releases
