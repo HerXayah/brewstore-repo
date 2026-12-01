@@ -32,6 +32,7 @@ Common optional fields:
 | `extractOnly` | Archive paths (after `stripPrefix`) to install; everything else in the archive is skipped. A path ending in `/` takes that folder. |
 | `system` | Only for kaiHEN's own packages (`kaihen-libs`, `kaihen`, `okaihen`); see [kaiHEN's libraries](#kaihens-libraries). |
 | `provides` | Library packages only: the shared libraries (`libfoo.so.1`) the package installs into `sdmc:/kaihen/lib`. See [Library packages](#library-packages). |
+| `suggests` | Other packages (by `name`) that brewstore offers to install with this one. See [Suggested packages](#suggested-packages). |
 
 ### Templates
 
@@ -81,6 +82,7 @@ The generator enforces the same limits as the client:
 | `target` | `sdmc:/`, `sdmc:/switch`, `sdmc:/switch/<path>`, `sdmc:/kaihen/lib` (library packages only) or `sdmc:/kaihen` or `sdmc:/kaihen/bin` (system packages only), 255 chars |
 | `extractOnly` | 1 to 8 relative paths, no `..`, 127 chars each |
 | `provides` | 1 to 8 distinct names like `libfoo.so.1`, 63 chars each; only with target `sdmc:/kaihen/lib` |
+| `suggests` | 1 to 4 distinct package names, each an existing package other than itself |
 | `marker` | `sdmc:/...`, not root, 511 chars |
 | `stripPrefix` | relative, no `..`, 127 chars |
 
@@ -117,21 +119,31 @@ archive extracted into `sdmc:/kaihen/lib` (use `stripPrefix` for a
 `kaihen-libs` keeps kaiHEN's own libraries current from kaiHEN's latest
 release: it downloads `kaiHEN-<tag>.zip` and, with `stripPrefix`
 `sdcard/kaihen/` and `extractOnly` `["lib/", "system.json"]`, installs only
-`sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json`. Everything else in the zip
-(RO, HEN, hbloader, hbmenu, OunceShell, `bootstrap.bin`) is skipped: those
-must stay at the version the PC's acquisition tool runs. It is the one package
-with `system: true`, which lets it write the files `system.json` lists; the
-builder allows system packages only from `https://github.com/ouncebrew/kaihen`
-and `https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen`, with
-target `sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin`, and always with
+`sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json`.
+
+kaiHEN's own packages have `system: true`, which lets them write the files
+`system.json` lists. The builder allows system packages only from
+`https://github.com/ouncebrew/kaihen` and
+`https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen`, with target
+`sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin`, and always with
 `extractOnly`. Brewstore never removes a system package.
 
-`kaihen` installs the rest of kaiHEN's release the same way: `sdcard/` minus
-`hbmenu.nro` (`kaihen/bin/`, `kaihen/lib/`, `system.json`, OunceShell).
-`okaihen` installs okaiHEN's `ro/main` and `hen/main` into
-`sdmc:/kaihen/bin`. Neither writes `bootstrap.bin`: nothing on the console
-reads it, and the PC launcher reads its own and copies its own kaiHEN to the
-SD card on every run, so the launcher's kaiHEN folder must be updated too.
+| Package | Installs |
+|---|---|
+| `kaihen-libs` | `sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json` |
+| `kaihen` | kaiHEN's `sdcard/` minus `hbmenu.nro`: `kaihen/bin/`, `kaihen/lib/`, `system.json`, OunceShell |
+| `okaihen` | okaiHEN's `ro/main` and `hen/main` into `sdmc:/kaihen/bin` |
+| `hbmenu-official` | only `sdmc:/hbmenu.nro` from kaiHEN's zip (the stock ounce-hbmenu); not a system package |
+
+These only update the SD card. None writes `bootstrap.bin`: nothing on the
+console reads it. The PC launcher reads its own `bootstrap.bin` and copies its
+own kaiHEN to the SD card on every run, so the launcher's kaiHEN folder must be
+updated too. Brewstore shows a warning before installing `kaihen` or `okaihen`
+that the user can mute.
+
+`hbmenu-official` and a custom hbmenu package both use the marker
+`sdmc:/hbmenu.nro`, so either one shows as installed and installing one
+replaces the other.
 
 Apps do not declare their libraries: after installing an app, brewstore reads
 its NRO and installs every missing library that a catalogue package
@@ -139,6 +151,23 @@ its NRO and installs every missing library that a catalogue package
 library while any installed package still uses it, and removes a library that
 it installed as a dependency together with the last package that used it.
 Brewstore versions before library support skip these packages.
+
+## Suggested packages
+
+`suggests` names packages that go well with this one:
+
+```json
+"suggests": ["okaihen", "hbmenu"]
+```
+
+When the user installs the package on its own, brewstore lists the suggested
+packages that are not installed yet and asks **Install all** or **Only
+<title>**. Suggestions install first. Brewstore does not ask during a marked
+batch install or when installing a chosen version from the Versions screen.
+
+Suggestions always offer the version the catalogue currently lists; they cannot
+pin a version. The builder rejects a package that suggests itself, a duplicate
+entry, or a name that no package in `packages/` has.
 
 ## Sensitive targets
 

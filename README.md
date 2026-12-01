@@ -85,6 +85,26 @@ reviewed and merged. Set `"prerelease": true` to allow prereleases, and
 See [docs/CATALOG.md](docs/CATALOG.md) for templates, client limits, sensitive
 targets and the output contract.
 
+## Other package fields
+
+- `extractOnly`: install only these archive paths (after `stripPrefix`), e.g.
+  `["example.nro", "romfs/"]`; a trailing `/` takes a whole folder.
+- `suggests`: up to 4 other package names brewstore offers to install with
+  this one, e.g. `nup-loader` suggests `["okaihen", "hbmenu"]`. Suggestions
+  always use the catalogue's current version.
+- `provides` with `"target": "sdmc:/kaihen/lib"`: a shared library package for
+  kaiHEN's dynamic linking (see `drako3d`, `sdl3`). Apps don't declare their
+  libraries; brewstore reads the NRO and installs what it needs.
+- `system`: reserved for kaiHEN's own packages (`kaihen-libs`, `kaihen`,
+  `okaihen`). These update only the SD card; the PC launcher copies its own
+  kaiHEN on every run.
+
+`hbmenu` (custom) and `hbmenu-official` (the stock ounce-hbmenu from the
+latest kaiHEN release) both install `sdmc:/hbmenu.nro`.
+
+[packages.example.json](packages.example.json) shows every field with a
+comment.
+
 ## Install layout
 
 Default target:
