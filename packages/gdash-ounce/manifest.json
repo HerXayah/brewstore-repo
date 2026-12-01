@@ -1,0 +1,13 @@
+{
+  "packages": [
+    {
+      "name": "gdash-ounce",
+      "title": "Geometry Dash",
+      "author": "bigbigrat18",
+      "description": "Geometry Dash port for Switch 2. Requires files from your own arm64 Android copy (2.2.14x) next to the NRO.",
+      "url": "https://github.com/bigbigrat18/gdash_ounce",
+      "release": "latest",
+      "asset": "gdash_ounce.nro"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "jak-s2",
+      "title": "OpenGOAL (Jak and Daxter)",
+      "author": "fildicio, CL0SSIFY",
+      "description": "OpenGOAL launcher for Jak 1, Jak II and Jak 3 on Switch 2. Beta. Game data must be built from your own ISOs with the PC SD Tool.",
+      "url": "https://github.com/CL0SSIFY/jak-S2",
+      "release": "latest",
+      "prerelease": true,
+      "asset": "opengoal.nro",
+      "target": "sdmc:/switch/opengoal",
+      "marker": "sdmc:/switch/opengoal/opengoal.nro"
+    }
+  ]
+}

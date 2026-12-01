@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "reblue",
+      "title": "re:Blue",
+      "author": "Jorsall1",
+      "description": "Native Switch 2 port of Blue Dragon via static recompilation. Copy your game files to sdmc:/switch/reblue/game/.",
+      "url": "https://github.com/Jorsall1/reblue",
+      "release": "latest",
+      "assetTemplate": "reblue-switch2-{release_tag}.zip",
+      "stripPrefixTemplate": "switch/reblue/",
+      "target": "sdmc:/switch/reblue",
+      "marker": "sdmc:/switch/reblue/reblue.nro"
+    }
+  ]
+}
