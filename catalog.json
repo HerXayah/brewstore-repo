@@ -1,21 +1,7 @@
 {
   "schema_version": 1,
-  "count": 104,
+  "count": 98,
   "packages": [
-    {
-      "name": "90dns-tester",
-      "title": "90DNS Tester",
-      "author": "Souldbminer",
-      "description": "Checks whether Nintendo network domains are being blocked.",
-      "version": "1.0.5-Ounce",
-      "url": "https://github.com/souldbminerr/90DNS-Tester",
-      "asset": "Switch_90DNS_tester.nro",
-      "sha256": "a33cd6925822b5b890a1a7366ad2e433dd49e240508cd82f8f726465fad83316",
-      "published": 1794603998,
-      "release_tag": "1.0.5-Ounce",
-      "download_url": "https://github.com/souldbminerr/90DNS-Tester/releases/download/1.0.5-Ounce/Switch_90DNS_tester.nro",
-      "size": 444366
-    },
     {
       "name": "abreloaded",
       "title": "Angry Birds Reloaded",
@@ -44,20 +30,6 @@
       "asset": "akira.nro",
       "download_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.0.5/akira.nro",
       "size": 23195068
-    },
-    {
-      "name": "bad-apple",
-      "title": "Bad Apple!",
-      "author": "Souldbminer",
-      "description": "Bad Apple video demo.",
-      "version": "bad_apple_ounce",
-      "url": "https://github.com/souldbminerr/bad-apple-switch",
-      "asset": "bad-apple-switch.nro",
-      "sha256": "8f097312ab4ebe073aa70edf6830a085255e8880bfa351befedb01321e6f9c02",
-      "published": 1794604878,
-      "release_tag": "bad_apple_ounce",
-      "download_url": "https://github.com/souldbminerr/bad-apple-switch/releases/download/bad_apple_ounce/bad-apple-switch.nro",
-      "size": 59259489
     },
     {
       "name": "balatro-switch2",
@@ -223,34 +195,6 @@
       "size": 33746527
     },
     {
-      "name": "dkc2",
-      "title": "Donkey Kong Country 2",
-      "author": "Souldbminer, elliottate",
-      "description": "Donkey Kong Country 2 recompilation.",
-      "version": "v0.0.5.1",
-      "url": "https://github.com/souldbminerr/DKC2Recomp-NX",
-      "asset": "dkc2-ounce.nro",
-      "sha256": "5d223b221e6dabd8b1ca1ff2bd082c06f53bc3b33f084e6eed8d1ef6972bff9a",
-      "published": 1795825464,
-      "release_tag": "v0.0.5.1",
-      "download_url": "https://github.com/souldbminerr/DKC2Recomp-NX/releases/download/v0.0.5.1/dkc2-ounce.nro",
-      "size": 15755714
-    },
-    {
-      "name": "dkc3",
-      "title": "Donkey Kong Country 3",
-      "author": "Souldbminer, elliottate",
-      "description": "Donkey Kong Country 3 recompilation.",
-      "version": "0.0.5.1",
-      "url": "https://github.com/souldbminerr/DKC3Recomp-NX",
-      "asset": "dkc3-ounce.nro",
-      "sha256": "29e95ce8a3a8339bf20b77fd87d9900c1049c9b30b1d923a21e565f6f33a84e5",
-      "published": 1795909084,
-      "release_tag": "0.0.5.1",
-      "download_url": "https://github.com/souldbminerr/DKC3Recomp-NX/releases/download/0.0.5.1/dkc3-ounce.nro",
-      "size": 13054303
-    },
-    {
       "name": "donut",
       "title": "Donut",
       "author": "Rix565",
@@ -406,20 +350,6 @@
       "release_tag": "build-e8a265b92d0056e5f8e278af3f35952d0726477d",
       "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu/releases/download/build-e8a265b92d0056e5f8e278af3f35952d0726477d/hbmenu.nro",
       "size": 12271338
-    },
-    {
-      "name": "internal-speakers",
-      "title": "Force Internal Speaker",
-      "author": "Souldbminer, paulocode",
-      "description": "Forces audio through the console internal speakers.",
-      "version": "v1.0.0-ounce",
-      "url": "https://github.com/souldbminerr/switch_internal_speakers_nro",
-      "asset": "switch_internal_speakers_nro.nro",
-      "sha256": "4c2c1eab0f6114122a5216938ff027d70c7e27ded3ab728b35317ba09d1d9bff",
-      "published": 1794605023,
-      "release_tag": "v1.0.0-ounce",
-      "download_url": "https://github.com/souldbminerr/switch_internal_speakers_nro/releases/download/v1.0.0-ounce/switch_internal_speakers_nro.nro",
-      "size": 364711
     },
     {
       "name": "jak-s2",
@@ -882,21 +812,6 @@
       "release_tag": "v0.3",
       "download_url": "https://github.com/LananaHWP/OpenRAC-NS2-/releases/download/v0.3/OpenRAC-Switch2-v0.3.zip",
       "size": 50645603
-    },
-    {
-      "name": "openrct2",
-      "title": "OpenRCT2",
-      "author": "Souldbminer, Wander_Eule",
-      "description": "OpenRCT2 port for Switch 2. Requires your own RollerCoaster Tycoon 2 files.",
-      "version": "v1.0-ounce",
-      "url": "https://github.com/souldbminerr/OpenRCT2-Switch",
-      "asset": "openrct2.nro",
-      "target": "sdmc:/switch/openrct2",
-      "sha256": "9c129e383c5f48186ca46a10e7ed1c221e4057b8e4943bff01a8a2d18a7782f4",
-      "published": 1794779104,
-      "release_tag": "v1.0-ounce",
-      "download_url": "https://github.com/souldbminerr/OpenRCT2-Switch/releases/download/v1.0-ounce/openrct2.nro",
-      "size": 34373336
     },
     {
       "name": "ounce-avatar-tool",
