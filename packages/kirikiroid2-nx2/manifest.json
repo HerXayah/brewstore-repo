@@ -1,0 +1,14 @@
+{
+  "packages": [
+    {
+      "name": "kirikiroid2-nx2",
+      "title": "Kirikiroid2-NX2",
+      "author": "pdapandapda",
+      "description": "Port of the Kirikiroid2 app (KiriKiri2 / krkr visual novel player) built from zeas2's Kirikiroid2 1.3.9 source: TJS2, KAG/KAGEX, XP3 archives with xp3filter.tjs, video, voice and saves. Copy a game folder to the SD card as on Android (e.g. sdmc:/kirikiri/<game>/) and open its data.xp3. Bring your own games.",
+      "icon": "https://raw.githubusercontent.com/pdapandapda/Kirikiroid2-NX2/main/platforms/switch/icon.jpg",
+      "url": "https://github.com/pdapandapda/Kirikiroid2-NX2",
+      "release": "latest",
+      "asset": "kirikiroid2-nx2.nro"
+    }
+  ]
+}
