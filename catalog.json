@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 101,
+  "count": 104,
   "packages": [
     {
       "name": "abreloaded",
@@ -373,6 +373,27 @@
       "size": 12271338
     },
     {
+      "name": "hbmenu-official",
+      "title": "hbmenu (official)",
+      "author": "ouncebrew",
+      "description": "The stock ounce-hbmenu from the latest kaiHEN release, in place of a custom hbmenu. It updates when kaiHEN does.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "target": "sdmc:/",
+      "stripPrefix": "sdcard/",
+      "extractOnly": [
+        "hbmenu.nro"
+      ],
+      "marker": "sdmc:/hbmenu.nro",
+      "shortcut": false,
+      "release_tag": "20261201.1",
+      "version": "20261201.1",
+      "asset": "kaiHEN-20261201.1.zip",
+      "download_url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
+      "sha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
+      "size": 20965958,
+      "published": 1796144439
+    },
+    {
       "name": "jak-s2",
       "title": "OpenGOAL (Jak and Daxter)",
       "author": "fildicio, CL0SSIFY",
@@ -453,6 +474,31 @@
       "release_tag": "1.1.1",
       "download_url": "https://github.com/BlafKing/KaiDump/releases/download/1.1.1/KaiDump.nro",
       "size": 19840553
+    },
+    {
+      "name": "kaihen",
+      "title": "kaiHEN",
+      "author": "ouncebrew",
+      "description": "kaiHEN from its latest release: RO, HEN, the game loader, the attach module, the shared libraries and OunceShell. hbmenu is kept. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so update the launcher's kaiHEN folder too.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "target": "sdmc:/",
+      "stripPrefix": "sdcard/",
+      "extractOnly": [
+        "kaihen/bin/",
+        "kaihen/lib/",
+        "kaihen/system.json",
+        "switch/ounceshell/"
+      ],
+      "marker": "sdmc:/kaihen/bin/hen/main",
+      "system": true,
+      "shortcut": false,
+      "release_tag": "20261201.1",
+      "version": "20261201.1",
+      "asset": "kaiHEN-20261201.1.zip",
+      "download_url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
+      "sha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
+      "size": 20965958,
+      "published": 1796144439
     },
     {
       "name": "kaihen-libs",
@@ -796,6 +842,10 @@
       "shortcut": false,
       "sha256": "77eb86ee2825b09e813bbaf3a26505140e55f6f49afb4abd36d84da8f4ce88b9",
       "published": 1795893790,
+      "suggests": [
+        "okaihen",
+        "hbmenu"
+      ],
       "release_tag": "build-ed5db96d79a6946ce3ef5a524282692c655880dd",
       "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader/releases/download/build-ed5db96d79a6946ce3ef5a524282692c655880dd/nup-loader.zip",
       "size": 669846
@@ -830,6 +880,28 @@
       "release_tag": "2.0.0-switch2-1",
       "download_url": "https://github.com/wowilookgood/NXGallery/releases/download/2.0.0-switch2-1/NXGallery-hen.nro",
       "size": 20421866
+    },
+    {
+      "name": "okaihen",
+      "title": "okaiHEN",
+      "author": "Doofenshmirtz Homebrew Incorporated (Miella Selene)",
+      "description": "okaiHEN's RO and HEN from its latest build, in place of kaiHEN's. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so use okaiHEN's bootstrap.bin there too.",
+      "icon": "https://raw.githubusercontent.com/HerXayah/brewstore-repo/main/packages/okaihen/icon.jpg",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
+      "asset": "okaihen.zip",
+      "target": "sdmc:/kaihen/bin",
+      "extractOnly": [
+        "ro/main",
+        "hen/main"
+      ],
+      "system": true,
+      "shortcut": false,
+      "release_tag": "build-4c138f549f9f75a115d8ec27160395e3f79d16c3",
+      "version": "build-4c138f5",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen/releases/download/build-4c138f549f9f75a115d8ec27160395e3f79d16c3/okaihen.zip",
+      "sha256": "0ba2e2679e6f17fefe94a27792ae537dff50621b4a474e349c9556a645fd7bc6",
+      "size": 250101,
+      "published": 1796163411
     },
     {
       "name": "openblops",
@@ -1421,15 +1493,15 @@
       "author": "Rodpad",
       "description": "NES emulator for Switch 2 with Nestopia UE and QuickNES cores.",
       "icon": "https://raw.githubusercontent.com/Rodpad/SW2NES/main/hbmenu/sw2nes.jpg",
-      "version": "v2.16.1",
+      "version": "v2.17.0",
       "url": "https://github.com/Rodpad/SW2NES",
       "asset": "sw2nes.nro",
       "target": "sdmc:/switch/sw2nes",
-      "sha256": "2d23e01e03b9cbe5ddf7ddb5299475929c6fdb80c6eda320615e2261592a3234",
-      "published": 1795949773,
-      "release_tag": "v2.16.1",
-      "download_url": "https://github.com/Rodpad/SW2NES/releases/download/v2.16.1/sw2nes.nro",
-      "size": 23292134
+      "sha256": "093acc7d96bb1fb9b477fca8fdd1ba69afa116ecde18e793afe371eb7b91e456",
+      "published": 1796167777,
+      "release_tag": "v2.17.0",
+      "download_url": "https://github.com/Rodpad/SW2NES/releases/download/v2.17.0/sw2nes.nro",
+      "size": 23378150
     },
     {
       "name": "sw2ps2",
@@ -1437,15 +1509,15 @@
       "author": "Rodpad",
       "description": "PlayStation 2 emulator for Switch 2 based on OunceSX2. Needs your own PS2 BIOS in /bios/ps2 and games in /roms/ps2.",
       "icon": "https://raw.githubusercontent.com/Rodpad/SW2PS2/main/sw2ps2.jpg",
-      "version": "v1.6.1",
+      "version": "v1.7.0",
       "url": "https://github.com/Rodpad/SW2PS2",
       "asset": "sw2ps2.nro",
       "target": "sdmc:/switch/sw2ps2",
-      "sha256": "175e683a783bbb9ca99f011e1d6aee92acc98da3601a5ae425572a0ad7d5c65e",
-      "published": 1795949779,
-      "release_tag": "v1.6.1",
-      "download_url": "https://github.com/Rodpad/SW2PS2/releases/download/v1.6.1/sw2ps2.nro",
-      "size": 44849445
+      "sha256": "fd0ffcbc5b1e0a22586decee3b862c39200145d642484abf5bd7ad87d398d9a2",
+      "published": 1796167773,
+      "release_tag": "v1.7.0",
+      "download_url": "https://github.com/Rodpad/SW2PS2/releases/download/v1.7.0/sw2ps2.nro",
+      "size": 54897641
     },
     {
       "name": "sw2snes",
@@ -1453,15 +1525,15 @@
       "author": "Rodpad",
       "description": "SNES emulator for Switch 2 based on Snes9x.",
       "icon": "https://raw.githubusercontent.com/Rodpad/SW2SNES/main/sw2snes.jpg",
-      "version": "v1.4.1",
+      "version": "v1.5.0",
       "url": "https://github.com/Rodpad/SW2SNES",
       "asset": "sw2snes.nro",
       "target": "sdmc:/switch/sw2snes",
-      "sha256": "b92aa2f3b5e17623ad7703bf184ff97edf496c0a933d9ad42adaaffafdb7c5e5",
-      "published": 1795949769,
-      "release_tag": "v1.4.1",
-      "download_url": "https://github.com/Rodpad/SW2SNES/releases/download/v1.4.1/sw2snes.nro",
-      "size": 22992200
+      "sha256": "4476715fbe30cee0576a4f67a64c9db80515a23201542f13e75a217c8dd93d95",
+      "published": 1796167781,
+      "release_tag": "v1.5.0",
+      "download_url": "https://github.com/Rodpad/SW2SNES/releases/download/v1.5.0/sw2snes.nro",
+      "size": 23082312
     },
     {
       "name": "sw2transfer",
