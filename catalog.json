@@ -86,16 +86,16 @@
       "title": "Brewstore",
       "author": "HerXayah",
       "description": "Homebrew store for Nintendo Switch 2.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "url": "https://github.com/HerXayah/brewstore",
       "asset": "brewstore.nro",
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/brewstore.nro",
-      "sha256": "475481a2b2c938456d193e5233d41afe955f901c62912948ca5523530d1da963",
-      "published": 1795284483,
-      "release_tag": "1.3.1",
-      "download_url": "https://github.com/HerXayah/brewstore/releases/download/1.3.1/brewstore.nro",
-      "size": 967718
+      "sha256": "8a76c768d0ddb31cfbbf087a9034581d3cf83d2698bb0bb7cc49428905075dcd",
+      "published": 1796172239,
+      "release_tag": "1.4.0",
+      "download_url": "https://github.com/HerXayah/brewstore/releases/download/1.4.0/brewstore.nro",
+      "size": 1004582
     },
     {
       "name": "ButtonBreakSwitch2",
