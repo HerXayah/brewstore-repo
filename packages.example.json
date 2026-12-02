@@ -20,7 +20,6 @@
       "marker": "sdmc:/switch/example-homebrew/example.nro", // <Optional> installed-file check
       "shortcut": true, // <Optional> create an hbmenu shortcut
       "extractOnly": ["example.nro", "romfs/"], // <Optional> 1-8 archive paths (after stripPrefix) to install; a trailing / takes a folder
-      "suggests": ["example-library"], // <Optional> 1-4 package names brewstore offers to install alongside
       "prerelease": false, // <Optional> true allows prerelease tags
       "rehash": false, // <Optional> true forces a fresh asset download while hashing
       "allowUnsafeTarget": false // <Optional> maintainer-only opt-in for sensitive targets
@@ -50,7 +49,7 @@
       "asset": "libexample.so.1", // <Optional> the library file itself or an archive of libraries
       "target": "sdmc:/kaihen/lib", // <Required for libraries> kaiHEN's library folder
       "marker": "sdmc:/kaihen/lib/libexample.so.1", // <Optional> installed-file check
-      "provides": ["libexample.so.1"], // <Required for libraries> 1-8 sonames this package installs; never kaiHEN's own
+      "provides": ["libexample.so.1"], // <Required for libraries> 1-8 sonames this package installs (unique across the catalogue; never kaiHEN's own)
       "shortcut": false // <Optional> libraries are not apps
     }
   ]

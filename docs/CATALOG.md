@@ -32,7 +32,6 @@ Common optional fields:
 | `extractOnly` | Archive paths (after `stripPrefix`) to install; everything else in the archive is skipped. A path ending in `/` takes that folder. |
 | `system` | Only for kaiHEN's own packages (`kaihen-libs`, `kaihen`, `okaihen`); see [kaiHEN's libraries](#kaihens-libraries). |
 | `provides` | Library packages only: the shared libraries (`libfoo.so.1`) the package installs into `sdmc:/kaihen/lib`. See [Library packages](#library-packages). |
-| `suggests` | Other packages (by `name`) that brewstore offers to install with this one. See [Suggested packages](#suggested-packages). |
 
 ### Templates
 
@@ -81,8 +80,7 @@ The generator enforces the same limits as the client:
 | `published` | integer epoch |
 | `target` | `sdmc:/`, `sdmc:/switch`, `sdmc:/switch/<path>`, `sdmc:/kaihen/lib` (library packages only) or `sdmc:/kaihen` or `sdmc:/kaihen/bin` (system packages only), 255 chars |
 | `extractOnly` | 1 to 8 relative paths, no `..`, 127 chars each |
-| `provides` | 1 to 8 distinct names like `libfoo.so.1`, 63 chars each; only with target `sdmc:/kaihen/lib` |
-| `suggests` | 1 to 4 distinct package names, each an existing package other than itself |
+| `provides` | 1 to 8 distinct names like `libfoo.so.1`, 63 chars each, unique across the catalogue; only with target `sdmc:/kaihen/lib` (or `system: true`) |
 | `marker` | `sdmc:/...`, not root, 511 chars |
 | `stripPrefix` | relative, no `..`, 127 chars |
 
@@ -121,11 +119,9 @@ release: it downloads `kaiHEN-<tag>.zip` and, with `stripPrefix`
 `sdcard/kaihen/` and `extractOnly` `["lib/", "system.json"]`, installs only
 `sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json`.
 
-kaiHEN's own packages have `system: true`, which lets them write the files
-`system.json` lists. The builder allows system packages only from
-`https://github.com/ouncebrew/kaihen` and
-`https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen`, with target
-`sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin`, and always with
+kaiHEN's own packages have `system: true` (maintainer-only), which lets them
+write the files `system.json` lists. The builder requires system packages to
+target `sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin` and always specify
 `extractOnly`. Brewstore never removes a system package.
 
 | Package | Installs |
@@ -151,23 +147,6 @@ its NRO and installs every missing library that a catalogue package
 library while any installed package still uses it, and removes a library that
 it installed as a dependency together with the last package that used it.
 Brewstore versions before library support skip these packages.
-
-## Suggested packages
-
-`suggests` names packages that go well with this one:
-
-```json
-"suggests": ["okaihen", "hbmenu"]
-```
-
-When the user installs the package on its own, brewstore lists the suggested
-packages that are not installed yet and asks **Install all** or **Only
-<title>**. Suggestions install first. Brewstore does not ask during a marked
-batch install or when installing a chosen version from the Versions screen.
-
-Suggestions always offer the version the catalogue currently lists; they cannot
-pin a version. The builder rejects a package that suggests itself, a duplicate
-entry, or a name that no package in `packages/` has.
 
 ## Sensitive targets
 

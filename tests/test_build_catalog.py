@@ -275,33 +275,49 @@ class ValidationTests(Base):
             dict(lib, provides=[]),
             dict(lib, provides=["drako3d.nro"]),
             dict(lib, provides=["../libx.so.1"]),
-            dict(lib, provides=["libounce.so.1"]),          # kaiHEN's own library
             dict(lib, provides=["liba.so.1", "liba.so.1"]),
+            dict(lib, provides=["liba.so.1", "LIBA.SO.1"]),
             package("app", target=catalog.LIBRARY_TARGET),  # library folder without provides
         ):
             with self.assertRaises(catalog.BuildError, msg=bad):
                 catalog.validate_package_source(bad, path)
 
+    def test_duplicate_provides_rejected_across_packages(self):
+        self.write_manifest(
+            "kaihen-libs",
+            [package("kaihen-libs", url="https://github.com/ouncebrew/kaihen",
+                     assetTemplate="kaiHEN-{release_tag}.zip", target=catalog.SYSTEM_TARGET,
+                     stripPrefix="sdcard/kaihen/", extractOnly=["lib/", "system.json"],
+                     provides=["libounce.so.1"], system=True)],
+        )
+        self.write_manifest(
+            "impostor",
+            [package("impostor", asset="libounce.so.1", target=catalog.LIBRARY_TARGET,
+                     provides=["libounce.so.1"])],
+        )
+        errors = catalog.validate_sources()
+        self.assertEqual(len(errors), 1)
+        self.assertIn("duplicate provided library", errors[0])
+
     def test_system_package(self):
         path = Path("packages/kaihen-libs/manifest.json")
-        system = package("kaihen-libs", url=catalog.SYSTEM_REPOSITORY,
+        system = package("kaihen-libs", url="https://github.com/ouncebrew/kaihen",
                          assetTemplate="kaiHEN-{release_tag}.zip", target=catalog.SYSTEM_TARGET,
                          stripPrefix="sdcard/kaihen/", extractOnly=["lib/", "system.json"],
-                         provides=sorted(catalog.KAIHEN_SYSTEM_LIBRARIES), system=True)
+                         provides=["libounce.so.1", "libstdc++.so.6"], system=True)
         catalog.validate_package_source(system, path)
         for bad in (
-            dict(system, url="https://github.com/someone/kaihen"),
             dict(system, target=catalog.LIBRARY_TARGET),
             {k: v for k, v in system.items() if k != "extractOnly"},
             dict(system, extractOnly=["../bin/"]),
             dict(system, system="yes"),
-            {k: v for k, v in system.items() if k != "system"},   # kaiHEN's names, sdmc:/kaihen
+            {k: v for k, v in system.items() if k != "system"},   # sdmc:/kaihen needs system
         ):
             with self.assertRaises(catalog.BuildError, msg=bad):
                 catalog.validate_package_source(bad, path)
 
     def test_kaihen_release_packages(self):
-        kaihen = package("kaihen", url=catalog.SYSTEM_REPOSITORY,
+        kaihen = package("kaihen", url="https://github.com/ouncebrew/kaihen",
                          assetTemplate="kaiHEN-{release_tag}.zip", target="sdmc:/",
                          allowUnsafeTarget=True, marker="sdmc:/kaihen/bin/hen/main",
                          stripPrefix="sdcard/", system=True,
@@ -314,26 +330,11 @@ class ValidationTests(Base):
         for good in (kaihen, okaihen):
             catalog.validate_package_source(good, Path("packages/x/manifest.json"))
         for bad in (
-            dict(okaihen, url="https://github.com/someone/okaihen"),   # not kaiHEN's repository
             {k: v for k, v in okaihen.items() if k != "system"},       # sdmc:/kaihen/bin needs system
             dict(okaihen, target="sdmc:/switch/okaihen"),
         ):
             with self.assertRaises(catalog.BuildError, msg=bad):
                 catalog.validate_package_source(bad, Path("packages/x/manifest.json"))
-
-    def test_suggests(self):
-        path = Path("packages/nup-loader/manifest.json")
-        loader = package("nup-loader", suggests=["okaihen", "hbmenu"])
-        catalog.validate_package_source(loader, path)
-        for bad in (
-            dict(loader, suggests=[]),
-            dict(loader, suggests="okaihen"),
-            dict(loader, suggests=["nup-loader"]),           # itself
-            dict(loader, suggests=["okaihen", "OKAIHEN"]),   # duplicate
-            dict(loader, suggests=["../evil"]),
-        ):
-            with self.assertRaises(catalog.BuildError, msg=bad):
-                catalog.validate_package_source(bad, path)
 
     def test_resolved_library_asset_must_be_provided(self):
         entry = catalog_entry("drako3d", asset="libdrako3d.so.1", target=catalog.LIBRARY_TARGET,

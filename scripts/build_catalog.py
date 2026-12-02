@@ -51,27 +51,14 @@ PACKAGE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$")
 LIBRARY_TARGET = "sdmc:/kaihen/lib"
 SONAME_RE = re.compile(r"lib[A-Za-z0-9._+-]*\.so(\.[0-9]+)*")
 MAX_PROVIDES = 8
-# kaiHEN's release ships these in sdmc:/kaihen/lib and lists them in
-# sdmc:/kaihen/system.json; kaiHEN owns them, so no package may provide them.
-KAIHEN_SYSTEM_LIBRARIES = frozenset({
-    "libounce.so.1", "libstdc++.so.6", "libouncevk.so.1", "libouncevk-gl.so.1",
-    "libvulkan.so.1", "libEGL.so.1", "libGLESv2.so.2", "libGL.so.1",
-})
 ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz", ".tar.xz", ".txz")
-# System packages install parts of kaiHEN from kaiHEN's or okaiHEN's releases:
-# its libraries and system.json, or RO, HEN and the rest of sdcard/. Only they
-# may write into sdmc:/kaihen or provide kaiHEN's libraries, and only from these
-# repositories, into these targets.
+# System packages install parts of kaiHEN (its libraries and system.json, or RO,
+# HEN and the rest of sdcard/). Only they may write into sdmc:/kaihen or
+# sdmc:/kaihen/bin, and they must always declare extractOnly.
 SYSTEM_TARGET = "sdmc:/kaihen"
 SYSTEM_BIN_TARGET = "sdmc:/kaihen/bin"
-SYSTEM_REPOSITORY = "https://github.com/ouncebrew/kaihen"
-SYSTEM_REPOSITORIES = frozenset({
-    SYSTEM_REPOSITORY,
-    "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
-})
 SYSTEM_TARGETS = frozenset({"sdmc:/", SYSTEM_TARGET, SYSTEM_BIN_TARGET})
 MAX_EXTRACT_ONLY = 8
-MAX_SUGGESTS = 4
 
 # A run-local cache avoids querying the same repository more than once.
 _RELEASE_CACHE: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -578,21 +565,6 @@ def validate_extract_only(package: dict[str, Any]) -> None:
         validate_strip_prefix(path)
 
 
-def validate_suggests(package: dict[str, Any]) -> None:
-    if "suggests" not in package:
-        return
-    name = package.get("name", "?")
-    suggests = package["suggests"]
-    if (not isinstance(suggests, list) or not 1 <= len(suggests) <= MAX_SUGGESTS
-            or len({str(item).casefold() for item in suggests}) != len(suggests)):
-        raise BuildError(f"{name}: suggests must list 1 to {MAX_SUGGESTS} distinct package names")
-    for item in suggests:
-        if not isinstance(item, str) or not PACKAGE_NAME_RE.fullmatch(item):
-            raise BuildError(f"{name}: suggests entry {item!r} is not a package name")
-        if item.casefold() == str(name).casefold():
-            raise BuildError(f"{name}: a package cannot suggest itself")
-
-
 def validate_provides(package: dict[str, Any]) -> None:
     name = package.get("name", "?")
     provides = package.get("provides")
@@ -601,28 +573,24 @@ def validate_provides(package: dict[str, Any]) -> None:
     if not isinstance(system, bool):
         raise BuildError(f"{name}: system must be true or false")
     if system:
-        if (package.get("url") not in SYSTEM_REPOSITORIES or target not in SYSTEM_TARGETS
-                or not package.get("extractOnly")):
+        if target not in SYSTEM_TARGETS or not package.get("extractOnly"):
             raise BuildError(
-                f"{name}: a system package installs a release of "
-                f"{', '.join(sorted(SYSTEM_REPOSITORIES))} into one of "
-                f"{', '.join(sorted(SYSTEM_TARGETS))} and needs extractOnly"
+                f"{name}: a system package needs target in "
+                f"{', '.join(sorted(SYSTEM_TARGETS))} and extractOnly"
             )
     elif target in (SYSTEM_TARGET, SYSTEM_BIN_TARGET):
-        raise BuildError(f"{name}: target {target} is only for kaiHEN's own packages")
+        raise BuildError(f"{name}: target {target} is only for system packages")
     if provides is None:
         if target == LIBRARY_TARGET:
             raise BuildError(f"{name}: target {LIBRARY_TARGET} is only for packages with provides")
         return
     if (not isinstance(provides, list) or not 1 <= len(provides) <= MAX_PROVIDES
-            or len(set(provides)) != len(provides)):
+            or len({str(soname).casefold() for soname in provides}) != len(provides)):
         raise BuildError(f"{name}: provides must list 1 to {MAX_PROVIDES} distinct library names")
     for soname in provides:
         if (not isinstance(soname, str) or len(soname) > 63
                 or not SONAME_RE.fullmatch(soname)):
             raise BuildError(f"{name}: provides entry {soname!r} is not a library name like libfoo.so.1")
-        if soname in KAIHEN_SYSTEM_LIBRARIES and not system:
-            raise BuildError(f"{name}: {soname} comes with kaiHEN and cannot be provided by a package")
     if not system and target != LIBRARY_TARGET:
         raise BuildError(f"{name}: a package with provides needs target {LIBRARY_TARGET}")
 
@@ -658,7 +626,6 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
                 "set allowUnsafeTarget only as a maintainer"
             )
     validate_extract_only(package)
-    validate_suggests(package)
     validate_provides(package)
     if "marker" in package:
         validate_marker(package["marker"])
@@ -826,7 +793,7 @@ def atomic_write(path: Path, content: bytes) -> None:
 def validate_sources() -> list[str]:
     errors: list[str] = []
     seen: dict[str, str] = {}
-    suggestions: list[tuple[str, str, str]] = []
+    provided: dict[str, str] = {}
     for manifest_path in sorted(PACKAGES_DIR.glob("*/manifest.json")):
         relpath = manifest_path.relative_to(ROOT).as_posix()
         try:
@@ -850,14 +817,17 @@ def validate_sources() -> list[str]:
                         f"duplicate package name {package['name']!r}; "
                         f"already defined by {seen[key]}"
                     )
+                for soname in package.get("provides", []):
+                    soname_key = soname.casefold()
+                    if soname_key in provided:
+                        raise BuildError(
+                            f"duplicate provided library {soname!r}; "
+                            f"already provided by {provided[soname_key]}"
+                        )
+                    provided[soname_key] = package["name"]
                 seen[key] = relpath
-                for suggested in package.get("suggests", []):
-                    suggestions.append((relpath, package["name"], suggested))
             except BuildError as exc:
                 errors.append(f"{relpath}: {exc}")
-    for relpath, name, suggested in suggestions:
-        if suggested.casefold() not in seen:
-            errors.append(f"{relpath}: {name} suggests {suggested!r}, which is not a package")
     return errors
 
 
@@ -951,6 +921,17 @@ def build_catalog(
                 errors.append(f"--only {key}: no package was produced")
 
     output_packages.sort(key=lambda item: str(item.get("name", "")).casefold())
+    provided: dict[str, str] = {}
+    for item in output_packages:
+        for soname in item.get("provides", []):
+            soname_key = str(soname).casefold()
+            if soname_key in provided:
+                errors.append(
+                    f"{item.get('name', '?')}: duplicate provided library {soname!r}; "
+                    f"already provided by {provided[soname_key]}"
+                )
+            else:
+                provided[soname_key] = str(item.get("name", "?"))
     catalog = {
         "schema_version": SCHEMA_VERSION,
         "count": len(output_packages),
