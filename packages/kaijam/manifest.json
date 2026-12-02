@@ -1,0 +1,14 @@
+{
+  "packages": [
+    {
+      "name": "kaijam",
+      "title": "KaiJam",
+      "author": "Mizuiro",
+      "description": "A musician's app for Switch 2: a metronome from 20 to 300 bpm that never drifts, with time signatures, accents, subdivisions and tap tempo; reference tones for every note and the strings of guitars, basses, ukulele, violin, cello and more, A4 from 415 to 466 Hz; and a tuner for plucked strings with the console's microphone, still a work in progress. A practice counter; no sound is saved or sent. 9 languages.",
+      "icon": "https://raw.githubusercontent.com/mizuiroame/kaijam/main/icon.jpg",
+      "url": "https://github.com/mizuiroame/kaijam",
+      "release": "latest",
+      "asset": "KaiJam.nro"
+    }
+  ]
+}
