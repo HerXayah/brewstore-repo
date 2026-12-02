@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 105,
+  "count": 109,
   "packages": [
     {
       "name": "abreloaded",
@@ -135,14 +135,14 @@
       "title": "Checkpoint",
       "author": "wowilookgood, FlagBrew",
       "description": "Save manager for Switch games.",
-      "version": "v5.3.0-switch2-1",
+      "version": "v5.3.0-switch2-2",
       "url": "https://github.com/wowilookgood/Checkpoint",
       "asset": "Checkpoint-hen.nro",
-      "sha256": "aa11bf9567b5469bd8a2479e2060c8be1c4beb3f82cb4370233f68e5cab58fc2",
-      "published": 1794619420,
-      "release_tag": "v5.3.0-switch2-1",
-      "download_url": "https://github.com/wowilookgood/Checkpoint/releases/download/v5.3.0-switch2-1/Checkpoint-hen.nro",
-      "size": 21280085
+      "sha256": "febbf4b7db74664a63b99ceafc900f1b419ab61c58652ca1a2ce6f63df860dfe",
+      "published": 1796222857,
+      "release_tag": "v5.3.0-switch2-2",
+      "download_url": "https://github.com/wowilookgood/Checkpoint/releases/download/v5.3.0-switch2-2/Checkpoint-hen.nro",
+      "size": 21362261
     },
     {
       "name": "chocolate-doom-nx",
@@ -444,6 +444,21 @@
       "size": 168597
     },
     {
+      "name": "kaicanvas",
+      "title": "KaiCanvas",
+      "author": "Mizuiro",
+      "description": "Notes and drawing for Switch 2: notebooks of pages (16:9, A4 or Letter; plain, ruled, grid or dotted) to draw on with a finger, the sticks or a Joy-Con 2 as a mouse. Pen, highlighter and eraser in eight colors and widths, smoothed lines, zoom, 500 undos per page kept after closing, and saving as you draw with three backups. Pages saved as pictures. A library with covers, recents and a trash. 9 languages.",
+      "icon": "https://raw.githubusercontent.com/mizuiroame/kaicanvas/main/icon.jpg",
+      "url": "https://github.com/mizuiroame/kaicanvas",
+      "asset": "KaiCanvas.nro",
+      "release_tag": "v0.1.1",
+      "version": "v0.1.1",
+      "download_url": "https://github.com/mizuiroame/kaicanvas/releases/download/v0.1.1/KaiCanvas.nro",
+      "sha256": "eeed23ac0fa3930a52457f9ed391d69feae5abc18fc324ae346cd9e2b16c852e",
+      "size": 19255700,
+      "published": 1796176532
+    },
+    {
       "name": "kaicards",
       "title": "KaiCards",
       "author": "Mizuiro",
@@ -534,6 +549,36 @@
       "published": 1796144439
     },
     {
+      "name": "kaijam",
+      "title": "KaiJam",
+      "author": "Mizuiro",
+      "description": "A musician's app for Switch 2: a metronome from 20 to 300 bpm that never drifts, with time signatures, accents, subdivisions and tap tempo; reference tones for every note and the strings of guitars, basses, ukulele, violin, cello and more, A4 from 415 to 466 Hz; and a tuner for plucked strings with the console's microphone, still a work in progress. A practice counter; no sound is saved or sent. 9 languages.",
+      "icon": "https://raw.githubusercontent.com/mizuiroame/kaijam/main/icon.jpg",
+      "url": "https://github.com/mizuiroame/kaijam",
+      "asset": "KaiJam.nro",
+      "release_tag": "v0.1.1",
+      "version": "v0.1.1",
+      "download_url": "https://github.com/mizuiroame/kaijam/releases/download/v0.1.1/KaiJam.nro",
+      "sha256": "485daad611d2ec9819afce5cd4121432532d6a6d94d545e6fff0bcf8db1dcf1d",
+      "size": 18286315,
+      "published": 1796179360
+    },
+    {
+      "name": "kaijisho",
+      "title": "KaiJisho",
+      "author": "Mizuiro",
+      "description": "An offline Japanese dictionary for Switch 2: more than 219,000 words from JMdict, searched in Japanese, romaji or English, conjugated words led to their dictionary form, and kanji found by writing them with a finger, by components or by reading, with their strokes drawn. Estimated JLPT levels, example sentences from Tatoeba, favorites and history. Installed with its data; what you look up never leaves the console. Text size for the whole app, 9 languages.",
+      "icon": "https://raw.githubusercontent.com/mizuiroame/kaijisho/main/icon.jpg",
+      "url": "https://github.com/mizuiroame/kaijisho",
+      "asset": "KaiJisho-with-data.zip",
+      "release_tag": "v0.2.0",
+      "version": "v0.2.0",
+      "download_url": "https://github.com/mizuiroame/kaijisho/releases/download/v0.2.0/KaiJisho-with-data.zip",
+      "sha256": "db5f49ae8d95cf499ac80a931f13663d01e1a29fb941ac94c8ca94f480b52b8d",
+      "size": 35969944,
+      "published": 1796169978
+    },
+    {
       "name": "kaikart",
       "title": "KaiKart",
       "author": "6rimson",
@@ -547,6 +592,21 @@
       "sha256": "d4e605294be234463752cfb4b086ab7a789c72d943ffdb1fe0d49ff1462ab79c",
       "size": 2349978,
       "published": 1795669277
+    },
+    {
+      "name": "kaiphotos",
+      "title": "KaiPhotos",
+      "author": "Mizuiro",
+      "description": "Your photos on the Switch 2's microSD card, by month and day, album, folder and favorites. JPEG, PNG, WebP and GIF up to 200 megapixels, turned as their EXIF says, zoomed to every pixel, with a slideshow and each photo's camera and exposure, and the console's captures on the card as an album of their own. It only reads: no photo is changed or deleted, nor leaves the console. Touch and buttons, 9 languages.",
+      "icon": "https://raw.githubusercontent.com/mizuiroame/kaiphotos/main/icon.jpg",
+      "url": "https://github.com/mizuiroame/kaiphotos",
+      "asset": "KaiPhotos.nro",
+      "release_tag": "v0.1.0",
+      "version": "v0.1.0",
+      "download_url": "https://github.com/mizuiroame/kaiphotos/releases/download/v0.1.0/KaiPhotos.nro",
+      "sha256": "8d6791b3b81927412a838aa7c7d756953885e4288fe254d28f58da585f51c43c",
+      "size": 19159057,
+      "published": 1796150666
     },
     {
       "name": "kaiplayer",
@@ -1095,12 +1155,12 @@
       "asset": "PKForge.nro",
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/PKForge.nro",
-      "release_tag": "v0.5.0",
-      "version": "v0.5.0",
-      "download_url": "https://github.com/silver115/PKForge-Switch2/releases/download/v0.5.0/PKForge.nro",
-      "sha256": "2cab1d8d6d4c270dc32e3d2f5149add0cf17fbbb0c11c558737c3bb0f90fd5b6",
-      "size": 204550609,
-      "published": 1796024546
+      "release_tag": "v0.5.1",
+      "version": "v0.5.1",
+      "download_url": "https://github.com/silver115/PKForge-Switch2/releases/download/v0.5.1/PKForge.nro",
+      "sha256": "b538dc3e350dda447067028d8b36a42d0a5ed65b388d23fc9bd520a247bf9736",
+      "size": 204603601,
+      "published": 1796203848
     },
     {
       "name": "pksm",
