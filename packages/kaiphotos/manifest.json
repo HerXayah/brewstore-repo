@@ -4,7 +4,7 @@
       "name": "kaiphotos",
       "title": "KaiPhotos",
       "author": "Mizuiro",
-      "description": "Your photos on the Switch 2's microSD card, by month and day, album, folder and favorites. JPEG, PNG, WebP and GIF up to 200 megapixels, turned as their EXIF says, zoomed to every pixel, with a slideshow and each photo's camera and exposure. It only reads: no photo is changed or deleted, and nothing leaves the console. Touch and buttons, English and Spanish.",
+      "description": "Your photos on the Switch 2's microSD card, by month and day, album, folder and favorites. JPEG, PNG, WebP and GIF up to 200 megapixels, turned as their EXIF says, zoomed to every pixel, with a slideshow and each photo's camera and exposure, and the console's captures on the card as an album of their own. It only reads: no photo is changed or deleted, nor leaves the console. Touch and buttons, 9 languages.",
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaiphotos/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaiphotos",
       "release": "latest",
