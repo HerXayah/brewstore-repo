@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "bo2-requiem-nx",
+      "title": "Black Ops II Requiem",
+      "author": "HDErick",
+      "description": "Call of Duty: Black Ops II (Steam) port for Switch 2: campaign, multiplayer and zombies. Requires your own game files.",
+      "url": "https://github.com/HDErick/BO2-Requiem-NX",
+      "release": "latest",
+      "asset": "bo2requiem-Switch2.zip",
+      "stripPrefix": "switch/t6gameSW2/",
+      "target": "sdmc:/switch/t6gameSW2",
+      "marker": "sdmc:/switch/t6gameSW2/t6gameSW2.nro"
+    }
+  ]
+}

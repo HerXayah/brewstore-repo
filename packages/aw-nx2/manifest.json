@@ -1,0 +1,15 @@
+{
+  "packages": [
+    {
+      "name": "aw-nx2",
+      "title": "Advanced Warfare",
+      "author": "HDErick",
+      "description": "Call of Duty: Advanced Warfare static recompilation for Switch 2. Launcher only: build the game data from your own discs with the project's setup.sh and copy it to the SD card.",
+      "url": "https://github.com/HDErick/aw-nx2",
+      "release": "latest",
+      "asset": "aw-nx2.nro",
+      "target": "sdmc:/switch/aw-nx2",
+      "marker": "sdmc:/switch/aw-nx2/aw-nx2.nro"
+    }
+  ]
+}

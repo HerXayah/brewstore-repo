@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "recharged-nx2",
+      "title": "Recharged",
+      "author": "HDErick",
+      "description": "Mario Strikers Charged decompilation port for Switch 2. Put your own Wii disc image (.iso, .rvz or .wbfs) in switch/recharged/game.",
+      "url": "https://github.com/HDErick/recharged-nx2",
+      "release": "latest",
+      "asset": "recharged-switch2.zip",
+      "stripPrefix": "switch/recharged/",
+      "target": "sdmc:/switch/recharged",
+      "marker": "sdmc:/switch/recharged/recharged.nro"
+    }
+  ]
+}

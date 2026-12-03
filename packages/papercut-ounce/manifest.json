@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "papercut-ounce",
+      "title": "Paper Cut",
+      "author": "TTYD decomp and Paper Cut contributors, Figro",
+      "description": "Paper Mario: The Thousand-Year Door, native Switch 2 port. Put your own GameCube disc dump in switch/PaperCut and launch the NRO matching its region (US, JP or EU).",
+      "icon": "https://gitlab.com/-/project/89837366/uploads/8c0609d580a9c93b247955796291e5fc/icon.jpg",
+      "url": "https://gitlab.com/figro/papercut-ounce",
+      "release": "latest",
+      "assetTemplate": "PaperCut-Switch2-{release_tag}.zip",
+      "stripPrefix": "PaperCut/",
+      "target": "sdmc:/switch/PaperCut",
+      "marker": "sdmc:/switch/PaperCut/ttyd-us.nro"
+    }
+  ]
+}

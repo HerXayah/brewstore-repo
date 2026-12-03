@@ -1,0 +1,15 @@
+{
+  "packages": [
+    {
+      "name": "local-update-tool",
+      "title": "Local Update Tool",
+      "author": "AlexTech01",
+      "description": "Installs game updates from another console through \"Match Version With Local Users\", including ones that would normally be rejected.",
+      "url": "https://github.com/AlexTech01/local-update-tool",
+      "release": "latest",
+      "asset": "local-update-tool.nro",
+      "target": "sdmc:/switch/local-update-tool",
+      "marker": "sdmc:/switch/local-update-tool/local-update-tool.nro"
+    }
+  ]
+}

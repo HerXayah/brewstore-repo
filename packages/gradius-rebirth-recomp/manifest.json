@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "gradius-rebirth-recomp",
+      "title": "Gradius ReBirth",
+      "author": "mysterypaintwo",
+      "description": "Gradius ReBirth (WiiWare) recompiled for Switch 2. Put your own WAD in switch/GradiusNX2; the first start unpacks it.",
+      "url": "https://github.com/mysterypaintwo/gradius-rebirth-recomp",
+      "release": "latest",
+      "assetTemplate": "ReBirthNX-{version}-switch2.zip",
+      "stripPrefix": "switch/GradiusNX2/",
+      "target": "sdmc:/switch/GradiusNX2",
+      "marker": "sdmc:/switch/GradiusNX2/gradius.nro"
+    }
+  ]
+}
