@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 109,
+  "count": 115,
   "packages": [
     {
       "name": "abreloaded",
@@ -30,6 +30,22 @@
       "asset": "akira.nro",
       "download_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.0.5/akira.nro",
       "size": 23195068
+    },
+    {
+      "name": "aw-nx2",
+      "title": "Advanced Warfare",
+      "author": "HDErick",
+      "description": "Call of Duty: Advanced Warfare static recompilation for Switch 2. Launcher only: build the game data from your own discs with the project's setup.sh and copy it to the SD card.",
+      "url": "https://github.com/HDErick/aw-nx2",
+      "asset": "aw-nx2.nro",
+      "target": "sdmc:/switch/aw-nx2",
+      "marker": "sdmc:/switch/aw-nx2/aw-nx2.nro",
+      "release_tag": "v0.3.0",
+      "version": "v0.3.0",
+      "download_url": "https://github.com/HDErick/aw-nx2/releases/download/v0.3.0/aw-nx2.nro",
+      "sha256": "66357674c680dd6f9bff7169451841ed259662503faaa053b99e4e0146eeaa1d",
+      "size": 639549,
+      "published": 1796080888
     },
     {
       "name": "balatro-switch2",
@@ -80,6 +96,23 @@
       "release_tag": "v1.1.0",
       "download_url": "https://github.com/s8n/blacklist-tool/releases/download/v1.1.0/blacklist-tool-switch2.nro",
       "size": 477381
+    },
+    {
+      "name": "bo2-requiem-nx",
+      "title": "Black Ops II Requiem",
+      "author": "HDErick",
+      "description": "Call of Duty: Black Ops II (Steam) port for Switch 2: campaign, multiplayer and zombies. Requires your own game files.",
+      "url": "https://github.com/HDErick/BO2-Requiem-NX",
+      "asset": "bo2requiem-Switch2.zip",
+      "stripPrefix": "switch/t6gameSW2/",
+      "target": "sdmc:/switch/t6gameSW2",
+      "marker": "sdmc:/switch/t6gameSW2/t6gameSW2.nro",
+      "release_tag": "0.4.3",
+      "version": "0.4.3",
+      "download_url": "https://github.com/HDErick/BO2-Requiem-NX/releases/download/0.4.3/bo2requiem-Switch2.zip",
+      "sha256": "37973d5154975dcdc23134fd1a13fba68baa2a233eaf3047bf8d3cc33e902b68",
+      "size": 79008228,
+      "published": 1796076909
     },
     {
       "name": "brewstore",
@@ -321,6 +354,23 @@
       "release_tag": "v1.5.0",
       "download_url": "https://github.com/thcolin/gamepad-media-center-aggregator/releases/download/v1.5.0/GMCA-switch2.nro.zip",
       "size": 21482244
+    },
+    {
+      "name": "gradius-rebirth-recomp",
+      "title": "Gradius ReBirth",
+      "author": "mysterypaintwo",
+      "description": "Gradius ReBirth (WiiWare) recompiled for Switch 2. Put your own WAD in switch/GradiusNX2; the first start unpacks it.",
+      "url": "https://github.com/mysterypaintwo/gradius-rebirth-recomp",
+      "stripPrefix": "switch/GradiusNX2/",
+      "target": "sdmc:/switch/GradiusNX2",
+      "marker": "sdmc:/switch/GradiusNX2/gradius.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "asset": "ReBirthNX-1.0.0-switch2.zip",
+      "download_url": "https://github.com/mysterypaintwo/gradius-rebirth-recomp/releases/download/v1.0.0/ReBirthNX-1.0.0-switch2.zip",
+      "sha256": "cf8627196c00090beb7f766571d40e847e4c92af85a075a065b3f8b7de91196f",
+      "size": 11542615,
+      "published": 1796278088
     },
     {
       "name": "gravity-rush-nx2",
@@ -729,6 +779,22 @@
       "published": 1795819525
     },
     {
+      "name": "local-update-tool",
+      "title": "Local Update Tool",
+      "author": "AlexTech01",
+      "description": "Installs game updates from another console through \"Match Version With Local Users\", including ones that would normally be rejected.",
+      "url": "https://github.com/AlexTech01/local-update-tool",
+      "asset": "local-update-tool.nro",
+      "target": "sdmc:/switch/local-update-tool",
+      "marker": "sdmc:/switch/local-update-tool/local-update-tool.nro",
+      "release_tag": "1.1.0",
+      "version": "1.1.0",
+      "download_url": "https://github.com/AlexTech01/local-update-tool/releases/download/1.1.0/local-update-tool.nro",
+      "sha256": "f2cb0f41845ad767e271fae0d83a7d03893a01ea32e09693a00255875846dadc",
+      "size": 559301,
+      "published": 1796253465
+    },
+    {
       "name": "lswtcs-sx2",
       "title": "LSWTCS SX2",
       "author": "AlvaroEPena, NaGaa95",
@@ -1113,6 +1179,23 @@
       "size": 186145460
     },
     {
+      "name": "papercut-ounce",
+      "title": "Paper Cut",
+      "author": "TTYD decomp and Paper Cut contributors, Figro",
+      "description": "Paper Mario: The Thousand-Year Door, native Switch 2 port. Put your own GameCube disc dump in switch/PaperCut and launch the NRO matching its region (US, JP or EU).",
+      "icon": "https://gitlab.com/-/project/89837366/uploads/8c0609d580a9c93b247955796291e5fc/icon.jpg",
+      "url": "https://gitlab.com/figro/papercut-ounce",
+      "stripPrefix": "PaperCut/",
+      "target": "sdmc:/switch/PaperCut",
+      "marker": "sdmc:/switch/PaperCut/ttyd-us.nro",
+      "release_tag": "v0.6.0-switch2.3",
+      "version": "v0.6.0-switch2.3",
+      "asset": "PaperCut-Switch2-v0.6.0-switch2.3.zip",
+      "download_url": "https://gitlab.com/figro/papercut-ounce/-/releases/v0.6.0-switch2.3/downloads/PaperCut-Switch2-v0.6.0-switch2.3.zip",
+      "sha256": "cbb0a00e89e932d58734e8c7be66080974c2a78a4f068943bedabdf60fbc432a",
+      "published": 1796323455
+    },
+    {
       "name": "perfectdark-switch2",
       "title": "Perfect Dark",
       "author": "OverkillLabs3, Rare",
@@ -1271,6 +1354,23 @@
       "size": 22158224,
       "published": 1795617579,
       "stripPrefix": "switch/reblue/"
+    },
+    {
+      "name": "recharged-nx2",
+      "title": "Recharged",
+      "author": "HDErick",
+      "description": "Mario Strikers Charged decompilation port for Switch 2. Put your own Wii disc image (.iso, .rvz or .wbfs) in switch/recharged/game.",
+      "url": "https://github.com/HDErick/recharged-nx2",
+      "asset": "recharged-switch2.zip",
+      "stripPrefix": "switch/recharged/",
+      "target": "sdmc:/switch/recharged",
+      "marker": "sdmc:/switch/recharged/recharged.nro",
+      "release_tag": "v1.2.0-111",
+      "version": "v1.2.0-111",
+      "download_url": "https://github.com/HDErick/recharged-nx2/releases/download/v1.2.0-111/recharged-switch2.zip",
+      "sha256": "ca27626466dc7b447f8bd38a924f6bc095a6311df2517b95a7d442c0d4e279a5",
+      "size": 18749669,
+      "published": 1796278906
     },
     {
       "name": "reset-launch-version",
