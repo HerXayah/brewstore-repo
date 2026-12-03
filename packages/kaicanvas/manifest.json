@@ -4,7 +4,7 @@
       "name": "kaicanvas",
       "title": "KaiCanvas",
       "author": "Mizuiro",
-      "description": "Notes and drawing for Switch 2: notebooks of pages (16:9, A4 or Letter; plain, ruled, grid or dotted) to draw on with a finger, the sticks or a Joy-Con 2 as a mouse. Pen, highlighter and eraser in eight colors and widths, smoothed lines, zoom, 500 undos per page kept after closing, and saving as you draw with three backups. Pages saved as pictures. A library with covers, recents and a trash. 9 languages.",
+      "description": "Notes and drawing for Switch 2: notebooks of pages (16:9, A4 or Letter; blank, ruled, grid, dotted or pixel paper) to draw on with a finger, the sticks or a Joy-Con 2 as a mouse. Pen with brushes (pencil, marker, soft brush, calligraphy), highlighter, an eraser that can cut, text, shapes, colors of your own, layers, symmetry and pixel art. Zoom, undo kept after closing, and saving as you draw with backups. Pages saved as PNG or vector PDF. 9 languages.",
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaicanvas/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaicanvas",
       "release": "latest",

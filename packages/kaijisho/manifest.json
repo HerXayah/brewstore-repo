@@ -4,7 +4,7 @@
       "name": "kaijisho",
       "title": "KaiJisho",
       "author": "Mizuiro",
-      "description": "An offline Japanese dictionary for Switch 2: more than 219,000 words from JMdict, searched in Japanese, romaji or English, conjugated words led to their dictionary form, and kanji found by writing them with a finger, by components or by reading, with their strokes drawn. Estimated JLPT levels, example sentences from Tatoeba, favorites and history. Installed with its data; what you look up never leaves the console. Text size for the whole app, 9 languages.",
+      "description": "An offline Japanese dictionary for Switch 2: more than 219,000 words from JMdict, searched in Japanese, romaji or English, conjugated words led to their dictionary form, and kanji found by writing them with a finger, by components or by reading, with their strokes drawn. Estimated JLPT levels, example sentences from Tatoeba, optional proper names (JMnedict), favorites saved as a deck for KaiCards and Anki, and history. Installed with its data, which updates from the app; what you look up never leaves the console. 9 languages.",
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaijisho/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaijisho",
       "release": "latest",
