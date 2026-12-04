@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 116,
+  "count": 117,
   "packages": [
     {
       "name": "abreloaded",
@@ -315,6 +315,23 @@
       "sha256": "a72ca2867e6a4e6772105f66c314b412d2533b0d4a2cb26b030b25889f120257",
       "size": 11638495,
       "published": 1796405491
+    },
+    {
+      "name": "firefox-ounce",
+      "title": "Firefox Ounce",
+      "author": "shodowlo",
+      "description": "Firefox ESR browser for Switch 2 under kaiHEN (Linux as a library)",
+      "icon": "https://raw.githubusercontent.com/shodowlo/firefox-ounce/main/gx/nx/icon.jpg",
+      "url": "https://github.com/shodowlo/firefox-ounce",
+      "asset": "firefox-ounce.nro",
+      "target": "sdmc:/switch/firefox-ounce",
+      "marker": "sdmc:/switch/firefox-ounce/firefox-ounce.nro",
+      "release_tag": "v0.1.0",
+      "version": "v0.1.0",
+      "download_url": "https://github.com/shodowlo/firefox-ounce/releases/download/v0.1.0/firefox-ounce.nro",
+      "sha256": "ca8894e57d2aa226343046104f93dc8952e1619bc666771a54146e796e1a3085",
+      "size": 40351709,
+      "published": 1796335710
     },
     {
       "name": "ftpd-plugin",
