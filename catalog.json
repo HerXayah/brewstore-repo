@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 115,
+  "count": 116,
   "packages": [
     {
       "name": "abreloaded",
@@ -168,14 +168,14 @@
       "title": "Checkpoint",
       "author": "wowilookgood, FlagBrew",
       "description": "Save manager for Switch games.",
-      "version": "v5.3.0-switch2-2",
+      "version": "v5.3.0-switch2-3",
       "url": "https://github.com/wowilookgood/Checkpoint",
       "asset": "Checkpoint-hen.nro",
-      "sha256": "febbf4b7db74664a63b99ceafc900f1b419ab61c58652ca1a2ce6f63df860dfe",
-      "published": 1796222857,
-      "release_tag": "v5.3.0-switch2-2",
-      "download_url": "https://github.com/wowilookgood/Checkpoint/releases/download/v5.3.0-switch2-2/Checkpoint-hen.nro",
-      "size": 21362261
+      "sha256": "29ce2ebe25d5c2e2abfff034c35ea1d3b89cfd49c9e955face32e4945b51633b",
+      "published": 1796391229,
+      "release_tag": "v5.3.0-switch2-3",
+      "download_url": "https://github.com/wowilookgood/Checkpoint/releases/download/v5.3.0-switch2-3/Checkpoint-hen.nro",
+      "size": 21403221
     },
     {
       "name": "chocolate-doom-nx",
@@ -293,21 +293,45 @@
       "published": 1795175319
     },
     {
+      "name": "engstrom",
+      "title": "Engstrom",
+      "author": "Fatih Doğan",
+      "description": "An open-source engine for Juiced (2005): street racing, crews, bets and pink slips. Needs your own copy of the PC game's files in sdmc:/switch/engstrom/.",
+      "icon": "https://raw.githubusercontent.com/fthdgn-gh/Engstrom/v0.1.0/cmake/switch2/icon.jpg",
+      "url": "https://github.com/fthdgn-gh/Engstrom",
+      "stripPrefix": "switch/engstrom/",
+      "extractOnly": [
+        "engstrom.nro",
+        "LICENSE",
+        "README.md",
+        "licenses/"
+      ],
+      "target": "sdmc:/switch/engstrom",
+      "marker": "sdmc:/switch/engstrom/engstrom.nro",
+      "release_tag": "v0.1.0",
+      "version": "v0.1.0",
+      "asset": "engstrom-0.1.0-switch2.zip",
+      "download_url": "https://github.com/fthdgn-gh/Engstrom/releases/download/v0.1.0/engstrom-0.1.0-switch2.zip",
+      "sha256": "a72ca2867e6a4e6772105f66c314b412d2533b0d4a2cb26b030b25889f120257",
+      "size": 11638495,
+      "published": 1796405491
+    },
+    {
       "name": "ftpd-plugin",
       "title": "FTPD Plugin",
       "author": "NerdsMcGee",
       "description": "FTP server plugin for kaiHEN.",
-      "version": "v1.0.0",
+      "version": "v1.1.0",
       "url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin",
-      "asset": "kaihen-ftpd-plugin-v1.0.0.zip",
+      "asset": "kaihen-ftpd-plugin-v1.1.0.zip",
       "target": "sdmc:/",
       "marker": "sdmc:/kaihen/plugins/ftpd.nso",
       "shortcut": false,
-      "sha256": "1b796fd08b2bd0ef9e981c7bb0ad70165aa33d961a428424993b1bd16163f086",
-      "published": 1794608342,
-      "release_tag": "v1.0.0",
-      "download_url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin/releases/download/v1.0.0/kaihen-ftpd-plugin-v1.0.0.zip",
-      "size": 61978
+      "sha256": "ac360f9ae201435c8d0bd07cbb43719cbe7b974e2f200b99d50978e123834785",
+      "published": 1796410495,
+      "release_tag": "v1.1.0",
+      "download_url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin/releases/download/v1.1.0/kaihen-ftpd-plugin-v1.1.0.zip",
+      "size": 64103
     },
     {
       "name": "gba-kaihen",
@@ -835,12 +859,12 @@
       "asset": "melonDS-NX2.nro",
       "target": "sdmc:/switch/melonDS-NX2",
       "marker": "sdmc:/switch/melonDS-NX2/melonDS-NX2.nro",
-      "release_tag": "v1.0-beta",
-      "version": "v1.0-beta",
-      "download_url": "https://github.com/Clutch0011/melonDS-NX2/releases/download/v1.0-beta/melonDS-NX2.nro",
-      "sha256": "15dec1c3d0e760b8ac0d7b4b883c7987e78a85465dedaf821ccaa7c99402b81d",
-      "size": 20903462,
-      "published": 1795796607
+      "release_tag": "v1.1",
+      "version": "v1.1",
+      "download_url": "https://github.com/Clutch0011/melonDS-NX2/releases/download/v1.1/melonDS-NX2.nro",
+      "sha256": "2ffd0259d0dd15602b24cda6305780bede76bb48a8ef2198b5f8c5b82b54adee",
+      "size": 21218854,
+      "published": 1796400916
     },
     {
       "name": "melonds-switch2",
@@ -1858,12 +1882,12 @@
       "asset": "Vita3K-NX2.nro",
       "target": "sdmc:/switch/vita3k",
       "marker": "sdmc:/switch/vita3k/Vita3K-NX2.nro",
-      "version": "1.4.3",
-      "sha256": "e292bf3819a697d339583c8a035208cb1403b2dad5b87687b7aa3427288cbea1",
-      "published": 1795537875,
-      "release_tag": "1.4.3",
-      "download_url": "https://github.com/NaGaa95/Vita3K-nx/releases/download/1.4.3/Vita3K-NX2.nro",
-      "size": 81120144
+      "version": "1.4.4",
+      "sha256": "cb70ac724c7c0a8007b6218b19aaacb12b336612acfd009d8f6ad028e3bfd33b",
+      "published": 1796394376,
+      "release_tag": "1.4.4",
+      "download_url": "https://github.com/NaGaa95/Vita3K-nx/releases/download/1.4.4/Vita3K-NX2.nro",
+      "size": 81394624
     },
     {
       "name": "xstarbound",
