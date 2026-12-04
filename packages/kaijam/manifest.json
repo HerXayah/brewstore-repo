@@ -4,7 +4,7 @@
       "name": "kaijam",
       "title": "KaiJam",
       "author": "Mizuiro",
-      "description": "A musician's app for Switch 2: a metronome from 20 to 300 bpm that never drifts, with time signatures, accents, subdivisions, polyrhythms and tap tempo, plus a speed trainer, silent bars, a count-in and saved setups for a set list; reference tones and drones (with the fifth or a major or minor chord) for every note and the strings of guitars, basses, ukulele, violin, cello and more, A4 from 415 to 466 Hz; and a tuner for plucked strings with the console's microphone, still a work in progress. No sound is saved or sent. 9 languages.",
+      "description": "A musician's app for Switch 2: a drift-free metronome from 20 to 300 bpm, with time signatures, accents, subdivisions, polyrhythms and tap tempo, plus a speed trainer, silent bars, a count-in and saved setups for a set list; reference tones and drones (with a fifth, major or minor chord) for every note and the strings of guitars, basses, ukulele, violin, cello and more, A4 from 415 to 466 Hz; and a tuner for plucked strings with the microphone (in progress). No sound is saved or sent. 9 languages.",
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaijam/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaijam",
       "release": "latest",
