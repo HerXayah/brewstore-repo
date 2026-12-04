@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "firefox-ounce",
+      "title": "Firefox Ounce",
+      "author": "shodowlo",
+      "description": "Firefox ESR browser for Switch 2 under kaiHEN (Linux as a library)",
+      "icon": "https://raw.githubusercontent.com/shodowlo/firefox-ounce/main/gx/nx/icon.jpg",
+      "url": "https://github.com/shodowlo/firefox-ounce",
+      "release": "latest",
+      "asset": "firefox-ounce.nro",
+      "target": "sdmc:/switch/firefox-ounce",
+      "marker": "sdmc:/switch/firefox-ounce/firefox-ounce.nro"
+    }
+  ]
+}
