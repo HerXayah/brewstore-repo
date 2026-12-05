@@ -119,16 +119,16 @@
       "title": "Brewstore",
       "author": "HerXayah",
       "description": "Homebrew store for Nintendo Switch 2.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "url": "https://github.com/HerXayah/brewstore",
       "asset": "brewstore.nro",
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/brewstore.nro",
-      "sha256": "8a76c768d0ddb31cfbbf087a9034581d3cf83d2698bb0bb7cc49428905075dcd",
-      "published": 1796172239,
-      "release_tag": "1.4.0",
-      "download_url": "https://github.com/HerXayah/brewstore/releases/download/1.4.0/brewstore.nro",
-      "size": 1004582
+      "sha256": "d9ad323740e1fb9132cdc2a94af92a0adc4f3cbca4cddd7ebe7aa1599772fbb2",
+      "published": 1796475214,
+      "release_tag": "1.4.1",
+      "download_url": "https://github.com/HerXayah/brewstore/releases/download/1.4.1/brewstore.nro",
+      "size": 1020966
     },
     {
       "name": "ButtonBreakSwitch2",
@@ -1853,11 +1853,11 @@
       "asset": "TounceHLE-Switch2.nro",
       "target": "sdmc:/switch/touncehle",
       "marker": "sdmc:/switch/touncehle/TounceHLE-Switch2.nro",
-      "release_tag": "v1.0.0",
-      "version": "v1.0.0",
-      "download_url": "https://gitlab.com/c4ndyf1sh/TounceHLE/-/releases/v1.0.0/downloads/TounceHLE-Switch2.nro",
-      "sha256": "526818d2d0fc8692e473ac5cd18b988365616682adb1725dcedca970d55762d2",
-      "published": 1795339965
+      "release_tag": "v1.0.1",
+      "version": "v1.0.1",
+      "download_url": "https://gitlab.com/c4ndyf1sh/TounceHLE/-/releases/v1.0.1/downloads/TounceHLE-Switch2.nro",
+      "sha256": "15589dbd08fe8e8f27a90547f78f003995e9330993208cef9cb3987d71f6ea1a",
+      "published": 1795464683
     },
     {
       "name": "unleashedrecomp",
