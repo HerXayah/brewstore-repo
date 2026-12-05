@@ -1074,12 +1074,12 @@
       ],
       "system": true,
       "shortcut": false,
-      "release_tag": "build-da4e3b0ae3b5144873f79804c78bb2d25551cec5",
-      "version": "build-da4e3b0",
-      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen/releases/download/build-da4e3b0ae3b5144873f79804c78bb2d25551cec5/okaihen.zip",
-      "sha256": "e14b60f0328169874074ba1277295a60af65f274aedf17127d033b637180b4a9",
-      "size": 250991,
-      "published": 1796413025
+      "release_tag": "build-4d062cf938bda62f8dbb6312d8f6a5a122a78c08",
+      "version": "build-4d062cf",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen/releases/download/build-4d062cf938bda62f8dbb6312d8f6a5a122a78c08/okaihen.zip",
+      "sha256": "5b37bfb09effdced7df8c58382e6dd017a75446fd68aed08c9f6f0c5b307db6b",
+      "size": 250996,
+      "published": 1796475812
     },
     {
       "name": "openblops",
