@@ -338,17 +338,17 @@
       "title": "FTPD Plugin",
       "author": "NerdsMcGee",
       "description": "FTP server plugin for kaiHEN.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin",
-      "asset": "kaihen-ftpd-plugin-v1.1.0.zip",
+      "asset": "kaihen-ftpd-plugin-v1.1.1.zip",
       "target": "sdmc:/",
       "marker": "sdmc:/kaihen/plugins/ftpd.nso",
       "shortcut": false,
-      "sha256": "ac360f9ae201435c8d0bd07cbb43719cbe7b974e2f200b99d50978e123834785",
-      "published": 1796410495,
-      "release_tag": "v1.1.0",
-      "download_url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin/releases/download/v1.1.0/kaihen-ftpd-plugin-v1.1.0.zip",
-      "size": 64103
+      "sha256": "9c1fa75fb5192502ce8365c0c5bfbaf64c707be2a67531116a8f31944149a841",
+      "published": 1796451678,
+      "release_tag": "v1.1.1",
+      "download_url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin/releases/download/v1.1.1/kaihen-ftpd-plugin-v1.1.1.zip",
+      "size": 64127
     },
     {
       "name": "gba-kaihen",
@@ -493,12 +493,12 @@
       "asset": "opengoal.nro",
       "target": "sdmc:/switch/opengoal",
       "marker": "sdmc:/switch/opengoal/opengoal.nro",
-      "release_tag": "v1.1.3-switch2-beta1",
-      "version": "v1.1.3-switch2-beta1",
-      "download_url": "https://github.com/CL0SSIFY/jak-S2/releases/download/v1.1.3-switch2-beta1/opengoal.nro",
-      "sha256": "917da88ac1c43548a358893fe47a187a1bb36b3c3fd0e9c20bee5e134eada71c",
-      "size": 11687894,
-      "published": 1795213441
+      "release_tag": "v1.1.4-switch2-beta2",
+      "version": "v1.1.4-switch2-beta2",
+      "download_url": "https://github.com/CL0SSIFY/jak-S2/releases/download/v1.1.4-switch2-beta2/opengoal.nro",
+      "sha256": "b2425ded0e621d4cc17fec7a46738168929158beb0a55338cfbe4b882e0466d8",
+      "size": 11941846,
+      "published": 1796444332
     },
     {
       "name": "jksv-ns2",
