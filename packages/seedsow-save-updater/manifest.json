@@ -8,7 +8,7 @@
       "url": "https://github.com/Shinygati/Seedsow-Save-Updater",
       "icon": "https://raw.githubusercontent.com/Shinygati/Seedsow-Save-Updater/main/icon.jpg",
       "release": "latest",
-      "assetTemplate": "{release_tag}.zip",
+      "asset": "seedsow-save-updater.nro",
       "target": "sdmc:/switch/seedsow-save-updater/"
     }
   ]
