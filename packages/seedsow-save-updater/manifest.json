@@ -1,0 +1,15 @@
+{
+  "packages": [
+    {
+      "name": "seedsow-save-updater",
+      "title": "Seedsow Save Updater",
+      "author": "Shinygati",
+      "description": "Installs and updates the Seedsow Lullaby exploit save for the Artemis launcher on Switch 2.",
+      "url": "https://github.com/Shinygati/Seedsow-Save-Updater",
+      "icon": "https://raw.githubusercontent.com/Shinygati/Seedsow-Save-Updater/main/icon.jpg",
+      "release": "latest",
+      "assetTemplate": "{release_tag}.zip",
+      "target": "sdmc:/switch/seedsow-save-updater/"
+    }
+  ]
+}
