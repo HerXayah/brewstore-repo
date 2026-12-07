@@ -9,9 +9,12 @@ on:
       - main
     paths:
       - "packages/**/manifest.json"
+      - "schemas/**"
   pull_request:
     paths:
       - "packages/**/manifest.json"
+      - "schemas/**"
+      - "appids.json"
       - "scripts/build_catalog.py"
       - "scripts/propose_bumps.py"
       - "tests/**"
@@ -39,7 +42,7 @@ jobs:
         with:
           python-version: "3.x"
       - name: Validate manifests
-        run: python3 scripts/build_catalog.py --validate-only
+        run: python3 scripts/build_catalog.py --validate-only --appids-base "${{ github.event.pull_request.base.sha }}"
       - name: Run Python tests
         run: python3 -m unittest discover -s tests
       - name: Run pyflakes
@@ -75,10 +78,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- catalog.json; then
+          if git diff --quiet -- catalog.json appids.json; then
             exit 0
           fi
-          git add catalog.json
+          git add catalog.json appids.json
           git diff --cached --quiet || git commit -m "chore: update catalog.json"
           git push
 
