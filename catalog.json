@@ -1279,12 +1279,12 @@
       "asset": "PKForge.nro",
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/PKForge.nro",
-      "release_tag": "v0.5.1",
-      "version": "v0.5.1",
-      "download_url": "https://github.com/silver115/PKForge-Switch2/releases/download/v0.5.1/PKForge.nro",
-      "sha256": "b538dc3e350dda447067028d8b36a42d0a5ed65b388d23fc9bd520a247bf9736",
-      "size": 204603601,
-      "published": 1796203848
+      "release_tag": "v0.5.2",
+      "version": "v0.5.2",
+      "download_url": "https://github.com/silver115/PKForge-Switch2/releases/download/v0.5.2/PKForge.nro",
+      "sha256": "d2adb0d185c22718293ba155fbc45a6b95df32ea4c872477c44c48b6da3aa9aa",
+      "size": 204932189,
+      "published": 1796590883
     },
     {
       "name": "pksm",
