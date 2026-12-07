@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 117,
+  "count": 122,
   "packages": [
     {
       "name": "abreloaded",
@@ -15,7 +15,8 @@
       "published": 1796272485,
       "release_tag": "1.0.0-v4.8",
       "download_url": "https://github.com/githubuser77777/abreloaded_nx2/releases/download/1.0.0-v4.8/abreloaded_nx.nro",
-      "size": 18085317
+      "size": 18085317,
+      "appid": "3c0443d3d308de95"
     },
     {
       "name": "akira",
@@ -29,7 +30,8 @@
       "release_tag": "v1.0.5",
       "asset": "akira.nro",
       "download_url": "https://github.com/chiaki-ng/akira-ounce/releases/download/v1.0.5/akira.nro",
-      "size": 23195068
+      "size": 23195068,
+      "appid": "b31c2c64cb85fd3e"
     },
     {
       "name": "aw-nx2",
@@ -45,7 +47,8 @@
       "download_url": "https://github.com/HDErick/aw-nx2/releases/download/v0.3.0/aw-nx2.nro",
       "sha256": "66357674c680dd6f9bff7169451841ed259662503faaa053b99e4e0146eeaa1d",
       "size": 639549,
-      "published": 1796080888
+      "published": 1796080888,
+      "appid": "91af77b54dd98b0e"
     },
     {
       "name": "balatro-switch2",
@@ -61,7 +64,8 @@
       "download_url": "https://github.com/OverkillLabs3/balatro-switch2/releases/download/v1.0.0/balatro-switch2-1.0.0.zip",
       "sha256": "656b51887a0523356299c4f260951a5f038a25c03fcaf141922891effbd9834e",
       "size": 9209455,
-      "published": 1795092500
+      "published": 1795092500,
+      "appid": "fbec847f4c75e5d5"
     },
     {
       "name": "beatsaber",
@@ -79,7 +83,8 @@
       "shortcut": true,
       "release_tag": "v0.3.0",
       "download_url": "https://github.com/RobinVRL/Beatsaber-NSW/releases/download/v0.3.0/BeatsaberNS2.nro",
-      "size": 31654998
+      "size": 31654998,
+      "appid": "440b89f77269d9aa"
     },
     {
       "name": "blacklist-tool",
@@ -95,7 +100,8 @@
       "published": 1794961221,
       "release_tag": "v1.1.0",
       "download_url": "https://github.com/s8n/blacklist-tool/releases/download/v1.1.0/blacklist-tool-switch2.nro",
-      "size": 477381
+      "size": 477381,
+      "appid": "5fb252eacfce95d3"
     },
     {
       "name": "bo2-requiem-nx",
@@ -112,7 +118,8 @@
       "download_url": "https://github.com/HDErick/BO2-Requiem-NX/releases/download/0.4.3/bo2requiem-Switch2.zip",
       "sha256": "37973d5154975dcdc23134fd1a13fba68baa2a233eaf3047bf8d3cc33e902b68",
       "size": 79008228,
-      "published": 1796076909
+      "published": 1796076909,
+      "appid": "b51b3c46c5da4e1d"
     },
     {
       "name": "brewstore",
@@ -128,7 +135,8 @@
       "published": 1796475214,
       "release_tag": "1.4.1",
       "download_url": "https://github.com/HerXayah/brewstore/releases/download/1.4.1/brewstore.nro",
-      "size": 1020966
+      "size": 1020966,
+      "appid": "c960206f9c546756"
     },
     {
       "name": "ButtonBreakSwitch2",
@@ -145,7 +153,8 @@
       "download_url": "https://github.com/StrongEnough295/ButtonBreakSwitch2/releases/download/v1.0/ButtonBreakSwitch2.nro",
       "sha256": "9b294f303d44dc0e5c71f18087609e1be9e6cf8897bc1366ba785c31743c2947",
       "size": 525828,
-      "published": 1795901485
+      "published": 1795901485,
+      "appid": "c35d62a70e921f4e"
     },
     {
       "name": "cemu",
@@ -161,7 +170,8 @@
       "published": 1795184228,
       "release_tag": "v1.4.1",
       "download_url": "https://github.com/TheAJLive/Cemu-NX2/releases/download/v1.4.1/cemu-switch2.nro",
-      "size": 89892006
+      "size": 89892006,
+      "appid": "7d184c9ae9ae64ae"
     },
     {
       "name": "checkpoint",
@@ -175,7 +185,8 @@
       "published": 1796391229,
       "release_tag": "v5.3.0-switch2-3",
       "download_url": "https://github.com/wowilookgood/Checkpoint/releases/download/v5.3.0-switch2-3/Checkpoint-hen.nro",
-      "size": 21403221
+      "size": 21403221,
+      "appid": "c840710a8b5b9225"
     },
     {
       "name": "chocolate-doom-nx",
@@ -191,7 +202,8 @@
       "published": 1794622096,
       "release_tag": "20261114",
       "download_url": "https://github.com/kurumuz/chocolate-doom-nx/releases/download/20261114/doom.nro",
-      "size": 19391430
+      "size": 19391430,
+      "appid": "9582773d2401523f"
     },
     {
       "name": "chromium-nx",
@@ -208,7 +220,8 @@
       "published": 1795120720,
       "release_tag": "v0.2.0",
       "download_url": "https://github.com/shodowlo/chromium-nx/releases/download/v0.2.0/chromium-nx2.nro",
-      "size": 39704030
+      "size": 39704030,
+      "appid": "a9e162ee12c68578"
     },
     {
       "name": "devilutionx",
@@ -225,7 +238,8 @@
       "published": 1795124218,
       "release_tag": "Switch-2-port",
       "download_url": "https://github.com/Cerebral-Context/DevilutionX/releases/download/Switch-2-port/devilutionx.nro",
-      "size": 33746527
+      "size": 33746527,
+      "appid": "ee3d16de11c041f9"
     },
     {
       "name": "donut",
@@ -239,7 +253,8 @@
       "published": 1794604322,
       "release_tag": "v1.0",
       "download_url": "https://github.com/Rix565/ouncedonut/releases/download/v1.0/Donut.nro",
-      "size": 24994521
+      "size": 24994521,
+      "appid": "80f9fc2dc9fb6c93"
     },
     {
       "name": "drako3d",
@@ -260,7 +275,8 @@
       "download_url": "https://github.com/ouncebrew/drako3d/releases/download/0.5.1/libdrako3d.so.1",
       "sha256": "f92e9d8f89032ba75989544a08629c9827e2d5bf59187d5440778583030b4629",
       "size": 135168,
-      "published": 1796077423
+      "published": 1796077423,
+      "appid": "2b71e2ffe0c20c92"
     },
     {
       "name": "dusklight",
@@ -274,7 +290,8 @@
       "published": 1794620521,
       "release_tag": "v2.0.3-switch2-1",
       "download_url": "https://github.com/wowilookgood/dusklight/releases/download/v2.0.3-switch2-1/dusklight.nro",
-      "size": 58616767
+      "size": 58616767,
+      "appid": "4c15102e1469faf0"
     },
     {
       "name": "eden-switch2",
@@ -290,7 +307,8 @@
       "download_url": "https://github.com/Olmectron/eden-switch2-poc/releases/download/v0.5.0/eden.nro",
       "sha256": "038a70a35c59be1ea132749bfe879c44dc02b2eefe1fb8b4d18131d663906068",
       "size": 42522821,
-      "published": 1795175319
+      "published": 1795175319,
+      "appid": "fb3315c0dde7e676"
     },
     {
       "name": "engstrom",
@@ -314,7 +332,8 @@
       "download_url": "https://github.com/fthdgn-gh/Engstrom/releases/download/v0.1.1/engstrom-0.1.1-switch2.zip",
       "sha256": "abe7cd5c68da8c302be8586dafc93b66ac879876299d6cb5c83782d89cd5e24e",
       "size": 11643122,
-      "published": 1796501766
+      "published": 1796501766,
+      "appid": "ff6a28ba8e4045fc"
     },
     {
       "name": "firefox-ounce",
@@ -331,7 +350,44 @@
       "download_url": "https://github.com/shodowlo/firefox-ounce/releases/download/v0.1.0/firefox-ounce.nro",
       "sha256": "ca8894e57d2aa226343046104f93dc8952e1619bc666771a54146e796e1a3085",
       "size": 40351709,
-      "published": 1796335710
+      "published": 1796335710,
+      "appid": "2e37359bbd1b21d3"
+    },
+    {
+      "name": "fnvounce",
+      "title": "Fallout: New Vegas",
+      "author": "Bugel",
+      "description": "Native Fallout: New Vegas port for Switch 2. Requires your own PC copy (1.4.0.525): copy FalloutNV.exe, Fallout_default.ini and the Data folder to switch/fnv.",
+      "icon": "https://raw.githubusercontent.com/Bugel/fnvOunce/main/port/switch2/fnv_fast/icon.jpg",
+      "url": "https://github.com/Bugel/fnvOunce",
+      "asset": "fnv.nro",
+      "target": "sdmc:/switch/fnv",
+      "marker": "sdmc:/switch/fnv/fnv.nro",
+      "release_tag": "v1.11",
+      "version": "v1.11",
+      "download_url": "https://github.com/Bugel/fnvOunce/releases/download/v1.11/fnv.nro",
+      "sha256": "650a75797cecc119acfeb914af9e8785f74adcb195c5768682f9cc21c6e401cf",
+      "size": 86724423,
+      "published": 1796459658,
+      "appid": "1b9c0ea905293c0f"
+    },
+    {
+      "name": "fo3ounce",
+      "title": "Fallout 3",
+      "author": "Bugel",
+      "description": "Native Fallout 3 port for Switch 2. Requires your own PC copy (1.7.0.3): copy Fallout3.exe, Fallout_default.ini and the Data folder to switch/fo3.",
+      "icon": "https://raw.githubusercontent.com/Bugel/fo3Ounce/main/port/switch2/fo3/icon.jpg",
+      "url": "https://github.com/Bugel/fo3Ounce",
+      "asset": "fo3.nro",
+      "target": "sdmc:/switch/fo3",
+      "marker": "sdmc:/switch/fo3/fo3.nro",
+      "release_tag": "initialrelease/v1.11",
+      "version": "initialrelease/v1.11",
+      "download_url": "https://github.com/Bugel/fo3Ounce/releases/download/initialrelease/v1.11/fo3.nro",
+      "sha256": "87551fc9417eed624defb696e6527eace8f1c0bdd6e1c0c8380922278f68053f",
+      "size": 77072206,
+      "published": 1796604872,
+      "appid": "c07c1fa0d1d6bc4f"
     },
     {
       "name": "ftpd-plugin",
@@ -348,7 +404,8 @@
       "published": 1796451678,
       "release_tag": "v1.1.1",
       "download_url": "https://github.com/NerdsMcGee/kaihen-ftpd-plugin/releases/download/v1.1.1/kaihen-ftpd-plugin-v1.1.1.zip",
-      "size": 64127
+      "size": 64127,
+      "appid": "0452c2bdf0d4552a"
     },
     {
       "name": "gba-kaihen",
@@ -364,7 +421,8 @@
       "published": 1794629511,
       "release_tag": "v1.0.0",
       "download_url": "https://github.com/jackspence7/GBA-kaiHEN/releases/download/v1.0.0/mgba.nro",
-      "size": 18192371
+      "size": 18192371,
+      "appid": "0bf1eb3ea83124fc"
     },
     {
       "name": "gdash-ounce",
@@ -378,7 +436,8 @@
       "download_url": "https://github.com/bigbigrat18/gdash_ounce/releases/download/v1.1.2/gdash_ounce.nro",
       "sha256": "e98ca05b4623c9d90546985556a66005fe1524c91690181d58d10f339f6748b6",
       "size": 17574316,
-      "published": 1795986015
+      "published": 1795986015,
+      "appid": "ae1a43b5da51b82b"
     },
     {
       "name": "gmca",
@@ -394,7 +453,8 @@
       "published": 1795086170,
       "release_tag": "v1.5.0",
       "download_url": "https://github.com/thcolin/gamepad-media-center-aggregator/releases/download/v1.5.0/GMCA-switch2.nro.zip",
-      "size": 21482244
+      "size": 21482244,
+      "appid": "d40c89d87d3a9f35"
     },
     {
       "name": "gradius-rebirth-recomp",
@@ -411,7 +471,8 @@
       "download_url": "https://github.com/mysterypaintwo/gradius-rebirth-recomp/releases/download/v1.0.0/ReBirthNX-1.0.0-switch2.zip",
       "sha256": "cf8627196c00090beb7f766571d40e847e4c92af85a075a065b3f8b7de91196f",
       "size": 11542615,
-      "published": 1796278088
+      "published": 1796278088,
+      "appid": "774e939e1489f791"
     },
     {
       "name": "gravity-rush-nx2",
@@ -428,7 +489,8 @@
       "published": 1795000275,
       "release_tag": "v1.0.0",
       "download_url": "https://github.com/Bryce4643/Gravity-Rush-NX2/releases/download/v1.0.0/GravityRush-NX2-v1.0.0.zip",
-      "size": 18087287
+      "size": 18087287,
+      "appid": "40adc5c288fdf271"
     },
     {
       "name": "halflife-switch2",
@@ -444,24 +506,26 @@
       "download_url": "https://github.com/OverkillLabs3/halflife-switch2/releases/download/v1.0.0/halflife-switch2-1.0.0.zip",
       "sha256": "d78c8582fd0516ec3881b5d28a7ad63b6090383d6d43a9ebeb5f228d884c643d",
       "size": 10690996,
-      "published": 1795092465
+      "published": 1795092465,
+      "appid": "894bfad803b6f2af"
     },
     {
       "name": "hbmenu",
       "title": "hbmenu",
       "author": "HerXayah / nx-hbmenu",
       "description": "Custom homebrew menu for kaiHEN.",
-      "version": "build-e63c3ab",
+      "version": "build-770afa9",
       "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu",
       "asset": "hbmenu.nro",
       "target": "sdmc:/",
       "marker": "sdmc:/hbmenu.nro",
       "shortcut": false,
-      "sha256": "5b26dba578f65bc815a6b0b581191706d76564065a8b8339be74444fd25ddd86",
-      "published": 1796471299,
-      "release_tag": "build-e63c3aba28e7ec7300e620ec299ec40825bc0f4d",
-      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu/releases/download/build-e63c3aba28e7ec7300e620ec299ec40825bc0f4d/hbmenu.nro",
-      "size": 12443370
+      "sha256": "9579cdcfac637b329c9dc66008f2f925af673454259052da09bbedffa4feb65f",
+      "published": 1796657932,
+      "release_tag": "build-770afa9ad53d82dce143a587f0b24746fc5fa9a2",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/ounce-hbmenu/releases/download/build-770afa9ad53d82dce143a587f0b24746fc5fa9a2/hbmenu.nro",
+      "size": 12451562,
+      "appid": "497ddb9ee1975161"
     },
     {
       "name": "hbmenu-official",
@@ -482,7 +546,8 @@
       "download_url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
       "sha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
       "size": 20965958,
-      "published": 1796144439
+      "published": 1796144439,
+      "appid": "2207f4acc2ff44cb"
     },
     {
       "name": "jak-s2",
@@ -498,7 +563,8 @@
       "download_url": "https://github.com/CL0SSIFY/jak-S2/releases/download/v1.1.4-switch2-beta2/opengoal.nro",
       "sha256": "b2425ded0e621d4cc17fec7a46738168929158beb0a55338cfbe4b882e0466d8",
       "size": 11941846,
-      "published": 1796444332
+      "published": 1796444332,
+      "appid": "26e52e4fc947859e"
     },
     {
       "name": "jksv-ns2",
@@ -514,7 +580,8 @@
       "download_url": "https://github.com/Aster145/JKSV-NS2/releases/download/v1.0.2/JKSV-NS2-1.0.2.nro",
       "sha256": "0ecc78915df63cefba0229102e7b378d1fefcbcfe424345125e2998553ca317c",
       "size": 20666727,
-      "published": 1796138488
+      "published": 1796138488,
+      "appid": "a62df9346f4a39ed"
     },
     {
       "name": "kai-menu-music",
@@ -532,7 +599,8 @@
       "shortcut": true,
       "release_tag": "v1.2.0",
       "download_url": "https://github.com/WeWaffles/kai-menu-music/releases/download/v1.2.0/kai-menu-music-v1.2.0.zip",
-      "size": 168597
+      "size": 168597,
+      "appid": "52de7d3b02bedc6d"
     },
     {
       "name": "kaicanvas",
@@ -547,7 +615,8 @@
       "download_url": "https://github.com/mizuiroame/kaicanvas/releases/download/v1.1.0/KaiCanvas.nro",
       "sha256": "da4fe5e0af965820527b65e27021c374f3c7ffadbc11715df98f41d9a7b7814b",
       "size": 19981779,
-      "published": 1796352616
+      "published": 1796352616,
+      "appid": "b6628aebbb68a6d0"
     },
     {
       "name": "kaicards",
@@ -562,7 +631,26 @@
       "download_url": "https://github.com/mizuiroame/kaicards/releases/download/v1.2.1/KaiCards.nro",
       "sha256": "0026a5029a2d5aa7b0870b9896b532326a88c6d2beafa7bc1654873b4e7c0c1a",
       "size": 26946426,
-      "published": 1796106775
+      "published": 1796106775,
+      "appid": "57dd20aa5724c9b1"
+    },
+    {
+      "name": "kaicheat",
+      "title": "KaiCheat",
+      "author": "Bryce4643",
+      "description": "Atmosphère-format cheats for Switch 1 games on kaiHEN, with an in-game menu. KaiCheat Manager downloads cheats from switch-cheats-db and installs KaiCheat into each game.",
+      "icon": "https://raw.githubusercontent.com/Bryce4643/KaiCheat/main/manager/icon.jpg",
+      "url": "https://github.com/Bryce4643/KaiCheat",
+      "asset": "kaicheat-manager.nro",
+      "target": "sdmc:/switch/kaicheat-manager",
+      "marker": "sdmc:/switch/kaicheat-manager/kaicheat-manager.nro",
+      "release_tag": "v0.6.1",
+      "version": "v0.6.1",
+      "download_url": "https://github.com/Bryce4643/KaiCheat/releases/download/v0.6.1/kaicheat-manager.nro",
+      "sha256": "07f0160cc60652e150726b4d1ea4974ca061fe8328d0a59335d35a67d93ddece",
+      "size": 1041230,
+      "published": 1796663082,
+      "appid": "731ac888e4422d4f"
     },
     {
       "name": "kaidump",
@@ -579,7 +667,8 @@
       "published": 1795909332,
       "release_tag": "1.1.1",
       "download_url": "https://github.com/BlafKing/KaiDump/releases/download/1.1.1/KaiDump.nro",
-      "size": 19840553
+      "size": 19840553,
+      "appid": "de8b23555519c86c"
     },
     {
       "name": "kaihen",
@@ -604,7 +693,8 @@
       "download_url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
       "sha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
       "size": 20965958,
-      "published": 1796144439
+      "published": 1796144439,
+      "appid": "6b35f274181078b0"
     },
     {
       "name": "kaihen-libs",
@@ -637,7 +727,8 @@
       "download_url": "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip",
       "sha256": "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be",
       "size": 20965958,
-      "published": 1796144439
+      "published": 1796144439,
+      "appid": "79b6a61347dc7059"
     },
     {
       "name": "kaijam",
@@ -652,7 +743,8 @@
       "download_url": "https://github.com/mizuiroame/kaijam/releases/download/v1.1.0/KaiJam.nro",
       "sha256": "c3fa35ca36d54dfb2a438ac39e3372361032824fff838a4c9a35faccac6322e4",
       "size": 18974443,
-      "published": 1796352612
+      "published": 1796352612,
+      "appid": "83ba669bb472c07d"
     },
     {
       "name": "kaijisho",
@@ -667,7 +759,8 @@
       "download_url": "https://github.com/mizuiroame/kaijisho/releases/download/v1.1.0/KaiJisho-with-data.zip",
       "sha256": "fe81ab152fd8c37d3c653c6d645d983de8b1e1ae821bbb2b9be727b8a1135273",
       "size": 36529888,
-      "published": 1796352624
+      "published": 1796352624,
+      "appid": "90980f3168789349"
     },
     {
       "name": "kaikart",
@@ -682,7 +775,8 @@
       "download_url": "https://github.com/6rimson/KaiKart/releases/download/v0.5.0/KaiKart-0.5.0.nro",
       "sha256": "d4e605294be234463752cfb4b086ab7a789c72d943ffdb1fe0d49ff1462ab79c",
       "size": 2349978,
-      "published": 1795669277
+      "published": 1795669277,
+      "appid": "988aa38667c11c5c"
     },
     {
       "name": "kaiphotos",
@@ -697,7 +791,8 @@
       "download_url": "https://github.com/mizuiroame/kaiphotos/releases/download/v1.1.0/KaiPhotos.nro",
       "sha256": "ae9fe31f4a93fb9146a7d7f7eed81d40097b74c42953894f3e049b0d6ce0e5d0",
       "size": 20019217,
-      "published": 1796355507
+      "published": 1796355507,
+      "appid": "baa7e2afd7720781"
     },
     {
       "name": "kaiplayer",
@@ -712,7 +807,8 @@
       "published": 1795752278,
       "release_tag": "v1.8.0",
       "download_url": "https://github.com/mizuiroame/kaiplayer/releases/download/v1.8.0/KaiPlayer.nro",
-      "size": 20901681
+      "size": 20901681,
+      "appid": "6269bb2f8aa54f51"
     },
     {
       "name": "kairadio",
@@ -727,7 +823,8 @@
       "published": 1795646996,
       "release_tag": "v1.7.0",
       "download_url": "https://github.com/mizuiroame/kairadio/releases/download/v1.7.0/KaiRadio.nro",
-      "size": 22049107
+      "size": 22049107,
+      "appid": "7aee6ee6613b2248"
     },
     {
       "name": "kaireader",
@@ -742,21 +839,23 @@
       "published": 1795752283,
       "release_tag": "v1.3.0",
       "download_url": "https://github.com/mizuiroame/kaireader/releases/download/v1.3.0/KaiReader.nro",
-      "size": 27298530
+      "size": 27298530,
+      "appid": "a216000ba16413ec"
     },
     {
       "name": "kaitube",
       "title": "KaiTube",
       "author": "Sank-kab",
       "description": "YouTube client for Switch 2.",
-      "version": "v1.0.0",
+      "version": "v1.1.0",
       "url": "https://github.com/Sank-kab/KaiTube",
-      "asset": "KaiTube-1.0.0.nro",
-      "sha256": "ff9728acb7a95ff6c993233ff8dfd96b479ae034c9f3ca4b80bac548ab6ff2fa",
-      "published": 1796526711,
-      "release_tag": "v1.0.0",
-      "download_url": "https://github.com/Sank-kab/KaiTube/releases/download/v1.0.0/KaiTube-1.0.0.nro",
-      "size": 45817702
+      "asset": "KaiTube-1.1.0.nro",
+      "sha256": "8aa45ff83e31f891db2d9132a959fb053fe99e79c785c37579eeede8e74057aa",
+      "published": 1796671247,
+      "release_tag": "v1.1.0",
+      "download_url": "https://github.com/Sank-kab/KaiTube/releases/download/v1.1.0/KaiTube-1.1.0.nro",
+      "size": 46332206,
+      "appid": "9d48095e9203996d"
     },
     {
       "name": "kaivideo",
@@ -771,7 +870,8 @@
       "published": 1795675647,
       "release_tag": "v1.18.0",
       "download_url": "https://github.com/mizuiroame/kaivideo/releases/download/v1.18.0/KaiVideo.nro",
-      "size": 29192236
+      "size": 29192236,
+      "appid": "1e59c483ce6734ff"
     },
     {
       "name": "kaizhar",
@@ -786,7 +886,8 @@
       "published": 1795259292,
       "release_tag": "2126.2-kaizhar3",
       "download_url": "https://github.com/wowilookgood/kaizhar/releases/download/2126.2-kaizhar3/kaizhar.nro",
-      "size": 34447882
+      "size": 34447882,
+      "appid": "e49dad49f4ccee86"
     },
     {
       "name": "kirikiroid2-nx2",
@@ -801,7 +902,8 @@
       "download_url": "https://github.com/pdapandapda/Kirikiroid2-NX2/releases/download/1.0.3/kirikiroid2-nx2.nro",
       "sha256": "6e4408531b9201697c7f853fcb06b3e8a8f50db56777a63a82d3a418a3f7f5f7",
       "size": 52832886,
-      "published": 1796540686
+      "published": 1796540686,
+      "appid": "df395f0fe928de9b"
     },
     {
       "name": "kodi-ns2",
@@ -817,7 +919,8 @@
       "download_url": "https://github.com/ignotusbucius/kodi-ns2/releases/download/v0.3.0-rev39e/kodi-ns2-rev39e.zip",
       "sha256": "e3f355ab9c827be2a8afe8dcc97539a169e96af6ffa27c1d36b4840106fa260c",
       "size": 75260928,
-      "published": 1795819525
+      "published": 1795819525,
+      "appid": "d902373cb01add63"
     },
     {
       "name": "local-update-tool",
@@ -833,7 +936,8 @@
       "download_url": "https://github.com/AlexTech01/local-update-tool/releases/download/1.1.0/local-update-tool.nro",
       "sha256": "f2cb0f41845ad767e271fae0d83a7d03893a01ea32e09693a00255875846dadc",
       "size": 559301,
-      "published": 1796253465
+      "published": 1796253465,
+      "appid": "3531c418a6bcd87a"
     },
     {
       "name": "lswtcs-sx2",
@@ -849,7 +953,8 @@
       "published": 1795180050,
       "release_tag": "v0.4.0",
       "download_url": "https://github.com/AlvaroEPena/lswtcs_sx2/releases/download/v0.4.0/lswtcs-sx2.nro",
-      "size": 17376982
+      "size": 17376982,
+      "appid": "b9f454eb7125f34b"
     },
     {
       "name": "melee",
@@ -864,7 +969,8 @@
       "published": 1795886828,
       "release_tag": "v0.9.5",
       "download_url": "https://github.com/Prlxd/melee-switch2-port/releases/download/v0.9.5/melee-switch2-port.nro",
-      "size": 32981852
+      "size": 32981852,
+      "appid": "39f200f524219490"
     },
     {
       "name": "melonds-nx2",
@@ -881,7 +987,8 @@
       "download_url": "https://github.com/Clutch0011/melonDS-NX2/releases/download/v1.1/melonDS-NX2.nro",
       "sha256": "2ffd0259d0dd15602b24cda6305780bede76bb48a8ef2198b5f8c5b82b54adee",
       "size": 21218854,
-      "published": 1796400916
+      "published": 1796400916,
+      "appid": "8d99e7220a79a512"
     },
     {
       "name": "melonds-switch2",
@@ -898,7 +1005,8 @@
       "published": 1794967763,
       "release_tag": "v0.8.3-s2-test.1",
       "download_url": "https://github.com/ac1dburnz/melonDS-switch2/releases/download/v0.8.3-s2-test.1/melonds-switch2-experimental.zip",
-      "size": 5864631
+      "size": 5864631,
+      "appid": "d64f5e5a15d31f83"
     },
     {
       "name": "moonlight-nx2",
@@ -912,7 +1020,8 @@
       "sha256": "d42ad4a423ac7458ef3def3d952a0a1ffe9fc662590c117fc412da780a13cd59",
       "published": 1796575550,
       "release_tag": "v1.2.2",
-      "download_url": "https://gitlab.com/Azkali/moonlight-nx2/-/releases/v1.2.2/downloads/moonlight-nx2-1.2.2.zip"
+      "download_url": "https://gitlab.com/Azkali/moonlight-nx2/-/releases/v1.2.2/downloads/moonlight-nx2-1.2.2.zip",
+      "appid": "78d7b2d41f808556"
     },
     {
       "name": "mzmnx",
@@ -928,7 +1037,8 @@
       "published": 1795065578,
       "release_tag": "nx-switch2-v1.4",
       "download_url": "https://github.com/JJTapiaXX/Metroid-Zero-Mission-NX/releases/download/nx-switch2-v1.4/mzmnx-switch2.nro",
-      "size": 11832868
+      "size": 11832868,
+      "appid": "562a850dd9a64a9b"
     },
     {
       "name": "nces",
@@ -943,7 +1053,8 @@
       "published": 1794694412,
       "release_tag": "release",
       "download_url": "https://github.com/PennyLoafer5/nces-switch2/releases/download/release/nces-switch2.nro",
-      "size": 22086845
+      "size": 22086845,
+      "appid": "2465ba9249fac573"
     },
     {
       "name": "netsurf-switch2",
@@ -959,7 +1070,8 @@
       "published": 1794967929,
       "release_tag": "v3.12-switch2",
       "download_url": "https://github.com/davidkalil10/netsurf-switch2/releases/download/v3.12-switch2/netsurf-switch2.nro",
-      "size": 43937762
+      "size": 43937762,
+      "appid": "782ad474b98e0e6c"
     },
     {
       "name": "nfshp2",
@@ -976,7 +1088,8 @@
       "published": 1794988840,
       "release_tag": "v1.0",
       "download_url": "https://github.com/HDErick/NFSHP2_Switch_Port/releases/download/v1.0/NFSHP2-Switch2.nro",
-      "size": 13992328
+      "size": 13992328,
+      "appid": "8c457fe807ea0ce5"
     },
     {
       "name": "nhse",
@@ -991,7 +1104,8 @@
       "published": 1795553397,
       "release_tag": "v4.2.0",
       "download_url": "https://github.com/sh00kapic/nhse/releases/download/v4.2.0/nhse.nro",
-      "size": 9690681
+      "size": 9690681,
+      "appid": "a3efb1f13fcf6ae1"
     },
     {
       "name": "ns2-fwftp",
@@ -1009,24 +1123,26 @@
       "shortcut": true,
       "release_tag": "v1.2.0",
       "download_url": "https://github.com/onijuiku-rgb/NS2-FWFTP/releases/download/v1.2.0/ns2-fwftp.nro",
-      "size": 425086
+      "size": 425086,
+      "appid": "03c0ea1475403be5"
     },
     {
       "name": "nup-loader",
       "title": "NUP Loader",
       "author": "Doofenshmirtz-Homebrew-Incorporated",
       "description": "Standalone backup loader for kaiHEN. Needs our kaiHEN and hbmenu builds plus a donor game.",
-      "version": "build-df20386",
+      "version": "build-99271bd",
       "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader",
       "asset": "nup-loader.zip",
       "target": "sdmc:/",
       "marker": "sdmc:/kaihen/plugins/nupvfs.nso",
       "shortcut": false,
-      "sha256": "69a396633266c95ba5443990f0a48e43402ff0f62b5fe544911ca68a9b1c8c1e",
-      "published": 1796518286,
-      "release_tag": "build-df203862ecdafac2412cc33623b5e546949eea28",
-      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader/releases/download/build-df203862ecdafac2412cc33623b5e546949eea28/nup-loader.zip",
-      "size": 1295010
+      "sha256": "8789e65136f692d3a1acb05513de8b345e980bda6ea49a1cef8b5fe4cfd181c5",
+      "published": 1796648323,
+      "release_tag": "build-99271bd1c857b015652efb3bc070963289a06d3e",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader/releases/download/build-99271bd1c857b015652efb3bc070963289a06d3e/nup-loader.zip",
+      "size": 1326242,
+      "appid": "ebc77bd3ac41ca9b"
     },
     {
       "name": "nx-torrent-player",
@@ -1043,7 +1159,8 @@
       "published": 1794966579,
       "release_tag": "v0.6.0",
       "download_url": "https://github.com/shodowlo/NX-torrent-player/releases/download/v0.6.0/NX2-torrent-player.nro",
-      "size": 43724259
+      "size": 43724259,
+      "appid": "c71ee038224b2cb3"
     },
     {
       "name": "nxgallery",
@@ -1057,7 +1174,8 @@
       "published": 1794618527,
       "release_tag": "2.0.0-switch2-1",
       "download_url": "https://github.com/wowilookgood/NXGallery/releases/download/2.0.0-switch2-1/NXGallery-hen.nro",
-      "size": 20421866
+      "size": 20421866,
+      "appid": "dacc89feb9b489de"
     },
     {
       "name": "okaihen",
@@ -1074,12 +1192,13 @@
       ],
       "system": true,
       "shortcut": false,
-      "release_tag": "build-4d062cf938bda62f8dbb6312d8f6a5a122a78c08",
-      "version": "build-4d062cf",
-      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen/releases/download/build-4d062cf938bda62f8dbb6312d8f6a5a122a78c08/okaihen.zip",
-      "sha256": "5b37bfb09effdced7df8c58382e6dd017a75446fd68aed08c9f6f0c5b307db6b",
-      "size": 250996,
-      "published": 1796475812
+      "release_tag": "build-99addee3ec61f4109f83ee02e6b309a9eb468e59",
+      "version": "build-99addee",
+      "download_url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen/releases/download/build-99addee3ec61f4109f83ee02e6b309a9eb468e59/okaihen.zip",
+      "sha256": "620d58cb34bea8883a22befaaaedbeb239f08136d1ebc41875553d6666d42d72",
+      "size": 277602,
+      "published": 1796657964,
+      "appid": "908c53797005b064"
     },
     {
       "name": "openblops",
@@ -1096,7 +1215,8 @@
       "stripPrefix": "switch/OpenBLOPS-NX2/",
       "release_tag": "1.1.1",
       "download_url": "https://github.com/HDErick/OpenBLOPS-NX/releases/download/1.1.1/OpenBLOPS-NX2.zip",
-      "size": 28124513
+      "size": 28124513,
+      "appid": "826c510aedb6a556"
     },
     {
       "name": "openrac",
@@ -1115,7 +1235,8 @@
       "shortcut": true,
       "release_tag": "v0.3",
       "download_url": "https://github.com/LananaHWP/OpenRAC-NS2-/releases/download/v0.3/OpenRAC-Switch2-v0.3.zip",
-      "size": 50645603
+      "size": 50645603,
+      "appid": "94b4c90e3e51b160"
     },
     {
       "name": "ounce-avatar-tool",
@@ -1129,7 +1250,8 @@
       "download_url": "https://github.com/0400c3f00006e000/ounce-avatar-tool/releases/download/release/ounce-avatar-tool.nro",
       "sha256": "237cce09dfd6537fdac46ce79f77a9d2d32633cbb0435445735e817b9c82e07a",
       "size": 376888,
-      "published": 1795674538
+      "published": 1795674538,
+      "appid": "cfd2a172c6c13f9f"
     },
     {
       "name": "ounce-junkbot",
@@ -1147,7 +1269,8 @@
       "shortcut": true,
       "release_tag": "v1.0",
       "download_url": "https://github.com/mysterypaintwo/ounce-junkbot/releases/download/v1.0/ounce-junkbot-v1.0.zip",
-      "size": 7837196
+      "size": 7837196,
+      "appid": "edcb0f484f10d391"
     },
     {
       "name": "ounce-nxengine-evo",
@@ -1163,7 +1286,8 @@
       "published": 1794964484,
       "release_tag": "v2.6.5-oz",
       "download_url": "https://github.com/ya-v-ia/ounce-nxengine-evo/releases/download/v2.6.5-oz/Ounce-NXEngine-Evo-2.6.5.nro",
-      "size": 58013138
+      "size": 58013138,
+      "appid": "b03af4dd9d83a143"
     },
     {
       "name": "ouncemtp",
@@ -1180,7 +1304,8 @@
       "published": 1794925255,
       "release_tag": "v1.0.0",
       "download_url": "https://github.com/venustrikes/ouncemtp/releases/download/v1.0.0/ouncemtp.nro",
-      "size": 485320
+      "size": 485320,
+      "appid": "0db6e043fbb6af54"
     },
     {
       "name": "ouncerpc",
@@ -1199,7 +1324,8 @@
       "shortcut": false,
       "release_tag": "v0.4.1",
       "download_url": "https://github.com/WeWaffles/ouncerpc/releases/download/v0.4.1/ouncerpc-v0.4.1.zip",
-      "size": 132063
+      "size": 132063,
+      "appid": "40c7637f250c3761"
     },
     {
       "name": "ounsu",
@@ -1217,7 +1343,8 @@
       "stripPrefix": "switch/ounsu/",
       "release_tag": "2026.1117.0",
       "download_url": "https://github.com/NoelleTGS/ounsu/releases/download/2026.1117.0/ounsu-2026.1117.0.zip",
-      "size": 186145460
+      "size": 186145460,
+      "appid": "d8bd516e1c7985f0"
     },
     {
       "name": "papercut-ounce",
@@ -1234,7 +1361,8 @@
       "asset": "PaperCut-Switch2-v0.6.0-switch2.3.zip",
       "download_url": "https://gitlab.com/figro/papercut-ounce/-/releases/v0.6.0-switch2.3/downloads/PaperCut-Switch2-v0.6.0-switch2.3.zip",
       "sha256": "cbb0a00e89e932d58734e8c7be66080974c2a78a4f068943bedabdf60fbc432a",
-      "published": 1796323455
+      "published": 1796323455,
+      "appid": "1687b603fd97aa20"
     },
     {
       "name": "perfectdark-switch2",
@@ -1250,7 +1378,8 @@
       "download_url": "https://github.com/OverkillLabs3/perfectdark-switch2/releases/download/v1.0.0/perfectdark-switch2-1.0.0.zip",
       "sha256": "cf8b1935d9b231626dfe85304bc68c5f57eca13621728ba5f083bbe71f77366f",
       "size": 6808489,
-      "published": 1795092482
+      "published": 1795092482,
+      "appid": "da2cc52eb63ffcb8"
     },
     {
       "name": "pkforge",
@@ -1258,16 +1387,17 @@
       "author": "sh00kapic, sofianeelhor",
       "description": "Offline Pokemon save editor for Switch 2. Supports mainline saves, boxes, trainer data, bags and Mystery Gifts.",
       "icon": "https://raw.githubusercontent.com/sh00kapic/PKForge-Switch2/switch2/libounce/switch2/icon.jpg",
-      "version": "v0.7.3",
+      "version": "v0.7.5",
       "url": "https://github.com/sh00kapic/PKForge-Switch2",
-      "asset": "PKForge.nro",
+      "asset": "PKForge-AIO.nro",
       "target": "sdmc:/switch/PKForge",
-      "marker": "sdmc:/switch/PKForge/PKForge.nro",
-      "sha256": "8b23a0134aeae3de742a080f122b06e438d7ec41095ebf26c7034a08f73508b7",
-      "published": 1795172166,
-      "release_tag": "v0.7.3",
-      "download_url": "https://github.com/sh00kapic/PKForge-Switch2/releases/download/v0.7.3/PKForge.nro",
-      "size": 64510445
+      "marker": "sdmc:/switch/PKForge/PKForge-AIO.nro",
+      "sha256": "f3f57a25975989645c64966abccfbc7a94afe2bdd526b6515cd42432d340d078",
+      "published": 1795551125,
+      "release_tag": "v0.7.5",
+      "download_url": "https://github.com/sh00kapic/PKForge-Switch2/releases/download/v0.7.5/PKForge-AIO.nro",
+      "size": 96650257,
+      "appid": "1ab065da09547711"
     },
     {
       "name": "pkforge-console",
@@ -1284,7 +1414,8 @@
       "download_url": "https://github.com/silver115/PKForge-Switch2/releases/download/v0.5.2/PKForge.nro",
       "sha256": "d2adb0d185c22718293ba155fbc45a6b95df32ea4c872477c44c48b6da3aa9aa",
       "size": 204932189,
-      "published": 1796590883
+      "published": 1796590883,
+      "appid": "023f6ad1a6f89d63"
     },
     {
       "name": "pksm",
@@ -1298,7 +1429,8 @@
       "published": 1794620057,
       "release_tag": "10.4.0-switch2-1",
       "download_url": "https://github.com/wowilookgood/PKSM/releases/download/10.4.0-switch2-1/PKSM-hen.nro",
-      "size": 28274964
+      "size": 28274964,
+      "appid": "41ba22f727977b67"
     },
     {
       "name": "pokeplatinum",
@@ -1312,7 +1444,8 @@
       "published": 1796572435,
       "release_tag": "v0.2.6",
       "download_url": "https://github.com/cybervisi0n/pokeplatinum/releases/download/v0.2.6/release_ounce.zip",
-      "size": 9873252
+      "size": 9873252,
+      "appid": "519c3f6a92453f70"
     },
     {
       "name": "ppsspp-nx2",
@@ -1328,7 +1461,8 @@
       "published": 1795146500,
       "release_tag": "v1.1.9",
       "download_url": "https://github.com/davidkalil10/ppsspp-nx2/releases/download/v1.1.9/PPSSPP-switch2.nro",
-      "size": 67165694
+      "size": 67165694,
+      "appid": "6bd4d36a73b03757"
     },
     {
       "name": "ppsspp-nx2-xitrix",
@@ -1344,7 +1478,8 @@
       "published": 1795115554,
       "release_tag": "v0.1.0",
       "download_url": "https://github.com/XITRIX/ppsspp-nx2/releases/download/v0.1.0/PPSSPP-NX2.nro",
-      "size": 66816508
+      "size": 66816508,
+      "appid": "a7eb1350da99ca39"
     },
     {
       "name": "psp2i",
@@ -1361,7 +1496,8 @@
       "published": 1796349989,
       "release_tag": "v0.9.92",
       "download_url": "https://github.com/Prlxd/psp2i-switch2-port/releases/download/v0.9.92/psp2i.nro",
-      "size": 112347888
+      "size": 112347888,
+      "appid": "0999b37736d93a79"
     },
     {
       "name": "punktfunk",
@@ -1377,7 +1513,8 @@
       "published": 1795055724,
       "release_tag": "v0.1.0",
       "download_url": "https://github.com/d0vere/punktfunk-client-switch2/releases/download/v0.1.0/punktfunk-switch2.nro",
-      "size": 41140096
+      "size": 41140096,
+      "appid": "778f264b497383a3"
     },
     {
       "name": "reblue",
@@ -1394,7 +1531,8 @@
       "sha256": "306488cbe309681e7c99ab770c9c89d226ddd68750931368d44d3e78e785b7e1",
       "size": 22158224,
       "published": 1795617579,
-      "stripPrefix": "switch/reblue/"
+      "stripPrefix": "switch/reblue/",
+      "appid": "f55035e3cf9a2363"
     },
     {
       "name": "recharged-nx2",
@@ -1411,7 +1549,8 @@
       "download_url": "https://github.com/HDErick/recharged-nx2/releases/download/v1.2.0-111/recharged-switch2.zip",
       "sha256": "ca27626466dc7b447f8bd38a924f6bc095a6311df2517b95a7d442c0d4e279a5",
       "size": 18749669,
-      "published": 1796278906
+      "published": 1796278906,
+      "appid": "2983af3893c584ed"
     },
     {
       "name": "reset-launch-version",
@@ -1427,7 +1566,8 @@
       "published": 1795295722,
       "release_tag": "latest",
       "download_url": "https://github.com/cainan-c/reset-launch-version/releases/download/latest/dist.zip",
-      "size": 961135
+      "size": 961135,
+      "appid": "cc81714a1ba856f0"
     },
     {
       "name": "retroarch",
@@ -1443,7 +1583,8 @@
       "published": 1796362950,
       "release_tag": "switch2-v0.5.4",
       "download_url": "https://github.com/NerdsMcGee/retroarch-s2/releases/download/switch2-v0.5.4/retroarch-switch2-v0.5.4.zip",
-      "size": 480982401
+      "size": 480982401,
+      "appid": "87ed921309641e87"
     },
     {
       "name": "revc",
@@ -1461,7 +1602,8 @@
       "published": 1794718802,
       "release_tag": "v1.0.1",
       "download_url": "https://github.com/Bryce4643/reVC-ounce-port/releases/download/v1.0.1/reVC-oal-switch2.tar.xz",
-      "size": 26225132
+      "size": 26225132,
+      "appid": "9bf776954a645568"
     },
     {
       "name": "ringracers",
@@ -1477,7 +1619,8 @@
       "published": 1794540613,
       "release_tag": "v2.4",
       "download_url": "https://github.com/misshexa66/RingRacers-Ounce/releases/download/v2.4/Dr.Robotnik.s-Ring-Racers-v2.4-Ounce.zip",
-      "size": 762891506
+      "size": 762891506,
+      "appid": "5f44114865033dab"
     },
     {
       "name": "scummvm-s2",
@@ -1495,7 +1638,8 @@
       "published": 1795097124,
       "release_tag": "v2026.4.0-s2.5",
       "download_url": "https://github.com/Netfreak25/scummvm-s2/releases/download/v2026.4.0-s2.5/scummvm-s2-2026.4.0-s2.5-default-engines.zip",
-      "size": 121614261
+      "size": 121614261,
+      "appid": "d7bbd616996dcf19"
     },
     {
       "name": "sdbench-nx2",
@@ -1511,7 +1655,8 @@
       "download_url": "https://github.com/OverkillLabs3/sdbench-nx2/releases/download/v1.0.0/sdbench-nx2-1.0.0.zip",
       "sha256": "6828ce9ac7a0a6dcac2586f7b317876bf2d4462c42a4b69e3916d65357908b90",
       "size": 6272776,
-      "published": 1795299816
+      "published": 1795299816,
+      "appid": "76cf3684d3ab3569"
     },
     {
       "name": "sdl3",
@@ -1532,7 +1677,26 @@
       "download_url": "https://github.com/ouncebrew/SDL/releases/download/ounce-3.4.0/libSDL3.so.0",
       "sha256": "d9e977d33e1113e9f9efb85be2ebdf0875b6ac15c900796ce19f2075f4a4ccbd",
       "size": 1474560,
-      "published": 1795635888
+      "published": 1795635888,
+      "appid": "0494f218b68bc51b"
+    },
+    {
+      "name": "seedsow-save-updater",
+      "title": "Seedsow Save Updater",
+      "author": "Shinygati",
+      "description": "Installs and updates the Seedsow Lullaby exploit save for the Artemis launcher on Switch 2.",
+      "url": "https://github.com/Shinygati/Seedsow-Save-Updater",
+      "icon": "https://raw.githubusercontent.com/Shinygati/Seedsow-Save-Updater/main/icon.jpg",
+      "asset": "seedsow-save-updater.nro",
+      "target": "sdmc:/switch/seedsow-save-updater",
+      "marker": "sdmc:/switch/seedsow-save-updater/seedsow-save-updater.nro",
+      "release_tag": "v1.0.0",
+      "version": "v1.0.0",
+      "download_url": "https://github.com/Shinygati/Seedsow-Save-Updater/releases/download/v1.0.0/seedsow-save-updater.nro",
+      "sha256": "28918fa3705922b642184cadfeec9cb556f6b6b7904d37a48119329c5600a70d",
+      "size": 1077890,
+      "published": 1796484392,
+      "appid": "5e8fc2c43789e392"
     },
     {
       "name": "shipwright",
@@ -1549,7 +1713,8 @@
       "stripPrefix": "switch/soh/",
       "release_tag": "v1.1",
       "download_url": "https://github.com/mysterypaintwo/Shipwright-Switch2/releases/download/v1.1/soh-switch2-v1.1.zip",
-      "size": 20667944
+      "size": 20667944,
+      "appid": "23899fd0a3b9c199"
     },
     {
       "name": "sm64coopdx",
@@ -1568,7 +1733,8 @@
       "shortcut": true,
       "release_tag": "v1.1.0",
       "download_url": "https://github.com/SltcYann/Ounce-SM64CoopDX/releases/download/v1.1.0/Ounce-SM64CoopDX-switch2.zip",
-      "size": 41754442
+      "size": 41754442,
+      "appid": "87f9b8184b632ad4"
     },
     {
       "name": "sm64ex",
@@ -1582,7 +1748,8 @@
       "published": 1794614559,
       "release_tag": "v20261114",
       "download_url": "https://github.com/NerdsMcGee/sm64ex-alo-s2/releases/download/v20261114/sm64ex-alo-s2-20261114.zip",
-      "size": 8397044
+      "size": 8397044,
+      "appid": "e970e940e18ee363"
     },
     {
       "name": "sonic3air",
@@ -1596,7 +1763,8 @@
       "published": 1794673055,
       "release_tag": "v26.08.15.0-switch2-rel1",
       "download_url": "https://github.com/NerdsMcGee/sonic3air-s2/releases/download/v26.08.15.0-switch2-rel1/sonic3air_switch2.zip",
-      "size": 14689636
+      "size": 14689636,
+      "appid": "ea7ff9ba70ead9c3"
     },
     {
       "name": "soniccd-switch2",
@@ -1613,7 +1781,8 @@
       "published": 1795399922,
       "release_tag": "switch2-v1.0.0",
       "download_url": "https://github.com/oracleofseasons/RSDKv3-Decompilation-Switch2/releases/download/switch2-v1.0.0/SonicCD-Switch2.zip",
-      "size": 6329499
+      "size": 6329499,
+      "appid": "a4c82be1b5674daf"
     },
     {
       "name": "sphaira",
@@ -1631,7 +1800,8 @@
       "published": 1796307055,
       "release_tag": "1.1.2",
       "download_url": "https://github.com/NaGaa95/sphaira/releases/download/1.1.2/sphaira.zip",
-      "size": 4602246
+      "size": 4602246,
+      "appid": "b6a8c7a44282f24c"
     },
     {
       "name": "srb2",
@@ -1645,7 +1815,8 @@
       "published": 1794540414,
       "release_tag": "v2.2.15",
       "download_url": "https://github.com/misshexa66/SRB2-Ounce/releases/download/v2.2.15/SRB2-v2215-Ounce.zip",
-      "size": 181136482
+      "size": 181136482,
+      "appid": "f3010440e716d547"
     },
     {
       "name": "starship",
@@ -1663,7 +1834,8 @@
       "stripPrefix": "switch/starship/",
       "release_tag": "v1.1",
       "download_url": "https://github.com/mysterypaintwo/Starship-Switch2/releases/download/v1.1/starship-switch2-v1.1.zip",
-      "size": 10212920
+      "size": 10212920,
+      "appid": "2e50486d0f0f23da"
     },
     {
       "name": "starship-switch2",
@@ -1680,7 +1852,8 @@
       "published": 1795442302,
       "release_tag": "v1.1",
       "download_url": "https://github.com/mysterypaintwo/Starship-Switch2/releases/download/v1.1/starship-switch2-v1.1.zip",
-      "size": 10212920
+      "size": 10212920,
+      "appid": "6ae18c69ba7069db"
     },
     {
       "name": "supermariowar",
@@ -1697,7 +1870,26 @@
       "published": 1795027404,
       "release_tag": "2.0.0-oz5",
       "download_url": "https://github.com/HunterMario/supermariowar-oz/releases/download/2.0.0-oz5/supermariowar-oz.zip",
-      "size": 44744391
+      "size": 44744391,
+      "appid": "a1822e69b66f8c55"
+    },
+    {
+      "name": "sw2-nro-forwarder",
+      "title": "SW2 NRO Forwarder",
+      "author": "ImDella",
+      "description": "Builds Switch 2 HOME menu forwarders for any .nro, to install with SeedSwap 1.5.0+. Experimental: installing unsigned titles risks bricks, data loss and bans if the console goes online.",
+      "icon": "https://raw.githubusercontent.com/ImDella/sw2-nro-forwarder/main/nro/assets/icon.jpg",
+      "url": "https://github.com/ImDella/sw2-nro-forwarder",
+      "asset": "sw2-nro-forwarder.nro",
+      "target": "sdmc:/switch/sw2-nro-forwarder",
+      "marker": "sdmc:/switch/sw2-nro-forwarder/sw2-nro-forwarder.nro",
+      "release_tag": "v1.1.1",
+      "version": "v1.1.1",
+      "download_url": "https://github.com/ImDella/sw2-nro-forwarder/releases/download/v1.1.1/sw2-nro-forwarder.nro",
+      "sha256": "d6e4e0692fd8fa86517065f5affc52b93e33311e4c01fc9abb1c8883f87354e7",
+      "size": 597176,
+      "published": 1796516578,
+      "appid": "1ca7e4b78c587f69"
     },
     {
       "name": "sw2nes",
@@ -1713,7 +1905,8 @@
       "published": 1796550440,
       "release_tag": "v2.18.1",
       "download_url": "https://github.com/Rodpad/SW2NES/releases/download/v2.18.1/sw2nes.nro",
-      "size": 23419510
+      "size": 23419510,
+      "appid": "02fa311ed83d4d06"
     },
     {
       "name": "sw2ps2",
@@ -1729,7 +1922,8 @@
       "published": 1796550442,
       "release_tag": "v1.8.1",
       "download_url": "https://github.com/Rodpad/SW2PS2/releases/download/v1.8.1/sw2ps2.nro",
-      "size": 54998045
+      "size": 54998045,
+      "appid": "9188dc01d267dd82"
     },
     {
       "name": "sw2snes",
@@ -1745,7 +1939,8 @@
       "published": 1796550440,
       "release_tag": "v1.6.1",
       "download_url": "https://github.com/Rodpad/SW2SNES/releases/download/v1.6.1/sw2snes.nro",
-      "size": 23123672
+      "size": 23123672,
+      "appid": "83f621e5da1af9b2"
     },
     {
       "name": "sw2transfer",
@@ -1761,7 +1956,8 @@
       "published": 1795886179,
       "release_tag": "v2.0.2",
       "download_url": "https://github.com/Rodpad/SW2Transfer/releases/download/v2.0.2/sw2transfer.nro",
-      "size": 21380645
+      "size": 21380645,
+      "appid": "d4e39ad2c1239277"
     },
     {
       "name": "switch2iptv",
@@ -1777,7 +1973,8 @@
       "published": 1794916713,
       "release_tag": "v1.0.8",
       "download_url": "https://github.com/davidkalil10/switch2iptv/releases/download/v1.0.8/IptvPlayerSwitch-switch2.nro",
-      "size": 47106853
+      "size": 47106853,
+      "appid": "d20fb9efec0bfb9f"
     },
     {
       "name": "switch2now",
@@ -1793,7 +1990,8 @@
       "published": 1794877257,
       "release_tag": "v1.3.0",
       "download_url": "https://github.com/davidkalil10/Switch2NOW/releases/download/v1.3.0/SwitchNOW-switch2.nro",
-      "size": 47569574
+      "size": 47569574,
+      "appid": "c419abda1ff60730"
     },
     {
       "name": "switchfin",
@@ -1809,7 +2007,8 @@
       "published": 1795281741,
       "release_tag": "1.0.3",
       "download_url": "https://github.com/Lucaspec72/switchfin/releases/download/1.0.3/SwitchfinNX2.nro",
-      "size": 42790523
+      "size": 42790523,
+      "appid": "f9c30024661623ad"
     },
     {
       "name": "torchlight-rekindled",
@@ -1826,7 +2025,8 @@
       "published": 1794989552,
       "release_tag": "1.2.0",
       "download_url": "https://github.com/GreenSwampDweller/torchlight-rekindled/releases/download/1.2.0/TorchlightRekindled-1.2.0-switch2.zip",
-      "size": 11466688
+      "size": 11466688,
+      "appid": "d4bcf70f48978aa1"
     },
     {
       "name": "toronja",
@@ -1842,7 +2042,8 @@
       "published": 1795083854,
       "release_tag": "v0.9.37",
       "download_url": "https://github.com/Olmectron/toronja/releases/download/v0.9.37/toronja-switch2.nro",
-      "size": 33451020
+      "size": 33451020,
+      "appid": "0acd52b6e2e1220b"
     },
     {
       "name": "touncehle",
@@ -1857,7 +2058,8 @@
       "version": "v1.0.1",
       "download_url": "https://gitlab.com/c4ndyf1sh/TounceHLE/-/releases/v1.0.1/downloads/TounceHLE-Switch2.nro",
       "sha256": "15589dbd08fe8e8f27a90547f78f003995e9330993208cef9cb3987d71f6ea1a",
-      "published": 1795464683
+      "published": 1795464683,
+      "appid": "4916e064303fcd79"
     },
     {
       "name": "unleashedrecomp",
@@ -1872,7 +2074,8 @@
       "published": 1794777484,
       "release_tag": "1.0.0",
       "download_url": "https://github.com/Lightmaxifrvr/UnleashedRecomp-NX2/releases/download/1.0.0/UnleashedRecomp.nro",
-      "size": 84844494
+      "size": 84844494,
+      "appid": "9aef93d2a213e3d5"
     },
     {
       "name": "vicecity-switch2",
@@ -1888,7 +2091,8 @@
       "download_url": "https://github.com/OverkillLabs3/vicecity-switch2/releases/download/v1.0.0/vicecity-switch2-1.0.0.zip",
       "sha256": "7e312271585fec5d2acffe0dec97a3ba3b1c98905fbd230cb5be295cbcf361b4",
       "size": 10207485,
-      "published": 1795092518
+      "published": 1795092518,
+      "appid": "8053bd62fd92314c"
     },
     {
       "name": "vita3k-nx",
@@ -1904,7 +2108,8 @@
       "published": 1796394376,
       "release_tag": "1.4.4",
       "download_url": "https://github.com/NaGaa95/Vita3K-nx/releases/download/1.4.4/Vita3K-NX2.nro",
-      "size": 81394624
+      "size": 81394624,
+      "appid": "dfd1fc8f70e22951"
     },
     {
       "name": "xstarbound",
@@ -1920,7 +2125,8 @@
       "published": 1796250808,
       "release_tag": "switch2-v1.0.5",
       "download_url": "https://github.com/Sergaliciousnes/xStarbound-Switch2/releases/download/switch2-v1.0.5/xStarbound-Switch2-v1.0.5.zip",
-      "size": 29591019
+      "size": 29591019,
+      "appid": "e3d63643fc3e17e1"
     },
     {
       "name": "yataidon",
@@ -1937,7 +2143,8 @@
       "published": 1780173204,
       "release_tag": "latest",
       "download_url": "https://github.com/Yonokid/YataiDON/releases/download/latest/YataiDON-Switch2.zip",
-      "size": 24616451
+      "size": 24616451,
+      "appid": "7eb2bda3038e132f"
     }
   ]
 }
