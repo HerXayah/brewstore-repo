@@ -10,7 +10,8 @@
       "release": "latest",
       "assetTemplate": "QuickDeck-sdout.zip",
       "target": "sdmc:/",
-      "marker": "switch/.overlays/quickdeck.ovl"
+      "marker": "sdmc:/switch/.overlays/quickdeck.ovl",
+      "allowUnsafeTarget": true
     }
   ]
 }

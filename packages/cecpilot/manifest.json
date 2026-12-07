@@ -10,7 +10,7 @@
       "release": "latest",
       "assetTemplate": "CecPilot-sdout.zip",
       "target": "sdmc:/",
-      "marker": "switch/.overlays/cecpilot.ovl",
+      "marker": "sdmc:/switch/.overlays/cecpilot.ovl",
       "allowUnsafeTarget": true
     }
   ]
