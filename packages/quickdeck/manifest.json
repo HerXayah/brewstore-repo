@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "quickdeck",
+      "title": "QuickDeck",
+      "author": "manihunny",
+      "description": "Ultrahand/Tesla overlay for Wi-Fi, Bluetooth, NFC and brightness.",
+      "icon": "https://raw.githubusercontent.com/manihunny/QuickDeck/main/docs/store/icon-256x150.png",
+      "url": "https://github.com/manihunny/QuickDeck",
+      "release": "latest",
+      "assetTemplate": "QuickDeck-sdout.zip",
+      "target": "sdmc:/",
+      "marker": "switch/.overlays/quickdeck.ovl"
+    }
+  ]
+}

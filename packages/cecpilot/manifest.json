@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "cecpilot",
+      "title": "CecPilot",
+      "author": "manihunny",
+      "description": "HDMI-CEC TV remote overlay + Atmosphere sysmodule for docked Switch.",
+      "icon": "https://raw.githubusercontent.com/manihunny/CecPilot/main/docs/store/icon-256x150.png",
+      "url": "https://github.com/manihunny/CecPilot",
+      "release": "latest",
+      "assetTemplate": "CecPilot-sdout.zip",
+      "target": "sdmc:/",
+      "marker": "switch/.overlays/cecpilot.ovl",
+      "allowUnsafeTarget": true
+    }
+  ]
+}
