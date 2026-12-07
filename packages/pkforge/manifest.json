@@ -9,9 +9,9 @@
       "version": "v0.7.3",
       "url": "https://github.com/sh00kapic/PKForge-Switch2",
       "release": "latest",
-      "asset": "PKForge.nro",
+      "asset": "PKForge-AIO.nro",
       "target": "sdmc:/switch/PKForge",
-      "marker": "sdmc:/switch/PKForge/PKForge.nro",
+      "marker": "sdmc:/switch/PKForge/PKForge-AIO.nro",
       "sha256": "8b23a0134aeae3de742a080f122b06e438d7ec41095ebf26c7034a08f73508b7",
       "published": 1795172166
     }

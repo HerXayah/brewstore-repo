@@ -7,6 +7,7 @@
       "description": "Metroid: Zero Mission decompilation port (mzmnx) for Switch 2. Requires your own GBA ROM.",
       "url": "https://github.com/JJTapiaXX/Metroid-Zero-Mission-NX",
       "release": "latest",
+      "releasePrefix": "nx-switch2-",
       "asset": "mzmnx-switch2.nro",
       "assetTemplate": "mzmnx-switch2.nro",
       "target": "sdmc:/switch/mzmnx",

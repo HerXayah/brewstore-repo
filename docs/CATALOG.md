@@ -26,6 +26,7 @@ Common optional fields:
 | `published` | Source hint; refreshed by the build. |
 | `shortcut` | Create an hbmenu shortcut. |
 | `prerelease` | Set `true` to allow prereleases for this package. |
+| `releasePrefix` | Only consider releases whose tag starts with this prefix, for repos that publish several builds (e.g. `nx-switch2-`). |
 | `rehash` | Force the build to download/hash the asset instead of reusing a previous hash. |
 | `allowUnsafeTarget` | Maintainer-only opt-in for sensitive targets. |
 | `branch` | README fallback branch. |

@@ -26,6 +26,8 @@ import hashlib
 import json
 import os
 import re
+import secrets
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -37,6 +39,12 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES_DIR = ROOT / "packages"
 OUTPUT = ROOT / "catalog.json"
+# Every package gets an APPID once, from this builder, and keeps it forever:
+# appids.json maps package names to them and only the builder writes it. A
+# package's schema is schemas/<APPID>.json.
+APPIDS = ROOT / "appids.json"
+SCHEMAS_DIR = ROOT / "schemas"
+APPID_RE = re.compile(r"^[0-9a-f]{16}$")
 SCHEMA_VERSION = 1
 USER_AGENT = "brewstore-catalog-builder/1.0"
 TIMEOUT = 40
@@ -59,6 +67,15 @@ SYSTEM_TARGET = "sdmc:/kaihen"
 SYSTEM_BIN_TARGET = "sdmc:/kaihen/bin"
 SYSTEM_TARGETS = frozenset({"sdmc:/", SYSTEM_TARGET, SYSTEM_BIN_TARGET})
 MAX_EXTRACT_ONLY = 8
+# A schema file (schemas/<APPID>.json; the manifest's "schema" is the APPID)
+# lays the archive out on the SD card: each archive path goes to its own
+# destination. The catalogue carries the layout as "files" and no target, so
+# a brewstore without schemas never unpacks it into the SD card root.
+# Destinations: under sdmc:/switch/, kaiHEN's plugins and modules
+# folders, or the package's own sdmc:/kaihen/<name>/ (not one of kaiHEN's).
+MAX_FILES = 8
+KAIHEN_SHARED_FOLDERS = frozenset({"plugins", "modules"})
+KAIHEN_RESERVED_FOLDERS = frozenset({"bin", "lib", "config", "logs", "plugins", "modules"})
 
 # A run-local cache avoids querying the same repository more than once.
 _RELEASE_CACHE: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -75,6 +92,19 @@ def log(message: str) -> None:
     print(message, file=sys.stderr)
 
 
+def content_length(response: Any) -> int | None:
+    """The response's Content-Length, or None when absent or not a number.
+
+    The streamed byte count enforces the limit either way; a bad header must
+    not abort the whole catalogue run with a ValueError.
+    """
+    value = response.headers.get("Content-Length")
+    try:
+        return int(value) if value else None
+    except ValueError:
+        return None
+
+
 def request_bytes(url: str, *, max_bytes: int, api: bool = False) -> bytes:
     headers = {"User-Agent": USER_AGENT}
     if api:
@@ -87,10 +117,10 @@ def request_bytes(url: str, *, max_bytes: int, api: bool = False) -> bytes:
     request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            length = response.headers.get("Content-Length")
-            if length and int(length) > max_bytes:
+            length = content_length(response)
+            if length is not None and length > max_bytes:
                 raise BuildError(
-                    f"response is {int(length)} bytes; limit is {max_bytes}"
+                    f"response is {length} bytes; limit is {max_bytes}"
                 )
             chunks: list[bytes] = []
             total = 0
@@ -269,11 +299,16 @@ def choose_release(
 ) -> tuple[dict[str, Any], dict[str, Any], str, str, str | None]:
     configured_release = str(package.get("release") or "latest").strip()
     allow_prerelease = package.get("prerelease") is True
+    tag_prefix = package.get("releasePrefix") or ""
+    if not isinstance(tag_prefix, str):
+        raise BuildError("releasePrefix must be a string")
     eligible: list[dict[str, Any]] = []
     for release in releases:
         if not isinstance(release, dict) or release.get("draft"):
             continue
         if release.get("prerelease") and not allow_prerelease:
+            continue
+        if tag_prefix and not str(release_tag(release) or "").startswith(tag_prefix):
             continue
         eligible.append(release)
 
@@ -373,10 +408,10 @@ def hash_asset(asset: dict[str, Any], max_bytes: int) -> str:
     total = 0
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            length = response.headers.get("Content-Length")
-            if length and int(length) > max_bytes:
+            length = content_length(response)
+            if length is not None and length > max_bytes:
                 raise BuildError(
-                    f"asset is {int(length)} bytes and has no published digest/checksum; "
+                    f"asset is {length} bytes and has no published digest/checksum; "
                     f"hash-download limit is {max_bytes} bytes"
                 )
             while True:
@@ -565,6 +600,151 @@ def validate_extract_only(package: dict[str, Any]) -> None:
         validate_strip_prefix(path)
 
 
+def valid_destination(to: str, name: str) -> bool:
+    folder = to.endswith("/")
+    try:
+        validate_sdmc_path(to[:-1] if folder else to, "to", allow_root=False)
+    except BuildError:
+        return False
+    parts = to[len("sdmc:/"):].rstrip("/").split("/")
+    if parts[0] == "switch":
+        return len(parts) > 1
+    if parts[0] != "kaihen" or len(parts) < 2 or (len(parts) == 2 and not folder):
+        return False
+    if parts[1] in KAIHEN_SHARED_FOLDERS:
+        return True
+    return parts[1].casefold() == name.casefold() and name.casefold() not in KAIHEN_RESERVED_FOLDERS
+
+
+def validate_files(package: dict[str, Any]) -> None:
+    """Checks a schema layout ("files") and the fields a schema package needs."""
+    name = package.get("name", "?")
+    files = package["files"]
+    if not isinstance(files, list) or not 1 <= len(files) <= MAX_FILES:
+        raise BuildError(f"{name}: a schema must list 1 to {MAX_FILES} files")
+    for rule in files:
+        if not isinstance(rule, dict) or set(rule) != {"from", "to"}:
+            raise BuildError(f"{name}: each schema entry needs exactly 'from' and 'to'")
+        source, to = rule["from"], rule["to"]
+        if (not isinstance(source, str) or not source or len(source) > 127
+                or not isinstance(to, str) or not to or len(to) > 255):
+            raise BuildError(f"{name}: schema entry {rule!r} is invalid")
+        validate_strip_prefix(source)
+        if source.endswith("/") != to.endswith("/"):
+            raise BuildError(f"{name}: schema entry {source!r}: a folder must go to a folder (both end in '/')")
+        if not valid_destination(to, name):
+            raise BuildError(
+                f"{name}: schema destination {to!r} must be under sdmc:/switch/<path>, "
+                f"sdmc:/kaihen/plugins/, sdmc:/kaihen/modules/ or sdmc:/kaihen/{name}/"
+            )
+    if "target" in package:
+        raise BuildError(f"{name}: a schema package installs where its schema says; leave out target")
+    for field in ("extractOnly", "provides", "system"):
+        if package.get(field):
+            raise BuildError(f"{name}: a schema package cannot use {field}")
+    marker = package.get("marker")
+    if not isinstance(marker, str) or not any(
+            marker.startswith(rule["to"]) and marker != rule["to"] if rule["to"].endswith("/")
+            else marker == rule["to"] for rule in files):
+        raise BuildError(f"{name}: a schema package needs a marker that its schema installs")
+
+
+def check_appids(data: Any) -> dict[str, str]:
+    if not isinstance(data, dict):
+        raise BuildError("appids.json must map package names to APPIDs")
+    names: set[str] = set()
+    for name, appid in data.items():
+        if not PACKAGE_NAME_RE.fullmatch(name) or not isinstance(appid, str) or not APPID_RE.fullmatch(appid):
+            raise BuildError(f"appids.json: {name!r}: {appid!r} is not a package name and 16-hex APPID")
+        if name.casefold() in names:
+            raise BuildError(f"appids.json: {name!r} is listed twice")
+        names.add(name.casefold())
+    if len(set(data.values())) != len(data):
+        raise BuildError("appids.json: an APPID is used twice")
+    return data
+
+
+def load_appids() -> dict[str, str]:
+    if not APPIDS.exists():
+        return {}
+    try:
+        return check_appids(json.loads(APPIDS.read_text(encoding="utf-8")))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise BuildError(f"cannot read appids.json: {exc}") from exc
+
+
+def appid_for(appids: dict[str, str], name: str) -> str | None:
+    return next((appid for key, appid in appids.items() if key.casefold() == name.casefold()), None)
+
+
+def check_appids_kept(old: dict[str, str], new: dict[str, str]) -> None:
+    """APPIDs are permanent: none may be changed or removed."""
+    for name, appid in old.items():
+        if new.get(name) != appid:
+            raise BuildError(
+                f"appids.json: the APPID of {name!r} was changed or removed; APPIDs are "
+                "permanent and only scripts/build_catalog.py writes them"
+            )
+
+
+def source_package_names() -> list[str]:
+    names: list[str] = []
+    for manifest_path in sorted(PACKAGES_DIR.glob("*/manifest.json")):
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        for raw in data.get("packages", []) if isinstance(data, dict) else []:
+            name = raw.get("name") if isinstance(raw, dict) else None
+            if isinstance(name, str) and PACKAGE_NAME_RE.fullmatch(name):
+                names.append(name)
+    return names
+
+
+def assign_appids() -> list[str]:
+    """Gives every source package without an APPID a new one; returns their names."""
+    appids = load_appids()
+    added: list[str] = []
+    for name in source_package_names():
+        if appid_for(appids, name):
+            continue
+        appid = secrets.token_hex(8)
+        while appid in appids.values():
+            appid = secrets.token_hex(8)
+        appids[name] = appid
+        added.append(name)
+    if added:
+        encoded = json.dumps(dict(sorted(appids.items(), key=lambda item: item[0].casefold())),
+                             indent=2) + "\n"
+        atomic_write(APPIDS, encoded.encode("utf-8"))
+    return added
+
+
+def load_schema(package: dict[str, Any]) -> dict[str, Any]:
+    """Returns the package with its schema's layout as "files"."""
+    name = package.get("name", "?")
+    if "files" in package:
+        raise BuildError(f"{name}: put the file layout in schemas/<APPID>.json and reference it with 'schema'")
+    if "target" in package:
+        raise BuildError(f"{name}: a schema package installs where its schema says; leave out target")
+    appid = package["schema"]
+    registered = appid_for(load_appids(), str(name))
+    if not registered:
+        raise BuildError(f"{name}: has no APPID yet; run scripts/build_catalog.py --assign-appids")
+    if appid != registered:
+        raise BuildError(f"{name}: schema must be its APPID {registered}")
+    path = SCHEMAS_DIR / f"{appid}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise BuildError(f"{name}: cannot read schemas/{appid}.json: {exc}") from exc
+    if not isinstance(data, dict) or set(data) != {"files"}:
+        raise BuildError(f"{name}: schemas/{appid}.json must be an object with only 'files'")
+    result = copy.deepcopy(package)
+    result["files"] = data["files"]
+    return result
+
+
 def validate_provides(package: dict[str, Any]) -> None:
     name = package.get("name", "?")
     provides = package.get("provides")
@@ -595,12 +775,21 @@ def validate_provides(package: dict[str, Any]) -> None:
         raise BuildError(f"{name}: a package with provides needs target {LIBRARY_TARGET}")
 
 
-def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitive: bool = False) -> dict[str, Any]:
+def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitive: bool = False,
+                            resolved: bool = False) -> dict[str, Any]:
     if not isinstance(package, dict):
         raise BuildError("package entry must be a JSON object")
     name = package.get("name")
     if not isinstance(name, str) or not PACKAGE_NAME_RE.fullmatch(name):
         raise BuildError(f"invalid or missing package name: {name!r}")
+    schema_layout = False
+    if not resolved and "schema" in package:
+        package = load_schema(package)
+        schema_layout = True
+    elif "files" in package:
+        if not resolved:
+            raise BuildError(f"{name}: put the file layout in a schema file and reference it with 'schema'")
+        schema_layout = True
     checked_text(package, "title", 95)
     checked_text(package, "author", 63)
     checked_text(package, "description", 511)
@@ -617,7 +806,9 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
     validate_strip_prefix(package.get("stripPrefix", ""))
     if "stripPrefix" in package and len(str(package["stripPrefix"])) > 127:
         raise BuildError(f"{name}: stripPrefix is longer than 127 characters")
-    if "target" in package:
+    if schema_layout:
+        validate_files(package)
+    elif "target" in package:
         validate_target(package["target"])
         if (sensitive_target(package["target"]) and
                 not allow_sensitive and package.get("allowUnsafeTarget") is not True):
@@ -644,8 +835,12 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
 
 
 def validate_resolved_package(package: dict[str, Any]) -> None:
-    validate_package_source(package, Path("catalog.json"), allow_sensitive=True)
+    validate_package_source(package, Path("catalog.json"), allow_sensitive=True, resolved=True)
     name = package["name"]
+    if "schema" in package:
+        raise BuildError(f"{name}: resolved entry still names its schema file")
+    if "appid" in package and not (isinstance(package["appid"], str) and APPID_RE.fullmatch(package["appid"])):
+        raise BuildError(f"{name}: appid must be 16 lowercase hex characters")
     for field in ("asset", "download_url", "release_tag", "sha256"):
         if not package.get(field):
             raise BuildError(f"{name}: resolved entry is missing {field}")
@@ -699,8 +894,8 @@ def resolve_package(
     result = copy.deepcopy(package)
     # `release=latest` is a source-manifest selector, not an install-time URL.
     for source_only in (
-        "release", "prerelease", "rehash", "allowUnsafeTarget",
-        "assetTemplate", "stripPrefixTemplate",
+        "release", "releasePrefix", "prerelease", "rehash", "allowUnsafeTarget",
+        "assetTemplate", "stripPrefixTemplate", "schema",
     ):
         result.pop(source_only, None)
     result["release_tag"] = tag
@@ -790,8 +985,30 @@ def atomic_write(path: Path, content: bytes) -> None:
         raise
 
 
-def validate_sources() -> list[str]:
+def validate_appids(base: str | None = None) -> list[str]:
+    """Checks appids.json, that schemas/ only holds APPID schemas, and, against
+    the git revision base, that no APPID was changed or removed."""
     errors: list[str] = []
+    try:
+        appids = load_appids()
+    except BuildError as exc:
+        return [str(exc)]
+    for path in sorted(SCHEMAS_DIR.glob("*")) if SCHEMAS_DIR.is_dir() else []:
+        if path.suffix != ".json" or path.stem not in appids.values():
+            errors.append(f"schemas/{path.name}: not named after a package's APPID")
+    if base:
+        shown = subprocess.run(["git", "show", f"{base}:appids.json"], cwd=ROOT,
+                               capture_output=True, text=True)
+        if shown.returncode == 0:
+            try:
+                check_appids_kept(check_appids(json.loads(shown.stdout)), appids)
+            except (BuildError, json.JSONDecodeError) as exc:
+                errors.append(str(exc))
+    return errors
+
+
+def validate_sources(appids_base: str | None = None) -> list[str]:
+    errors: list[str] = validate_appids(appids_base)
     seen: dict[str, str] = {}
     provided: dict[str, str] = {}
     for manifest_path in sorted(PACKAGES_DIR.glob("*/manifest.json")):
@@ -920,6 +1137,13 @@ def build_catalog(
             if key not in output_by_name:
                 errors.append(f"--only {key}: no package was produced")
 
+    appids = load_appids()
+    for item in output_packages:
+        appid = appid_for(appids, str(item.get("name", "")))
+        if appid:
+            item["appid"] = appid
+        else:
+            item.pop("appid", None)
     output_packages.sort(key=lambda item: str(item.get("name", "")).casefold())
     provided: dict[str, str] = {}
     for item in output_packages:
@@ -980,6 +1204,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="do not write; fail if catalog.json is out of date")
     parser.add_argument("--validate-only", action="store_true", help="validate source manifests without network access")
     parser.add_argument("--only", metavar="NAME[,NAME...]", help="resolve only these packages; keep the rest unchanged")
+    parser.add_argument("--assign-appids", action="store_true",
+                        help="give packages without an APPID one in appids.json, then stop")
+    parser.add_argument("--appids-base", metavar="REV",
+                        help="with --validate-only: fail if an APPID in REV's appids.json changed")
     parser.add_argument(
         "--max-hash-bytes",
         type=int,
@@ -996,8 +1224,17 @@ def main() -> int:
         if not only:
             parser.error("--only requires at least one package name")
 
+    if args.assign_appids:
+        try:
+            added = assign_appids()
+        except (BuildError, OSError) as exc:
+            log(f"error: {exc}")
+            return 1
+        print(f"assigned APPIDs: {', '.join(added)}" if added else "every package has an APPID")
+        return 0
+
     if args.validate_only:
-        errors = validate_sources()
+        errors = validate_sources(args.appids_base)
         for error in errors:
             log(f"error: {error}")
         if errors:
@@ -1006,6 +1243,9 @@ def main() -> int:
         return 0
 
     try:
+        if not args.check:
+            for name in assign_appids():
+                log(f"assigned an APPID to {name}")
         catalog, errors, notes, counts = build_catalog(
             max_hash_bytes=args.max_hash_bytes, strict=args.strict, only=only
         )

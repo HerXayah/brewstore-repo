@@ -1,0 +1,15 @@
+{
+  "packages": [
+    {
+      "name": "libinject",
+      "title": "libinject",
+      "author": "Doofenshmirtz-Homebrew-Incorporated",
+      "description": "In-game overlay and mod API with the MangoHud overlay. Installs libinject Manager, the in-game runtime (sdmc:/kaihen/libinject), the helper plugin (sdmc:/kaihen/plugins) and the MangoHud overlay (sdmc:/kaihen/modules). Open libinject Manager to turn it on.",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/libinject",
+      "release": "latest",
+      "asset": "libinject.zip",
+      "marker": "sdmc:/switch/libinject-manager/libinject-manager.nro",
+      "schema": "5d524daa9ecd013e"
+    }
+  ]
+}

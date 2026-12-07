@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "kaicheat",
+      "title": "KaiCheat",
+      "author": "Bryce4643",
+      "description": "Atmosphère-format cheats for Switch 1 games on kaiHEN, with an in-game menu. KaiCheat Manager downloads cheats from switch-cheats-db and installs KaiCheat into each game.",
+      "icon": "https://raw.githubusercontent.com/Bryce4643/KaiCheat/main/manager/icon.jpg",
+      "url": "https://github.com/Bryce4643/KaiCheat",
+      "release": "latest",
+      "asset": "kaicheat-manager.nro",
+      "target": "sdmc:/switch/kaicheat-manager",
+      "marker": "sdmc:/switch/kaicheat-manager/kaicheat-manager.nro"
+    }
+  ]
+}

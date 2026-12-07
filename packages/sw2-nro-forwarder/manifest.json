@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "sw2-nro-forwarder",
+      "title": "SW2 NRO Forwarder",
+      "author": "ImDella",
+      "description": "Builds Switch 2 HOME menu forwarders for any .nro, to install with SeedSwap 1.5.0+. Experimental: installing unsigned titles risks bricks, data loss and bans if the console goes online.",
+      "icon": "https://raw.githubusercontent.com/ImDella/sw2-nro-forwarder/main/nro/assets/icon.jpg",
+      "url": "https://github.com/ImDella/sw2-nro-forwarder",
+      "release": "latest",
+      "asset": "sw2-nro-forwarder.nro",
+      "target": "sdmc:/switch/sw2-nro-forwarder",
+      "marker": "sdmc:/switch/sw2-nro-forwarder/sw2-nro-forwarder.nro"
+    }
+  ]
+}

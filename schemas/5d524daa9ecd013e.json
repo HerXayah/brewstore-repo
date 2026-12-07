@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "from": "programs/libinject-manager.nro",
+      "to": "sdmc:/switch/libinject-manager/libinject-manager.nro"
+    },
+    {
+      "from": "libinject/",
+      "to": "sdmc:/kaihen/libinject/"
+    },
+    {
+      "from": "plugins/",
+      "to": "sdmc:/kaihen/plugins/"
+    },
+    {
+      "from": "modules/",
+      "to": "sdmc:/kaihen/modules/"
+    }
+  ]
+}

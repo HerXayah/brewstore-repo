@@ -9,7 +9,8 @@
       "icon": "https://raw.githubusercontent.com/Shinygati/Seedsow-Save-Updater/main/icon.jpg",
       "release": "latest",
       "asset": "seedsow-save-updater.nro",
-      "target": "sdmc:/switch/seedsow-save-updater/"
+      "target": "sdmc:/switch/seedsow-save-updater",
+      "marker": "sdmc:/switch/seedsow-save-updater/seedsow-save-updater.nro"
     }
   ]
 }

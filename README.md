@@ -128,6 +128,43 @@ Apps that write to the SD root should be avoided unless unavoidable. Sensitive
 system targets require `"allowUnsafeTarget": true` and are a maintainer
 decision.
 
+### Schemas: files in several places
+
+When one archive has to put files in different places (an app in
+`sdmc:/switch/`, a plugin in `sdmc:/kaihen/plugins/`), describe the layout in a
+schema instead of setting `target`. The builder gives every package an
+**APPID**, once, and keeps it in `appids.json`. Nobody edits that file;
+the PR check fails if an APPID is changed or removed. A schema is
+`schemas/<APPID>.json`, and the manifest names it with `"schema": "<APPID>"`.
+
+1. Add the package's manifest (no `target`) and run
+   `python3 scripts/build_catalog.py --assign-appids`, or let CI do it after
+   merge. Look up the APPID in `appids.json`.
+2. Write `schemas/<APPID>.json`. Each `from` is an archive path (after
+   `stripPrefix`); a folder (ending in `/`) goes to a folder:
+
+   ```json
+   {
+     "files": [
+       {"from": "programs/libinject-manager.nro",
+        "to": "sdmc:/switch/libinject-manager/libinject-manager.nro"},
+       {"from": "libinject/", "to": "sdmc:/kaihen/libinject/"},
+       {"from": "plugins/", "to": "sdmc:/kaihen/plugins/"},
+       {"from": "modules/", "to": "sdmc:/kaihen/modules/"}
+     ]
+   }
+   ```
+
+3. Add `"schema": "<APPID>"` and a `marker` that the schema installs to the
+   manifest (see `packages/libinject`).
+
+Destinations can be under `sdmc:/switch/<path>`, `sdmc:/kaihen/plugins/`,
+`sdmc:/kaihen/modules/` or the package's own `sdmc:/kaihen/<package>/`. At
+most 8 entries; archive entries no entry names are skipped. A schema package
+can't use `target`, `extractOnly`, `provides` or `system`. Brewstore 1.4.1 or
+later installs schema packages; uninstalling removes exactly the files it
+wrote.
+
 GitLab project URLs are also supported for release resolution:
 
 ```json

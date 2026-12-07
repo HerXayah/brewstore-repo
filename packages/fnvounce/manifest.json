@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "fnvounce",
+      "title": "Fallout: New Vegas",
+      "author": "Bugel",
+      "description": "Native Fallout: New Vegas port for Switch 2. Requires your own PC copy (1.4.0.525): copy FalloutNV.exe, Fallout_default.ini and the Data folder to switch/fnv.",
+      "icon": "https://raw.githubusercontent.com/Bugel/fnvOunce/main/port/switch2/fnv_fast/icon.jpg",
+      "url": "https://github.com/Bugel/fnvOunce",
+      "release": "latest",
+      "asset": "fnv.nro",
+      "target": "sdmc:/switch/fnv",
+      "marker": "sdmc:/switch/fnv/fnv.nro"
+    }
+  ]
+}

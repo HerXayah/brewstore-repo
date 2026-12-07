@@ -121,6 +121,17 @@ class ReleaseSelectionTests(Base):
         self.assertEqual(tag, "v1")
         self.assertIn("newest release has no matching asset", note)
 
+    def test_release_prefix_filters_other_build_lines(self):
+        releases = [
+            release("nx-v2", assets=[asset("foo.nro")]),
+            release("nx-switch2-v1", assets=[asset("foo.nro")]),
+        ]
+        _, _, tag, _, note = catalog.choose_release(
+            "github", releases, package(releasePrefix="nx-switch2-")
+        )
+        self.assertEqual(tag, "nx-switch2-v1")
+        self.assertIsNone(note)
+
     def test_commit_release_tag_normalized_to_short_version(self):
         tag = "build-" + "a" * 40
         _, _, resolved_tag, version, _ = catalog.choose_release(
@@ -343,6 +354,89 @@ class ValidationTests(Base):
         catalog.validate_resolved_package(dict(entry, asset="sdout.zip"))
         with self.assertRaises(catalog.BuildError):
             catalog.validate_resolved_package(dict(entry, asset="libdrako3dd.so.1"))
+
+    def test_schema_file_layout(self):
+        layout = [
+            {"from": "programs/libinject-manager.nro",
+             "to": "sdmc:/switch/libinject-manager/libinject-manager.nro"},
+            {"from": "libinject/", "to": "sdmc:/kaihen/libinject/"},
+            {"from": "plugins/", "to": "sdmc:/kaihen/plugins/"},
+            {"from": "modules/", "to": "sdmc:/kaihen/modules/"},
+        ]
+        marker = "sdmc:/switch/libinject-manager/libinject-manager.nro"
+        appid = "0123456789abcdef"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "schemas").mkdir()
+            (root / "appids.json").write_text(json.dumps({"libinject": appid, "other": "fedcba9876543210"}))
+            manifest = Path("packages/libinject/manifest.json")
+
+            def source(rules, **extra):
+                (root / "schemas" / f"{appid}.json").write_text(json.dumps({"files": rules}))
+                value = {"name": "libinject", "url": "https://github.com/a/libinject",
+                         "asset": "libinject.zip", "schema": appid, "marker": marker}
+                value.update(extra)
+                return value
+
+            with mock.patch.object(catalog, "APPIDS", root / "appids.json"), \
+                    mock.patch.object(catalog, "SCHEMAS_DIR", root / "schemas"):
+                loaded = catalog.validate_package_source(source(layout), manifest)
+                self.assertEqual(loaded["files"], layout)
+                self.assertNotIn("target", loaded)
+                entry = {k: v for k, v in catalog_entry("libinject", asset="libinject.zip").items()
+                         if k != "target"}
+                catalog.validate_resolved_package(dict(entry, files=layout, marker=marker, appid=appid))
+
+                for rules, extra in (
+                    ([{"from": "bin/", "to": "sdmc:/kaihen/bin/"}] + layout, {}),
+                    ([{"from": "x/", "to": "sdmc:/kaihen/other/"}] + layout, {}),
+                    ([{"from": "a.json", "to": "sdmc:/kaihen/system.json"}] + layout, {}),
+                    ([{"from": "hbmenu.nro", "to": "sdmc:/hbmenu.nro"}] + layout, {}),
+                    ([{"from": "a/", "to": "sdmc:/switch/../kaihen/bin/"}] + layout, {}),
+                    ([{"from": "a/", "to": "sdmc:/switch/a"}] + layout, {}),
+                    ([{"from": "../a", "to": "sdmc:/switch/a"}] + layout, {}),
+                    (layout, {"target": "sdmc:/"}),
+                    (layout, {"marker": "sdmc:/switch/other.nro"}),
+                    (layout, {"extractOnly": ["plugins/"]}),
+                    (layout, {"files": layout}),
+                    (layout, {"schema": "fedcba9876543210"}),   # another package's APPID
+                    (layout, {"name": "unregistered"}),
+                ):
+                    with self.assertRaises(catalog.BuildError, msg=(rules, extra)):
+                        catalog.validate_package_source(source(rules, **extra), manifest)
+                with self.assertRaises(catalog.BuildError):
+                    catalog.validate_resolved_package(dict(entry, files=layout, marker=marker,
+                                                           appid="not-an-appid"))
+                self.assertEqual(catalog.validate_appids(), [])
+                (root / "schemas" / "stray.json").write_text("{}")
+                self.assertEqual(len(catalog.validate_appids()), 1)
+        with self.assertRaises(catalog.BuildError):
+            catalog.validate_package_source(
+                package("libinject", files=layout, marker=marker), Path("m.json"))
+
+    def test_appids_are_assigned_once_and_kept(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("alpha", "beta"):
+                (root / "packages" / name).mkdir(parents=True)
+                (root / "packages" / name / "manifest.json").write_text(
+                    json.dumps({"packages": [package(name)]}))
+            with mock.patch.object(catalog, "APPIDS", root / "appids.json"), \
+                    mock.patch.object(catalog, "PACKAGES_DIR", root / "packages"):
+                self.assertEqual(catalog.assign_appids(), ["alpha", "beta"])
+                first = catalog.load_appids()
+                self.assertTrue(all(catalog.APPID_RE.fullmatch(v) for v in first.values()))
+                self.assertEqual(catalog.assign_appids(), [])
+                self.assertEqual(catalog.load_appids(), first)
+            catalog.check_appids_kept(first, dict(first, gamma="0000000000000000"))
+            for changed in (dict(first, alpha="0000000000000000"),
+                            {k: v for k, v in first.items() if k != "beta"}):
+                with self.assertRaises(catalog.BuildError):
+                    catalog.check_appids_kept(first, changed)
+            with self.assertRaises(catalog.BuildError):
+                catalog.check_appids({"alpha": "abc"})
+            with self.assertRaises(catalog.BuildError):
+                catalog.check_appids({"alpha": "0000000000000000", "beta": "0000000000000000"})
 
     def test_paths(self):
         catalog.validate_sdmc_path("sdmc:/switch/foo", "target")
