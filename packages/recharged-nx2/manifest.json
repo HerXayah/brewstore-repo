@@ -10,7 +10,8 @@
       "asset": "recharged-switch2.zip",
       "stripPrefix": "switch/recharged/",
       "target": "sdmc:/switch/recharged",
-      "marker": "sdmc:/switch/recharged/recharged.nro"
+      "marker": "sdmc:/switch/recharged/recharged.nro",
+      "category": "game"
     }
   ]
 }

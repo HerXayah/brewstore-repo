@@ -15,7 +15,8 @@
       "marker": "sdmc:/switch/beat-saber-quest/BeatsaberNS2.nro",
       "sha256": "0f5795aea7682ad2d1374e58d669186f0029aa82c511c3dd21e1e9fc1d848951",
       "published": 1795211989,
-      "shortcut": true
+      "shortcut": true,
+      "category": "game"
     }
   ]
 }

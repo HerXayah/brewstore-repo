@@ -11,7 +11,8 @@
       "assetTemplate": "vicecity-switch2-{version}.zip",
       "target": "sdmc:/",
       "marker": "sdmc:/switch/vicecity.nro",
-      "allowUnsafeTarget": true
+      "allowUnsafeTarget": true,
+      "category": "game"
     }
   ]
 }

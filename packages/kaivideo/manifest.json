@@ -11,7 +11,8 @@
       "release": "latest",
       "asset": "",
       "sha256": "7a94072ad17215197650d9e4aae8f4827443ae0bcf79943e9072aaaf870ac540",
-      "published": 1795675647
+      "published": 1795675647,
+      "category": "app"
     }
   ]
 }

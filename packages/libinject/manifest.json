@@ -9,7 +9,8 @@
       "release": "latest",
       "asset": "libinject.zip",
       "marker": "sdmc:/switch/libinject-manager/libinject-manager.nro",
-      "schema": "5d524daa9ecd013e"
+      "schema": "5d524daa9ecd013e",
+      "category": "sys"
     }
   ]
 }

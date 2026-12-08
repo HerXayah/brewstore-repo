@@ -13,7 +13,8 @@
       "marker": "sdmc:/switch/ppsspp/PPSSPP-switch2.nro",
       "version": "v1.1.9",
       "sha256": "5ada96c313055aa56391c0468efc72ea46a33944dea8436e420318b33a45948f",
-      "published": 1795146500
+      "published": 1795146500,
+      "category": "app"
     }
   ]
 }

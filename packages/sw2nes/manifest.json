@@ -12,7 +12,8 @@
       "asset": "sw2nes.nro",
       "target": "sdmc:/switch/sw2nes",
       "sha256": "2a1def088f96ad7abbcfaace6348c52466910cb4230c67af6efded658960e8b0",
-      "published": 1795825703
+      "published": 1795825703,
+      "category": "app"
     }
   ]
 }

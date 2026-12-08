@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "kaihen/plugins/kai-menu-music.nso",
+      "to": "sdmc:/kaihen/plugins/kai-menu-music.nso"
+    },
+    {
+      "from": "switch/kai-menu-music-selector/",
+      "to": "sdmc:/switch/kai-menu-music-selector/"
+    }
+  ]
+}

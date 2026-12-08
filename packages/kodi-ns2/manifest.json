@@ -10,7 +10,8 @@
       "asset": ".zip",
       "target": "sdmc:/",
       "marker": "sdmc:/switch/kodi.nro",
-      "allowUnsafeTarget": true
+      "allowUnsafeTarget": true,
+      "category": "app"
     }
   ]
 }

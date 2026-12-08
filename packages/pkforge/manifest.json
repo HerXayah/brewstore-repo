@@ -13,7 +13,8 @@
       "target": "sdmc:/switch/PKForge",
       "marker": "sdmc:/switch/PKForge/PKForge-AIO.nro",
       "sha256": "8b23a0134aeae3de742a080f122b06e438d7ec41095ebf26c7034a08f73508b7",
-      "published": 1795172166
+      "published": 1795172166,
+      "category": "uti"
     }
   ]
 }

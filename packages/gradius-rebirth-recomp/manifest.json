@@ -10,7 +10,8 @@
       "assetTemplate": "ReBirthNX-{version}-switch2.zip",
       "stripPrefix": "switch/GradiusNX2/",
       "target": "sdmc:/switch/GradiusNX2",
-      "marker": "sdmc:/switch/GradiusNX2/gradius.nro"
+      "marker": "sdmc:/switch/GradiusNX2/gradius.nro",
+      "category": "game"
     }
   ]
 }

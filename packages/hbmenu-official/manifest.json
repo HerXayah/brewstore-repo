@@ -11,9 +11,12 @@
       "target": "sdmc:/",
       "allowUnsafeTarget": true,
       "stripPrefix": "sdcard/",
-      "extractOnly": ["hbmenu.nro"],
+      "extractOnly": [
+        "hbmenu.nro"
+      ],
       "marker": "sdmc:/hbmenu.nro",
-      "shortcut": false
+      "shortcut": false,
+      "category": "uti"
     }
   ]
 }

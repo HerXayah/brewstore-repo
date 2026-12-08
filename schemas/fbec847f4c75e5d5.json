@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "switch/balatro.nro",
+      "to": "sdmc:/switch/balatro.nro"
+    },
+    {
+      "from": "switch/balatro/",
+      "to": "sdmc:/switch/balatro/"
+    }
+  ]
+}

@@ -11,7 +11,8 @@
       "assetTemplate": "PaperCut-Switch2-{release_tag}.zip",
       "stripPrefix": "PaperCut/",
       "target": "sdmc:/switch/PaperCut",
-      "marker": "sdmc:/switch/PaperCut/ttyd-us.nro"
+      "marker": "sdmc:/switch/PaperCut/ttyd-us.nro",
+      "category": "game"
     }
   ]
 }

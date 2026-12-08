@@ -13,7 +13,8 @@
       "marker": "sdmc:/switch/retroarch/retroarch_switch.nro",
       "sha256": "ffb4647be2f150c464fe7a7a34ee278c71d511185790394922c7971b805f9ea5",
       "published": 1795651645,
-      "allowUnsafeTarget": true
+      "allowUnsafeTarget": true,
+      "category": "app"
     }
   ]
 }

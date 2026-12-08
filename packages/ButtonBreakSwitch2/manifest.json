@@ -10,7 +10,8 @@
       "icon": "https://raw.githubusercontent.com/StrongEnough295/ButtonBreakSwitch2/refs/heads/main/icon.jpg",
       "asset": "ButtonBreakSwitch2.nro",
       "target": "sdmc:/switch/ButtonBreakSwitch2",
-      "marker": "sdmc:/switch/ButtonBreakSwitch2/ButtonBreakSwitch2.nro"
+      "marker": "sdmc:/switch/ButtonBreakSwitch2/ButtonBreakSwitch2.nro",
+      "category": "game"
     }
   ]
 }

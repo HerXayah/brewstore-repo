@@ -16,7 +16,8 @@
       "published": 1795442302,
       "stripPrefix": "switch/starship/",
       "prerelease": true,
-      "assetTemplate": "starship-switch2-{release_tag}.zip"
+      "assetTemplate": "starship-switch2-{release_tag}.zip",
+      "category": "game"
     }
   ]
 }

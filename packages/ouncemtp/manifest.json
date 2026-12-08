@@ -13,7 +13,8 @@
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/ouncemtp.nro",
       "sha256": "7b4ffab4396f6d94f9832f8301ccf3dff5fdf20ae3f8c0ff6e91a04a58acab17",
-      "published": 1794925255
+      "published": 1794925255,
+      "category": "uti"
     }
   ]
 }

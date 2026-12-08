@@ -10,7 +10,8 @@
       "assetTemplate": "reblue-switch2-{release_tag}.zip",
       "stripPrefixTemplate": "switch/reblue/",
       "target": "sdmc:/switch/reblue",
-      "marker": "sdmc:/switch/reblue/reblue.nro"
+      "marker": "sdmc:/switch/reblue/reblue.nro",
+      "category": "game"
     }
   ]
 }

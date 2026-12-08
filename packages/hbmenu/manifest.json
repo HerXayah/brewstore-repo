@@ -14,7 +14,8 @@
       "shortcut": false,
       "sha256": "5e82f3c82b63f02ee70e562d795a14de447c45021621fe20274ff5790f284506",
       "published": 1795883919,
-      "allowUnsafeTarget": true
+      "allowUnsafeTarget": true,
+      "category": "uti"
     }
   ]
 }

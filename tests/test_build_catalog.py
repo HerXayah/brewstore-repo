@@ -493,6 +493,10 @@ class ValidationTests(Base):
         invalid(url="http://example.com")
         valid(version="a" * 31)
         invalid(version="a" * 32)
+        for cat in ("uti", "app", "game", "sys", "GAME"):
+            valid(category=cat)
+        for bad_cat in ("emu", "rcmp", "", 123):
+            invalid(category=bad_cat)
         valid(release_tag="a" * 63)
         invalid(release_tag="a" * 64)
         valid(asset="a" * 127)
@@ -508,6 +512,55 @@ class ValidationTests(Base):
         invalid(published="1" * 25)
         valid(size=0)
         invalid(size=-1)
+
+    def test_schema_depends(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            schemas = root / "schemas"
+            schemas.mkdir()
+            appids_file = root / "appids.json"
+            appids_file.write_text(json.dumps({
+                "app-a": "1111111111111111",
+                "lib-b": "2222222222222222",
+            }))
+            (schemas / "1111111111111111.json").write_text(json.dumps({
+                "depends": ["2222222222222222"]
+            }))
+            with mock.patch.object(catalog, "APPIDS", appids_file), \
+                    mock.patch.object(catalog, "SCHEMAS_DIR", schemas):
+                validated = catalog.validate_package_source(
+                    {"name": "app-a", "url": "https://github.com/a/b",
+                     "schema": "1111111111111111"},
+                    Path("m.json"),
+                )
+                self.assertEqual(validated["depends"], ["2222222222222222"])
+                # Self-dependency rejected
+                (schemas / "1111111111111111.json").write_text(json.dumps({
+                    "depends": ["1111111111111111"]
+                }))
+                with self.assertRaises(catalog.BuildError):
+                    catalog.validate_package_source(
+                        {"name": "app-a", "url": "https://github.com/a/b",
+                         "schema": "1111111111111111"},
+                        Path("m.json"),
+                    )
+                # Unknown APPID rejected
+                (schemas / "1111111111111111.json").write_text(json.dumps({
+                    "depends": ["9999999999999999"]
+                }))
+                with self.assertRaises(catalog.BuildError):
+                    catalog.validate_package_source(
+                        {"name": "app-a", "url": "https://github.com/a/b",
+                         "schema": "1111111111111111"},
+                        Path("m.json"),
+                    )
+                # Inline depends without schema rejected
+                with self.assertRaises(catalog.BuildError):
+                    catalog.validate_package_source(
+                        {"name": "app-a", "url": "https://github.com/a/b",
+                         "depends": ["2222222222222222"]},
+                        Path("m.json"),
+                    )
 
     def test_resolved_contract_limits(self):
         entry = catalog_entry()

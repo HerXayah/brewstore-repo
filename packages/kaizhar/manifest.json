@@ -11,7 +11,8 @@
       "asset": "kaizhar.nro",
       "target": "sdmc:/switch",
       "sha256": "33ced15bae8b53cfbaaacca011175b3c41863dd8185b12dbab896e6e967cbb31",
-      "published": 1795259292
+      "published": 1795259292,
+      "category": "app"
     }
   ]
 }

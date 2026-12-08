@@ -13,7 +13,8 @@
       "target": "sdmc:/switch/psp2i",
       "marker": "sdmc:/switch/psp2i/psp2i.nro",
       "sha256": "f8a9b2fb928a5fbe2ac50af7a8c239ce0fd2df316424b85cfde78592e397baaa",
-      "published": 1795094361
+      "published": 1795094361,
+      "category": "game"
     }
   ]
 }

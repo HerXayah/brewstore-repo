@@ -13,7 +13,8 @@
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/devilutionx.nro",
       "sha256": "a359e948c6940bec70bc6b619bedf5e676717093aaa07dee5af64adf24f397ff",
-      "published": 1795124218
+      "published": 1795124218,
+      "category": "game"
     }
   ]
 }

@@ -15,7 +15,8 @@
       "marker": "sdmc:/switch/sm64coopdx/sm64coopdx.nro",
       "sha256": "04c6ee1e5d0fe2466065634eca2f372fc37af8ec123acd67fbf2eab72c40dc2d",
       "published": 1795005730,
-      "shortcut": true
+      "shortcut": true,
+      "category": "game"
     }
   ]
 }

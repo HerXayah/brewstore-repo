@@ -11,10 +11,16 @@
       "target": "sdmc:/",
       "allowUnsafeTarget": true,
       "stripPrefix": "sdcard/",
-      "extractOnly": ["kaihen/bin/", "kaihen/lib/", "kaihen/system.json", "switch/ounceshell/"],
+      "extractOnly": [
+        "kaihen/bin/",
+        "kaihen/lib/",
+        "kaihen/system.json",
+        "switch/ounceshell/"
+      ],
       "marker": "sdmc:/kaihen/bin/hen/main",
       "system": true,
-      "shortcut": false
+      "shortcut": false,
+      "category": "sys"
     }
   ]
 }

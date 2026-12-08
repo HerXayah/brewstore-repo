@@ -8,6 +8,7 @@
       "icon": "https://example.com/icon.png", // <Optional> HTTPS image URL only
       "version": "v1.0.0", // <Optional> displayed version hint; build replaces it with the resolved release
       "url": "https://github.com/example/example", // <Required> repo URL or direct archive URL
+      "category": "app", // <Optional> uti, app, game or sys (defaults to sys for system/provides, else app)
       "release": "latest", // <Optional> latest (default) or a pinned tag
       "asset": "example-v1.0.0.zip", // <Optional> static asset filename or suffix hint
       "assetTemplate": "example-{release_tag}.zip", // <Optional> resolved asset pattern; preferred over asset
@@ -50,7 +51,20 @@
       "target": "sdmc:/kaihen/lib", // <Required for libraries> kaiHEN's library folder
       "marker": "sdmc:/kaihen/lib/libexample.so.1", // <Optional> installed-file check
       "provides": ["libexample.so.1"], // <Required for libraries> 1-8 sonames this package installs (unique across the catalogue; never kaiHEN's own)
+      "category": "sys", // <Optional> defaults to sys for provides/system packages
       "shortcut": false // <Optional> libraries are not apps
+    },
+    {
+      "name": "example-schema", // <Required> package using schemas/<APPID>.json
+      "title": "Example Schema Package", // <Optional> displayed name
+      "author": "Example Author", // <Optional> displayed author
+      "description": "Installs files via schemas/<APPID>.json and pulls APPID dependencies.", // <Optional> shop card text
+      "url": "https://github.com/example/example-schema", // <Required> repo URL
+      "release": "latest", // <Optional> latest or pinned tag
+      "asset": "example-schema.zip", // <Optional> archive or single-file asset
+      "marker": "sdmc:/switch/example-schema/example.nro", // <Required when schema has files> must be installed by the schema
+      "schema": "0123456789abcdef", // <Required for schema> package's own 16-hex APPID from appids.json (omit target when schema has files)
+      "category": "uti" // <Optional> uti, app, game or sys
     }
   ]
 }

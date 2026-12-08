@@ -12,7 +12,8 @@
       "asset": "sw2ps2.nro",
       "target": "sdmc:/switch/sw2ps2",
       "sha256": "288aa1894401848029618e73fb56153b6a9b3b87637577b05d0e321809865bec",
-      "published": 1795825707
+      "published": 1795825707,
+      "category": "app"
     }
   ]
 }

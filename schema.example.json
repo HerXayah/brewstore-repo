@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "from": "switch/example-schema/example.nro",
+      "to": "sdmc:/switch/example-schema/example.nro"
+    },
+    {
+      "from": "plugins/example.nso",
+      "to": "sdmc:/kaihen/plugins/example.nso"
+    },
+    {
+      "from": "assets/",
+      "to": "sdmc:/kaihen/example-schema/"
+    }
+  ],
+  "depends": [
+    "79b6a61347dc7059",
+    "0494f218b68bc51b"
+  ]
+}

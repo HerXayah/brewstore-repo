@@ -9,7 +9,8 @@
       "release": "latest",
       "asset": "aw-nx2.nro",
       "target": "sdmc:/switch/aw-nx2",
-      "marker": "sdmc:/switch/aw-nx2/aw-nx2.nro"
+      "marker": "sdmc:/switch/aw-nx2/aw-nx2.nro",
+      "category": "game"
     }
   ]
 }

@@ -11,7 +11,8 @@
       "asset": "nhse.nro",
       "target": "sdmc:/switch",
       "sha256": "06325e61cf5753e972f8126dbaaaaff10c1db0f1ffcf37d9d8b6fa3213320b1d",
-      "published": 1795553397
+      "published": 1795553397,
+      "category": "uti"
     }
   ]
 }

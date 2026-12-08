@@ -8,7 +8,8 @@
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaijam/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaijam",
       "release": "latest",
-      "asset": "KaiJam.nro"
+      "asset": "KaiJam.nro",
+      "category": "app"
     }
   ]
 }

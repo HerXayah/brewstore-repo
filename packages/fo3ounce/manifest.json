@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "fo3.nro",
       "target": "sdmc:/switch/fo3",
-      "marker": "sdmc:/switch/fo3/fo3.nro"
+      "marker": "sdmc:/switch/fo3/fo3.nro",
+      "category": "game"
     }
   ]
 }

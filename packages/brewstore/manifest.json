@@ -12,7 +12,8 @@
       "target": "sdmc:/switch",
       "marker": "sdmc:/switch/brewstore.nro",
       "sha256": "475481a2b2c938456d193e5233d41afe955f901c62912948ca5523530d1da963",
-      "published": 1795284483
+      "published": 1795284483,
+      "category": "uti"
     }
   ]
 }

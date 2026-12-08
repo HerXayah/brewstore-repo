@@ -14,7 +14,8 @@
       "marker": "sdmc:/switch/junkbot/junkbot.nro",
       "sha256": "c1e92f5470a70c0594798024f952dda56fef3c78eacf1595972dd5bd87b8b860",
       "published": 1795251669,
-      "shortcut": true
+      "shortcut": true,
+      "category": "game"
     }
   ]
 }

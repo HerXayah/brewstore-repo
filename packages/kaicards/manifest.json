@@ -8,7 +8,8 @@
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaicards/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaicards",
       "release": "latest",
-      "asset": "KaiCards.nro"
+      "asset": "KaiCards.nro",
+      "category": "app"
     }
   ]
 }

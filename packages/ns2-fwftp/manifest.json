@@ -14,7 +14,8 @@
       "marker": "sdmc:/switch/ns2-fwftp.nro",
       "sha256": "c6f620e00a3859da0203de6a4f59016b5f7258052cee83b80ccdd109f0f2a66d",
       "published": 1795206667,
-      "shortcut": true
+      "shortcut": true,
+      "category": "uti"
     }
   ]
 }

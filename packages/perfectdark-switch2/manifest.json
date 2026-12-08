@@ -9,9 +9,9 @@
       "release": "latest",
       "asset": "perfectdark-switch2-1.0.0.zip",
       "assetTemplate": "perfectdark-switch2-{version}.zip",
-      "target": "sdmc:/",
       "marker": "sdmc:/switch/perfectdark.nro",
-      "allowUnsafeTarget": true
+      "schema": "da2cc52eb63ffcb8",
+      "category": "game"
     }
   ]
 }

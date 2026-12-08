@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "from": "kaihen/plugins/ftpd.nso",
+      "to": "sdmc:/kaihen/plugins/ftpd.nso"
+    }
+  ]
+}

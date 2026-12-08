@@ -12,7 +12,8 @@
       "asset": "sw2snes.nro",
       "target": "sdmc:/switch/sw2snes",
       "sha256": "47bfd10dd32f64c5ff1855c2dfb11ac6017f6b93813b0bb1f88b707c674de97f",
-      "published": 1795825700
+      "published": 1795825700,
+      "category": "app"
     }
   ]
 }

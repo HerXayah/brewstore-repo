@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "switch/perfectdark.nro",
+      "to": "sdmc:/switch/perfectdark.nro"
+    },
+    {
+      "from": "switch/pd/",
+      "to": "sdmc:/switch/pd/"
+    }
+  ]
+}

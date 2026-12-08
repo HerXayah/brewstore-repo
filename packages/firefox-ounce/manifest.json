@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "firefox-ounce.nro",
       "target": "sdmc:/switch/firefox-ounce",
-      "marker": "sdmc:/switch/firefox-ounce/firefox-ounce.nro"
+      "marker": "sdmc:/switch/firefox-ounce/firefox-ounce.nro",
+      "category": "app"
     }
   ]
 }

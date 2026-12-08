@@ -11,7 +11,8 @@
       "asset": "abreloaded_nx.nro",
       "target": "sdmc:/switch/abreloaded",
       "sha256": "9f276f2ab731a15db118ffd46d79b1086dd4f1dd7376ddabc95df1e4ee63e482",
-      "published": 1795074761
+      "published": 1795074761,
+      "category": "game"
     }
   ]
 }

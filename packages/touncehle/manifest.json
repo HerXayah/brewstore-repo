@@ -10,7 +10,8 @@
       "asset": "TounceHLE-Switch2.nro",
       "assetTemplate": "TounceHLE-Switch2.nro",
       "target": "sdmc:/switch/touncehle",
-      "marker": "sdmc:/switch/touncehle/TounceHLE-Switch2.nro"
+      "marker": "sdmc:/switch/touncehle/TounceHLE-Switch2.nro",
+      "category": "app"
     }
   ]
 }

@@ -9,7 +9,8 @@
       "release": "latest",
       "asset": "KaiKart-0.4.1.nro",
       "assetTemplate": "KaiKart-{version}.nro",
-      "target": "sdmc:/switch/kaikart"
+      "target": "sdmc:/switch/kaikart",
+      "category": "game"
     }
   ]
 }

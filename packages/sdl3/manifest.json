@@ -11,8 +11,11 @@
       "asset": "libSDL3.so.0",
       "target": "sdmc:/kaihen/lib",
       "marker": "sdmc:/kaihen/lib/libSDL3.so.0",
-      "provides": ["libSDL3.so.0"],
-      "shortcut": false
+      "provides": [
+        "libSDL3.so.0"
+      ],
+      "shortcut": false,
+      "category": "sys"
     }
   ]
 }

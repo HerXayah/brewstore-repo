@@ -7,7 +7,8 @@
       "description": "Load custom profile icons on Switch 2. Place a 256x256 JPG in sdmc:/avatars.",
       "url": "https://github.com/0400c3f00006e000/ounce-avatar-tool",
       "release": "latest",
-      "asset": "ounce-avatar-tool.nro"
+      "asset": "ounce-avatar-tool.nro",
+      "category": "uti"
     }
   ]
 }

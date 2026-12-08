@@ -12,7 +12,8 @@
       "target": "sdmc:/switch/blacklist-tool",
       "marker": "sdmc:/switch/blacklist-tool/blacklist-tool-switch2.nro",
       "sha256": "4f49a482668fa2560188c4cb409534e9c802a3e273d2e9a4fc057966f3b7d381",
-      "published": 1794961221
+      "published": 1794961221,
+      "category": "uti"
     }
   ]
 }

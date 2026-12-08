@@ -11,7 +11,8 @@
       "assetTemplate": "sdbench-nx2-{version}.zip",
       "target": "sdmc:/",
       "marker": "sdmc:/switch/sdbench.nro",
-      "allowUnsafeTarget": true
+      "allowUnsafeTarget": true,
+      "category": "uti"
     }
   ]
 }

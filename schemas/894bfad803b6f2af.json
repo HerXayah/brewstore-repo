@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "switch/halflife.nro",
+      "to": "sdmc:/switch/halflife.nro"
+    },
+    {
+      "from": "switch/xash3d/",
+      "to": "sdmc:/switch/xash3d/"
+    }
+  ]
+}

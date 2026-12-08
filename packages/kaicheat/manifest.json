@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "kaicheat-manager.nro",
       "target": "sdmc:/switch/kaicheat-manager",
-      "marker": "sdmc:/switch/kaicheat-manager/kaicheat-manager.nro"
+      "marker": "sdmc:/switch/kaicheat-manager/kaicheat-manager.nro",
+      "category": "uti"
     }
   ]
 }

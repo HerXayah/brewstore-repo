@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "fnv.nro",
       "target": "sdmc:/switch/fnv",
-      "marker": "sdmc:/switch/fnv/fnv.nro"
+      "marker": "sdmc:/switch/fnv/fnv.nro",
+      "category": "game"
     }
   ]
 }

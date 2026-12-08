@@ -9,7 +9,8 @@
       "release": "latest",
       "asset": "local-update-tool.nro",
       "target": "sdmc:/switch/local-update-tool",
-      "marker": "sdmc:/switch/local-update-tool/local-update-tool.nro"
+      "marker": "sdmc:/switch/local-update-tool/local-update-tool.nro",
+      "category": "uti"
     }
   ]
 }

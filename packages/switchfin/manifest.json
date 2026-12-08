@@ -12,7 +12,8 @@
       "target": "sdmc:/switch/SwitchfinNX2",
       "marker": "sdmc:/switch/SwitchfinNX2/SwitchfinNX2.nro",
       "sha256": "3b21d33743423385313411fcc890932ce186f846ee3752d782dbcf6428b53e9e",
-      "published": 1795281741
+      "published": 1795281741,
+      "category": "app"
     }
   ]
 }

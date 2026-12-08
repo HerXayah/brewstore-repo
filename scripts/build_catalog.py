@@ -74,8 +74,11 @@ MAX_EXTRACT_ONLY = 8
 # Destinations: under sdmc:/switch/, kaiHEN's plugins and modules
 # folders, or the package's own sdmc:/kaihen/<name>/ (not one of kaiHEN's).
 MAX_FILES = 8
-KAIHEN_SHARED_FOLDERS = frozenset({"plugins", "modules"})
-KAIHEN_RESERVED_FOLDERS = frozenset({"bin", "lib", "config", "logs", "plugins", "modules"})
+MAX_DEPENDS = 8
+CATEGORIES = frozenset({"uti", "app", "game", "sys"})
+SCHEMA_KEYS = frozenset({"files", "depends"})
+KAIHEN_SHARED_FOLDERS = frozenset({"plugins", "modules", "programs"})
+KAIHEN_RESERVED_FOLDERS = frozenset({"bin", "lib", "config", "logs", "plugins", "modules", "programs"})
 
 # A run-local cache avoids querying the same repository more than once.
 _RELEASE_CACHE: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -635,7 +638,7 @@ def validate_files(package: dict[str, Any]) -> None:
         if not valid_destination(to, name):
             raise BuildError(
                 f"{name}: schema destination {to!r} must be under sdmc:/switch/<path>, "
-                f"sdmc:/kaihen/plugins/, sdmc:/kaihen/modules/ or sdmc:/kaihen/{name}/"
+                f"sdmc:/kaihen/plugins/, sdmc:/kaihen/modules/, sdmc:/kaihen/programs/ or sdmc:/kaihen/{name}/"
             )
     if "target" in package:
         raise BuildError(f"{name}: a schema package installs where its schema says; leave out target")
@@ -720,13 +723,42 @@ def assign_appids() -> list[str]:
     return added
 
 
+def validate_depends(package: dict[str, Any], *, appids: dict[str, str] | None = None) -> None:
+    name = package.get("name", "?")
+    depends = package["depends"]
+    if not isinstance(depends, list) or not 1 <= len(depends) <= MAX_DEPENDS:
+        raise BuildError(f"{name}: depends must list 1 to {MAX_DEPENDS} APPIDs")
+    if len(set(str(item) for item in depends)) != len(depends):
+        raise BuildError(f"{name}: depends lists an APPID twice")
+    own_appid = package.get("appid") or (appid_for(appids, str(name)) if appids is not None else None)
+    known = set(appids.values()) if appids is not None else None
+    for dep in depends:
+        if not isinstance(dep, str) or not APPID_RE.fullmatch(dep):
+            raise BuildError(f"{name}: depends entry {dep!r} is not a 16-hex APPID")
+        if own_appid and dep == own_appid:
+            raise BuildError(f"{name}: a package cannot depend on itself")
+        if known is not None and dep not in known:
+            raise BuildError(f"{name}: depends APPID {dep!r} is not in appids.json")
+
+
+def validate_category(package: dict[str, Any]) -> None:
+    name = package.get("name", "?")
+    category = package.get("category")
+    if category is None:
+        return
+    if not isinstance(category, str) or category.lower() not in CATEGORIES:
+        raise BuildError(
+            f"{name}: category {category!r} must be one of {', '.join(sorted(CATEGORIES))}"
+        )
+
+
 def load_schema(package: dict[str, Any]) -> dict[str, Any]:
-    """Returns the package with its schema's layout as "files"."""
+    """Returns the package with its schema's layout ("files") and/or "depends"."""
     name = package.get("name", "?")
     if "files" in package:
         raise BuildError(f"{name}: put the file layout in schemas/<APPID>.json and reference it with 'schema'")
-    if "target" in package:
-        raise BuildError(f"{name}: a schema package installs where its schema says; leave out target")
+    if "depends" in package:
+        raise BuildError(f"{name}: put depends in schemas/<APPID>.json and reference it with 'schema'")
     appid = package["schema"]
     registered = appid_for(load_appids(), str(name))
     if not registered:
@@ -738,10 +770,17 @@ def load_schema(package: dict[str, Any]) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise BuildError(f"{name}: cannot read schemas/{appid}.json: {exc}") from exc
-    if not isinstance(data, dict) or set(data) != {"files"}:
-        raise BuildError(f"{name}: schemas/{appid}.json must be an object with only 'files'")
+    if not isinstance(data, dict) or not data or not set(data).issubset(SCHEMA_KEYS):
+        raise BuildError(
+            f"{name}: schemas/{appid}.json must be a non-empty object with only 'files' and/or 'depends'"
+        )
+    if "files" in data and "target" in package:
+        raise BuildError(f"{name}: a schema package with files installs where its schema says; leave out target")
     result = copy.deepcopy(package)
-    result["files"] = data["files"]
+    if "files" in data:
+        result["files"] = data["files"]
+    if "depends" in data:
+        result["depends"] = data["depends"]
     return result
 
 
@@ -785,11 +824,13 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
     schema_layout = False
     if not resolved and "schema" in package:
         package = load_schema(package)
-        schema_layout = True
+        schema_layout = "files" in package
     elif "files" in package:
         if not resolved:
             raise BuildError(f"{name}: put the file layout in a schema file and reference it with 'schema'")
         schema_layout = True
+    elif not resolved and "depends" in package:
+        raise BuildError(f"{name}: put depends in a schema file and reference it with 'schema'")
     checked_text(package, "title", 95)
     checked_text(package, "author", 63)
     checked_text(package, "description", 511)
@@ -818,6 +859,9 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
             )
     validate_extract_only(package)
     validate_provides(package)
+    if "depends" in package:
+        validate_depends(package, appids=None if resolved else load_appids())
+    validate_category(package)
     if "marker" in package:
         validate_marker(package["marker"])
     published = package.get("published")
@@ -920,6 +964,11 @@ def resolve_package(
         result["stripPrefix"] = resolved_strip_prefix(
             package, tag=tag, version=version, asset_name=asset["name"]
         )
+
+    if "category" in result:
+        result["category"] = str(result["category"]).lower()
+    else:
+        result["category"] = "sys" if (result.get("system") or result.get("provides")) else "app"
 
     # Revalidate the final resolved data; these fields are consumed by the installer.
     validate_resolved_package(result)
@@ -1250,7 +1299,9 @@ def main() -> int:
             max_hash_bytes=args.max_hash_bytes, strict=args.strict, only=only
         )
         write_ci_summary(errors, notes, counts)
-        encoded = (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        encoded = (
+            json.dumps(catalog, separators=(",", ":"), ensure_ascii=False) + "\n"
+        ).encode("utf-8")
         if args.check:
             try:
                 current = OUTPUT.read_bytes()

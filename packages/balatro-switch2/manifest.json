@@ -9,9 +9,9 @@
       "release": "latest",
       "asset": "balatro-switch2-1.0.0.zip",
       "assetTemplate": "balatro-switch2-{version}.zip",
-      "target": "sdmc:/",
       "marker": "sdmc:/switch/balatro.nro",
-      "allowUnsafeTarget": true
+      "schema": "fbec847f4c75e5d5",
+      "category": "game"
     }
   ]
 }

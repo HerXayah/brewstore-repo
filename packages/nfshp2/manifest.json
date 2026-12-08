@@ -13,7 +13,8 @@
       "target": "sdmc:/switch/NFSHP2-Switch2",
       "marker": "sdmc:/switch/NFSHP2-Switch2/NFSHP2-Switch2.nro",
       "sha256": "f377ac6b8e694bf1510b19c301d07dfddd337dce00384cf0c94473c90cbe44b6",
-      "published": 1794988840
+      "published": 1794988840,
+      "category": "game"
     }
   ]
 }

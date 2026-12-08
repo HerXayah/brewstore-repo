@@ -11,7 +11,8 @@
       "assetTemplate": "eden.nro",
       "target": "sdmc:/switch/eden",
       "marker": "sdmc:/switch/eden/eden.nro",
-      "prerelease": true
+      "prerelease": true,
+      "category": "app"
     }
   ]
 }

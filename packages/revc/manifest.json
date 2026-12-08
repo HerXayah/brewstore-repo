@@ -14,7 +14,8 @@
       "stripPrefix": "reVC-oal-switch/",
       "marker": "sdmc:/switch/reVC/reVC.nro",
       "sha256": "e5069502100eb33190d6d5947260979e4b5a17e4452ccfcff8460ffaf439acd0",
-      "published": 1794718802
+      "published": 1794718802,
+      "category": "game"
     }
   ]
 }

@@ -8,7 +8,8 @@
       "icon": "https://raw.githubusercontent.com/mizuiroame/kaiphotos/main/icon.jpg",
       "url": "https://github.com/mizuiroame/kaiphotos",
       "release": "latest",
-      "asset": "KaiPhotos.nro"
+      "asset": "KaiPhotos.nro",
+      "category": "app"
     }
   ]
 }

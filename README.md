@@ -32,6 +32,7 @@ one entry:
       "description": "A short description.",
       "icon": "https://example.com/icon.png",
       "url": "https://github.com/example/example-homebrew",
+      "category": "app",
       "release": "latest",
       "assetTemplate": "{release_tag}.zip",
       "stripPrefixTemplate": "{asset_stem}/"
@@ -87,6 +88,12 @@ targets and the output contract.
 
 ## Other package fields
 
+- `category`: store category shown in brewstore's X menu:
+  - `uti` — utilities (save managers, dumpers, transfer tools, menus, forwarders)
+  - `app` — general applications, media players, browsers, emulators
+  - `game` — games, ports, recompilations and decompilations
+  - `sys` — kaiHEN/okaiHEN, shared libraries, plugins and overlays
+  Defaults to `sys` for `system`/`provides` packages, otherwise `app`.
 - `extractOnly`: install only these archive paths (after `stripPrefix`), e.g.
   `["example.nro", "romfs/"]`; a trailing `/` takes a whole folder.
 - `provides` with `"target": "sdmc:/kaihen/lib"`: a shared library package for
@@ -128,42 +135,91 @@ Apps that write to the SD root should be avoided unless unavoidable. Sensitive
 system targets require `"allowUnsafeTarget": true` and are a maintainer
 decision.
 
-### Schemas: files in several places
+### Schemas: install layouts and APPID dependencies
 
-When one archive has to put files in different places (an app in
-`sdmc:/switch/`, a plugin in `sdmc:/kaihen/plugins/`), describe the layout in a
-schema instead of setting `target`. The builder gives every package an
-**APPID**, once, and keeps it in `appids.json`. Nobody edits that file;
-the PR check fails if an APPID is changed or removed. A schema is
-`schemas/<APPID>.json`, and the manifest names it with `"schema": "<APPID>"`.
+Prefer a schema (`schemas/<APPID>.json`) over `target: "sdmc:/"` or multi-path
+installs, and use it whenever a package declares APPID dependencies. The builder
+gives every package a permanent 16-hex **APPID** in `appids.json`. Nobody edits
+`appids.json` by hand; the PR check fails if an APPID is changed or removed. A
+schema lives at `schemas/<APPID>.json` and the manifest references it with
+`"schema": "<APPID>"`.
 
-1. Add the package's manifest (no `target`) and run
-   `python3 scripts/build_catalog.py --assign-appids`, or let CI do it after
-   merge. Look up the APPID in `appids.json`.
-2. Write `schemas/<APPID>.json`. Each `from` is an archive path (after
-   `stripPrefix`); a folder (ending in `/`) goes to a folder:
+#### Schema format (`schemas/<APPID>.json`)
 
-   ```json
-   {
-     "files": [
-       {"from": "programs/libinject-manager.nro",
-        "to": "sdmc:/switch/libinject-manager/libinject-manager.nro"},
-       {"from": "libinject/", "to": "sdmc:/kaihen/libinject/"},
-       {"from": "plugins/", "to": "sdmc:/kaihen/plugins/"},
-       {"from": "modules/", "to": "sdmc:/kaihen/modules/"}
-     ]
-   }
+A schema is a JSON object with `"files"`, `"depends"`, or both (no other keys;
+see [schema.example.json](schema.example.json)):
+
+```json
+{
+  "files": [
+    {
+      "from": "programs/libinject-manager.nro",
+      "to": "sdmc:/switch/libinject-manager/libinject-manager.nro"
+    },
+    {
+      "from": "libinject/",
+      "to": "sdmc:/kaihen/libinject/"
+    },
+    {
+      "from": "plugins/",
+      "to": "sdmc:/kaihen/plugins/"
+    },
+    {
+      "from": "modules/",
+      "to": "sdmc:/kaihen/modules/"
+    }
+  ],
+  "depends": [
+    "79b6a61347dc7059",
+    "0494f218b68bc51b"
+  ]
+}
+```
+
+- **`files`** (1 to 8 entries):
+  - Each `from` is a relative archive path after `stripPrefix` (or the asset
+    filename itself for a single non-archive asset).
+  - A folder must end in `/` in both `from` and `to`; a file must not end in
+    `/` in either.
+  - Allowed `to` destinations:
+    - `sdmc:/switch/<path>`
+    - `sdmc:/kaihen/plugins/...`
+    - `sdmc:/kaihen/modules/...`
+    - `sdmc:/kaihen/programs/...`
+    - `sdmc:/kaihen/<package>/...` (own folder, not one of kaiHEN's reserved
+      folders: `bin`, `lib`, `config`, `logs`, `plugins`, `modules`, `programs`)
+  - Archive entries not matched by any rule are skipped.
+  - A schema with `files` cannot set `target`, `extractOnly`, `provides` or
+    `system`, and the manifest must set a `marker` that one of the `files`
+    rules installs.
+- **`depends`** (1 to 8 distinct 16-hex APPIDs from `appids.json`, never self):
+  - May be used with or without `files` (for example, `okaihen` uses a
+    `depends`-only schema at `schemas/908c53797005b064.json` alongside its
+    `system: true` manifest).
+  - When brewstore installs the package, it installs or updates to the latest
+    version each listed APPID dependency.
+
+#### Migrating an existing package from `target` to `schema`
+
+1. Look up the package's APPID in `appids.json` (if it's a brand-new package,
+   run `python3 scripts/build_catalog.py --assign-appids`).
+2. Inspect the actual release archive/asset to get exact paths after
+   `stripPrefix` — never guess archive paths.
+3. Create `schemas/<APPID>.json` with `files` (and `depends` if needed).
+4. In `packages/<name>/manifest.json`:
+   - Remove `target` and `allowUnsafeTarget` (if `files` is used).
+   - Add `"schema": "<APPID>"`.
+   - Ensure `marker` matches a file installed by `files`.
+5. Validate locally:
+   ```bash
+   python3 scripts/build_catalog.py --validate-only
+   python3 -m unittest discover -s tests
    ```
 
-3. Add `"schema": "<APPID>"` and a `marker` that the schema installs to the
-   manifest (see `packages/libinject`).
-
-Destinations can be under `sdmc:/switch/<path>`, `sdmc:/kaihen/plugins/`,
-`sdmc:/kaihen/modules/` or the package's own `sdmc:/kaihen/<package>/`. At
-most 8 entries; archive entries no entry names are skipped. A schema package
-can't use `target`, `extractOnly`, `provides` or `system`. Brewstore 1.4.1 or
-later installs schema packages; uninstalling removes exactly the files it
-wrote.
+Real examples in this repo:
+- Multi-path archive layout: `packages/libinject/manifest.json` + `schemas/5d524daa9ecd013e.json`
+- Plugin + program + NRO archive: `packages/nup-loader/manifest.json` + `schemas/ebc77bd3ac41ca9b.json`
+- `depends`-only schema (with `system: true`): `packages/okaihen/manifest.json` + `schemas/908c53797005b064.json`
 
 GitLab project URLs are also supported for release resolution:
 

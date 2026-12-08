@@ -17,7 +17,8 @@
       "published": 1795193302,
       "shortcut": false,
       "allowUnsafeTarget": true,
-      "assetTemplate": "ouncerpc-{release_tag}.zip"
+      "assetTemplate": "ouncerpc-{release_tag}.zip",
+      "category": "sys"
     }
   ]
 }

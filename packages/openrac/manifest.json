@@ -17,7 +17,8 @@
       "published": 1795812627,
       "shortcut": true,
       "assetTemplate": "{release_tag}.zip",
-      "stripPrefixTemplate": "{asset_stem}/bundle/"
+      "stripPrefixTemplate": "{asset_stem}/bundle/",
+      "category": "game"
     }
   ]
 }

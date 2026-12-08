@@ -12,7 +12,8 @@
       "marker": "sdmc:/switch/xstarbound/xStarbound.nro",
       "stripPrefix": "switch/xstarbound/",
       "sha256": "6e940e8827615b978665d5bb2bf6306468d0d541d93fcf5ccad1329d6bed7e7a",
-      "published": 1795643869
+      "published": 1795643869,
+      "category": "game"
     }
   ]
 }

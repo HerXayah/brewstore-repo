@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "sw2-nro-forwarder.nro",
       "target": "sdmc:/switch/sw2-nro-forwarder",
-      "marker": "sdmc:/switch/sw2-nro-forwarder/sw2-nro-forwarder.nro"
+      "marker": "sdmc:/switch/sw2-nro-forwarder/sw2-nro-forwarder.nro",
+      "category": "uti"
     }
   ]
 }

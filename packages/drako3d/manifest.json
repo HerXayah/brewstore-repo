@@ -11,8 +11,11 @@
       "asset": "libdrako3d.so.1",
       "target": "sdmc:/kaihen/lib",
       "marker": "sdmc:/kaihen/lib/libdrako3d.so.1",
-      "provides": ["libdrako3d.so.1"],
-      "shortcut": false
+      "provides": [
+        "libdrako3d.so.1"
+      ],
+      "shortcut": false,
+      "category": "sys"
     }
   ]
 }

@@ -14,6 +14,7 @@ Common optional fields:
 | Field | Meaning |
 |---|---|
 | `title`, `author`, `description`, `icon` | Shop card metadata. `icon` must be HTTPS. |
+| `category` | Store category: `uti`, `app`, `game` (games, ports and recomps) or `sys` (kaiHEN, libraries, plugins). Defaults to `sys` for `system`/`provides` packages, otherwise `app`. |
 | `version` | Displayed/installed-version hint; the build replaces it with the resolved release version. |
 | `release` | `latest` (default) auto-updates; any other value pins that tag. |
 | `asset` | Static asset filename or suffix hint (also supports templates). |
@@ -33,6 +34,7 @@ Common optional fields:
 | `extractOnly` | Archive paths (after `stripPrefix`) to install; everything else in the archive is skipped. A path ending in `/` takes that folder. |
 | `system` | Only for kaiHEN's own packages (`kaihen-libs`, `kaihen`, `okaihen`); see [kaiHEN's libraries](#kaihens-libraries). |
 | `provides` | Library packages only: the shared libraries (`libfoo.so.1`) the package installs into `sdmc:/kaihen/lib`. See [Library packages](#library-packages). |
+| `schema` | Package's 16-hex APPID referencing `schemas/<APPID>.json` for multi-path `files` layouts and/or APPID `depends` (installed/updated to latest alongside the package). |
 
 ### Templates
 
@@ -84,6 +86,8 @@ The generator enforces the same limits as the client:
 | `provides` | 1 to 8 distinct names like `libfoo.so.1`, 63 chars each, unique across the catalogue; only with target `sdmc:/kaihen/lib` (or `system: true`) |
 | `marker` | `sdmc:/...`, not root, 511 chars |
 | `stripPrefix` | relative, no `..`, 127 chars |
+| `category` | one of `uti`, `app`, `game`, `sys` |
+| `depends` | 1 to 8 distinct 16-hex APPIDs (from `schemas/<APPID>.json`), not self |
 
 Catalogue files are capped at 1 MiB by the client.
 

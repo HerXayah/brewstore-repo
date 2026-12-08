@@ -11,7 +11,8 @@
       "prerelease": true,
       "asset": "melonDS-NX2.nro",
       "target": "sdmc:/switch/melonDS-NX2",
-      "marker": "sdmc:/switch/melonDS-NX2/melonDS-NX2.nro"
+      "marker": "sdmc:/switch/melonDS-NX2/melonDS-NX2.nro",
+      "category": "app"
     }
   ]
 }

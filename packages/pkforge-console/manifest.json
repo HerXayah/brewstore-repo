@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "PKForge.nro",
       "target": "sdmc:/switch",
-      "marker": "sdmc:/switch/PKForge.nro"
+      "marker": "sdmc:/switch/PKForge.nro",
+      "category": "uti"
     }
   ]
 }

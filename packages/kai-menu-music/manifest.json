@@ -10,12 +10,12 @@
       "url": "https://github.com/WeWaffles/kai-menu-music",
       "release": "latest",
       "asset": ".zip",
-      "target": "sdmc:/",
       "marker": "sdmc:/kaihen/plugins/kai-menu-music.nso",
+      "schema": "52de7d3b02bedc6d",
       "sha256": "24ffb6ad7b709edc049f1e9ee8d004326ced609e67d5c4a06151df7d891e29ff",
       "published": 1795709333,
       "shortcut": true,
-      "allowUnsafeTarget": true
+      "category": "sys"
     }
   ]
 }

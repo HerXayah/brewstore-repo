@@ -9,9 +9,9 @@
       "release": "latest",
       "asset": "halflife-switch2-1.0.0.zip",
       "assetTemplate": "halflife-switch2-{version}.zip",
-      "target": "sdmc:/",
       "marker": "sdmc:/switch/halflife.nro",
-      "allowUnsafeTarget": true
+      "schema": "894bfad803b6f2af",
+      "category": "game"
     }
   ]
 }

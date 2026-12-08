@@ -10,7 +10,8 @@
       "release": "latest",
       "asset": "release_ounce.zip",
       "sha256": "d36667765c45790633e9270cbe11aa9007f67eff5a3521734e911442a497fb4b",
-      "published": 1795833419
+      "published": 1795833419,
+      "category": "game"
     }
   ]
 }

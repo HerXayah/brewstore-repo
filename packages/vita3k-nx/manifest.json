@@ -13,7 +13,8 @@
       "marker": "sdmc:/switch/vita3k/Vita3K-NX2.nro",
       "version": "1.4.3",
       "sha256": "e292bf3819a697d339583c8a035208cb1403b2dad5b87687b7aa3427288cbea1",
-      "published": 1795537875
+      "published": 1795537875,
+      "category": "app"
     }
   ]
 }

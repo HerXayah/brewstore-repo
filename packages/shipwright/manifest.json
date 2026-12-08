@@ -14,7 +14,8 @@
       "sha256": "4029bf72808ccaea3f703920b6ec93fda303ef7dc8ee9965caa22047386e647f",
       "published": 1795443604,
       "stripPrefix": "switch/soh/",
-      "assetTemplate": "soh-switch2-{release_tag}.zip"
+      "assetTemplate": "soh-switch2-{release_tag}.zip",
+      "category": "game"
     }
   ]
 }

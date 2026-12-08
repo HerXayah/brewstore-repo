@@ -10,7 +10,10 @@
       "assetTemplate": "kaiHEN-{release_tag}.zip",
       "target": "sdmc:/kaihen",
       "stripPrefix": "sdcard/kaihen/",
-      "extractOnly": ["lib/", "system.json"],
+      "extractOnly": [
+        "lib/",
+        "system.json"
+      ],
       "marker": "sdmc:/kaihen/system.json",
       "provides": [
         "libounce.so.1",
@@ -23,7 +26,8 @@
         "libGL.so.1"
       ],
       "system": true,
-      "shortcut": false
+      "shortcut": false,
+      "category": "sys"
     }
   ]
 }

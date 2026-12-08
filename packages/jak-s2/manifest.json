@@ -10,7 +10,8 @@
       "prerelease": true,
       "asset": "opengoal.nro",
       "target": "sdmc:/switch/opengoal",
-      "marker": "sdmc:/switch/opengoal/opengoal.nro"
+      "marker": "sdmc:/switch/opengoal/opengoal.nro",
+      "category": "game"
     }
   ]
 }

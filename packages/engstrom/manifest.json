@@ -10,9 +10,15 @@
       "release": "latest",
       "assetTemplate": "engstrom-{version}-switch2.zip",
       "stripPrefix": "switch/engstrom/",
-      "extractOnly": ["engstrom.nro", "LICENSE", "README.md", "licenses/"],
+      "extractOnly": [
+        "engstrom.nro",
+        "LICENSE",
+        "README.md",
+        "licenses/"
+      ],
       "target": "sdmc:/switch/engstrom",
-      "marker": "sdmc:/switch/engstrom/engstrom.nro"
+      "marker": "sdmc:/switch/engstrom/engstrom.nro",
+      "category": "game"
     }
   ]
 }

@@ -10,7 +10,8 @@
       "asset": "bo2requiem-Switch2.zip",
       "stripPrefix": "switch/t6gameSW2/",
       "target": "sdmc:/switch/t6gameSW2",
-      "marker": "sdmc:/switch/t6gameSW2/t6gameSW2.nro"
+      "marker": "sdmc:/switch/t6gameSW2/t6gameSW2.nro",
+      "category": "game"
     }
   ]
 }

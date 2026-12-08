@@ -8,7 +8,8 @@
       "icon": "https://raw.githubusercontent.com/pdapandapda/Kirikiroid2-NX2/main/platforms/switch/icon.jpg",
       "url": "https://github.com/pdapandapda/Kirikiroid2-NX2",
       "release": "latest",
-      "asset": "kirikiroid2-nx2.nro"
+      "asset": "kirikiroid2-nx2.nro",
+      "category": "app"
     }
   ]
 }
