@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "versionforge",
+      "title": "VersionForge",
+      "author": "Amalox",
+      "description": "Downgrade Switch and Switch 2 games to 1.0.0 and restore their updates later. Saves the update to the SD card, lets the older version start without the update-required prompt, and can hide the \"A new update is available\" notice.",
+      "icon": "https://raw.githubusercontent.com/MaxLiebe/VersionForge/main/icon.jpg",
+      "url": "https://github.com/MaxLiebe/VersionForge",
+      "release": "latest",
+      "asset": "VersionForge.nro",
+      "target": "sdmc:/switch/VersionForge",
+      "marker": "sdmc:/switch/VersionForge/VersionForge.nro",
+      "category": "uti"
+    }
+  ]
+}
