@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "switch2-display",
+      "title": "Switch 2 Display",
+      "author": "InkFell",
+      "description": "Turn your Nintendo Switch 2 into a wired 1080p 120Hz extended secondary display and speakers for Windows over USB (with Wi-Fi fallback).",
+      "icon": "https://raw.githubusercontent.com/DarkEslariate/switch2-display/main/icon.png",
+      "url": "https://github.com/DarkEslariate/switch2-display",
+      "category": "app",
+      "release": "latest",
+      "asset": "Switch2Display-Release.zip",
+      "extractOnly": [
+        "switch2-display.nro"
+      ]
+    }
+  ]
+}
