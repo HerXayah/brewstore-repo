@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "ouncecord",
+      "title": "OunceCord",
+      "author": "nyathea",
+      "description": "WIP third-party Discord client for Switch 2 (kaiHEN) with messaging, media and voice support. Requires a Discord account; using third-party clients carries a risk of account action under Discord's ToS.",
+      "icon": "https://raw.githubusercontent.com/nyathea/OunceCord/main/icon.jpg",
+      "url": "https://github.com/nyathea/OunceCord",
+      "release": "latest",
+      "asset": "OunceCord.nro",
+      "target": "sdmc:/switch/OunceCord",
+      "marker": "sdmc:/switch/OunceCord/OunceCord.nro",
+      "category": "app"
+    }
+  ]
+}
