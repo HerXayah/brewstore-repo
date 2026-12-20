@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "trishula",
+      "title": "Trishula",
+      "author": "RAM-1EL",
+      "description": "Asura's Wrath (Xbox 360) static recompilation for Switch 2 under kaiHEN. Requires your own game and PC-built shader cache in sdmc:/aw360/; experimental.",
+      "icon": "https://raw.githubusercontent.com/RAM-1EL/trishula/main/assets/icon.jpg",
+      "url": "https://github.com/RAM-1EL/trishula",
+      "release": "latest",
+      "assetTemplate": "Trishula-{version}.zip",
+      "marker": "sdmc:/switch/Trishula.nro",
+      "schema": "c271396fca00acdc",
+      "category": "game"
+    }
+  ]
+}

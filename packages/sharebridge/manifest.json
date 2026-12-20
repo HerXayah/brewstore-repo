@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "sharebridge",
+      "title": "ShareBridge",
+      "author": "Cristonimus",
+      "description": "Transfer Switch and Switch 2 game updates between consoles and a PC, locally or through the PC relay server. Installs the Switch 2 NRO; the PC server is in the same release zip.",
+      "icon": "https://github.com/Cristonimus.png",
+      "url": "https://github.com/Cristonimus/ShareBridge",
+      "release": "latest",
+      "assetTemplate": "ShareBridge-{version}-Switch2.zip",
+      "stripPrefixTemplate": "{asset_stem}/SD card (Switch 2)/switch/ShareBridge/",
+      "target": "sdmc:/switch/ShareBridge",
+      "marker": "sdmc:/switch/ShareBridge/ShareBridge.nro",
+      "category": "uti"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "mkxp-z-nx2",
+      "title": "mkxp-z NX2",
+      "author": "RAM-1EL",
+      "description": "Unofficial mkxp-z port for Switch 2 (kaiHEN): run RPG Maker XP, VX and VX Ace games, including Pok\u00e9mon fangames. Beta; no games included, put your own in sdmc:/mkxp/games/.",
+      "icon": "https://raw.githubusercontent.com/RAM-1EL/mkxp-z-nx2/switch2-native/switch/native/icon/icon.jpg",
+      "url": "https://github.com/RAM-1EL/mkxp-z-nx2",
+      "release": "latest",
+      "prerelease": true,
+      "assetTemplate": "mkxp-z-nx2-{version}.zip",
+      "marker": "sdmc:/switch/mkxp-z-nx2.nro",
+      "schema": "f61c30c90f2ef621",
+      "category": "app"
+    }
+  ]
+}

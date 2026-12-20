@@ -1,0 +1,19 @@
+{
+  "packages": [
+    {
+      "name": "gungnir",
+      "title": "Gungnir",
+      "author": "RAM-1EL",
+      "description": "Switch 2 port of the Final Fantasy XIII Xbox 360 static recompilation (fnxf_xiii) for kaiHEN. Requires your own Xbox 360 discs; experimental, with a one-time shader compile on first start.",
+      "icon": "https://raw.githubusercontent.com/RAM-1EL/gungnir/switch2/app/icon/icon.png",
+      "url": "https://github.com/RAM-1EL/gungnir",
+      "release": "latest",
+      "prerelease": true,
+      "assetTemplate": "Gungnir-{version}.zip",
+      "stripPrefix": "switch/fnxf_xiii/",
+      "target": "sdmc:/switch/fnxf_xiii",
+      "marker": "sdmc:/switch/fnxf_xiii/fnxf_xiii.nro",
+      "category": "game"
+    }
+  ]
+}

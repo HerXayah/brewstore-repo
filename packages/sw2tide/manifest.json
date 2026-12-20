@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "sw2tide",
+      "title": "SW2Tide",
+      "author": "rodpad",
+      "description": "Native unofficial TIDAL music player for Switch 2 homebrew. Streams lossless FLAC with your own paid TIDAL account; sign in by scanning a QR code.",
+      "icon": "https://raw.githubusercontent.com/rodpad/SW2Tide/main/docs/icon.jpg",
+      "url": "https://github.com/rodpad/SW2Tide",
+      "release": "latest",
+      "asset": "sw2tide.nro",
+      "target": "sdmc:/switch/sw2tide",
+      "marker": "sdmc:/switch/sw2tide/sw2tide.nro",
+      "category": "app"
+    }
+  ]
+}

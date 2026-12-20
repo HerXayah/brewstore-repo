@@ -1,0 +1,21 @@
+{
+  "packages": [
+    {
+      "name": "nx2linux",
+      "title": "NX2Linux",
+      "author": "EreCore",
+      "description": "Arch Linux ARM and KDE Plasma environment running locally on Switch 2 homebrew. Experimental. Installs the prebuilt NX2Linux.nro; run the release's PC installer on an x86-64 Arch Linux PC to generate the Linux guest disk under switch/NX2Linux.",
+      "icon": "https://raw.githubusercontent.com/EreCore/NX2Linux/main/assets/icon.jpg",
+      "url": "https://github.com/EreCore/NX2Linux",
+      "release": "latest",
+      "prerelease": true,
+      "asset": "Beta-Online.tar.gz",
+      "extractOnly": [
+        "NX2Linux.nro"
+      ],
+      "target": "sdmc:/switch/NX2Linux",
+      "marker": "sdmc:/switch/NX2Linux/NX2Linux.nro",
+      "category": "app"
+    }
+  ]
+}

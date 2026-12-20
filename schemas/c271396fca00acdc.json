@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "from": "switch/Trishula.nro",
+      "to": "sdmc:/switch/Trishula.nro"
+    }
+  ]
+}

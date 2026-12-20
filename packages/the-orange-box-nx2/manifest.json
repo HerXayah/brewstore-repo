@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "the-orange-box-nx2",
+      "title": "The Orange Box",
+      "author": "Bryce4643",
+      "description": "Half-Life 2, Episode One, Episode Two and Team Fortress 2 launcher with an Orange Box style game-select menu for Switch 2. Requires your own game files. Installs the launcher NRO; get TheOrangeBoxNX2-menu.zip from the same release and extract it to sdmc:/switch/hl2_nx/menu/.",
+      "icon": "https://raw.githubusercontent.com/Bryce4643/TheOrangeBoxNX2/main/hl2_nx/icon.jpg",
+      "url": "https://github.com/Bryce4643/TheOrangeBoxNX2",
+      "release": "latest",
+      "asset": "hl2_nx2.nro",
+      "target": "sdmc:/switch/hl2_nx",
+      "marker": "sdmc:/switch/hl2_nx/hl2_nx2.nro",
+      "category": "game"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "murasama",
+      "title": "Murasama",
+      "author": "RAM-1EL",
+      "description": "Metal Gear Rising: Revengeance (Xbox 360) on Switch 2 for kaiHEN. Requires your own copy of the game; includes base, DLC and Vulkan builds.",
+      "icon": "https://raw.githubusercontent.com/RAM-1EL/murasama/main/switch2/icon.jpg",
+      "url": "https://github.com/RAM-1EL/murasama",
+      "release": "latest",
+      "assetTemplate": "Murasama-{version}.zip",
+      "stripPrefix": "switch/murasama/",
+      "target": "sdmc:/switch/murasama",
+      "marker": "sdmc:/switch/murasama/murasama.nro",
+      "category": "game"
+    }
+  ]
+}
