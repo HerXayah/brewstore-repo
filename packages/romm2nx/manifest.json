@@ -1,0 +1,15 @@
+{
+  "packages": [
+    {
+      "name": "romm2nx",
+      "title": "romM2NX",
+      "author": "porkchopkiller",
+      "description": "A RomM client for the jailbroken Nintendo Switch 2. Browse your RomM library on the console, download games straight to the SD card, and launch them in your emulators. Bring your own RomM server and legally obtained game files.",
+      "icon": "https://raw.githubusercontent.com/porkchopkilla/romM2NX-Switch2/main/icon.jpg",
+      "url": "https://github.com/porkchopkilla/romM2NX-Switch2",
+      "release": "latest",
+      "asset": "romM2NX.nro",
+      "category": "app"
+    }
+  ]
+}
