@@ -133,7 +133,7 @@ target `sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin` and always specify
 |---|---|
 | `kaihen-libs` | `sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json` |
 | `kaihen` | kaiHEN's `sdcard/` minus `hbmenu.nro`: `kaihen/bin/`, `kaihen/lib/`, `system.json`, OunceShell |
-| `okaihen` | okaiHEN's `ro/main` and `hen/main` into `sdmc:/kaihen/bin` |
+| `okaihen` | okaiHEN's `ro/`, `hen/`, `attach/` and `creport/` into `sdmc:/kaihen/bin` |
 | `hbmenu-official` | only `sdmc:/hbmenu.nro` from kaiHEN's zip (the stock ounce-hbmenu); not a system package |
 
 These only update the SD card. None writes `bootstrap.bin`: nothing on the

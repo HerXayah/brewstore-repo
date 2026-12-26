@@ -4,17 +4,17 @@
       "name": "okaihen",
       "title": "okaiHEN",
       "author": "Doofenshmirtz Homebrew Incorporated (Miella Selene)",
-      "description": "okaiHEN's RO, HEN, attach module, and built-in global VI2 overlay (notifications, HW monitor & Ultrahand/ovlloader) from its latest build. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so use okaiHEN's bootstrap.bin there too.",
+      "description": "okaiHEN's RO, HEN, attach module and crash reporter from its latest build. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so use okaiHEN's bootstrap.bin there too.",
       "icon": "https://raw.githubusercontent.com/HerXayah/brewstore-repo/main/packages/okaihen/icon.jpg",
       "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
       "release": "latest",
       "asset": "okaihen.zip",
       "target": "sdmc:/kaihen/bin",
       "extractOnly": [
-        "ro/main",
-        "hen/main",
-        "attach/subsdk",
-        "overlay/main"
+        "ro/",
+        "hen/",
+        "attach/",
+        "creport/"
       ],
       "system": true,
       "shortcut": false,
