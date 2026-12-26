@@ -5,7 +5,7 @@
       "title": "melonDS NX2",
       "author": "Clutch0011",
       "description": "Nintendo DS/DSi emulator for Switch 2 (kaiHEN), a port of melonDS 1.1: JIT, OpenGL renderer up to 4x, GBA slot, microphone, save states, cheats, 8 interface languages.",
-      "changelog": "4.0\n- Touch with the right stick: it moves a pointer over the touch screen, press it in to touch. On by default; Settings > Input\n- If you had set something to the right stick, the pointer starts off\n- The game list and Settings turn to portrait too, and lists glide on after a drag\n- Outlines with the OpenGL renderer (Settings > Display, off by default)\n- Motion Pack in the GBA slot: play Tony Hawk's Motion by tilting\n- Safer saves: files are replaced as a whole, and a save that cannot be written is told on the screen\n- Every settings category can be reset to its defaults\n- The Swap large screen hotkey is gone: use Sizing in the in-game menu > Display\n- Fixes: The World Ends with You froze in its opening credits, less crackling in slow scenes",
+      "changelog": "4.1\n- Golden Sun: Dark Dawn: the picture is no longer broken with the OpenGL renderer, and scenes with 3D on both screens run faster\n- The icons of DSi-enhanced games move in the game list and the in-game menu\n- OpenGL: a fade to or from black no longer shows old graphics for a moment\n- JIT: a game that changes its own code could read a wrong value and freeze",
       "icon": "https://raw.githubusercontent.com/Clutch0011/melonDS-NX2/main/res/switch2/icon.jpg",
       "banner_url": "https://raw.githubusercontent.com/Clutch0011/melonDS-NX2/main/res/switch2/banner.png",
       "url": "https://github.com/Clutch0011/melonDS-NX2",
