@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "nasgameshelf",
+      "title": "NAS Game Shelf",
+      "author": "bawanag",
+      "description": "Keep your Switch 2 homebrew game library (nx2-relink / nx2-flow) on a NAS and sync it to the SD card over LAN. Per-game placement (both sides, local only, or remote only), SMB 2/3 or FTP, and launch games straight from the shelf. Saves are read back and MD5-verified, never deleted without a verified copy. Runs entirely on the console; no PC needed. Manage only games you dumped or converted yourself.",
+      "icon": "https://raw.githubusercontent.com/bawanag/nas-game-shelf-switch2/main/icon.jpg",
+      "url": "https://github.com/bawanag/nas-game-shelf-switch2",
+      "category": "uti",
+      "release": "latest",
+      "asset": "nasgameshelf.nro",
+      "target": "sdmc:/switch/nasgameshelf",
+      "marker": "sdmc:/switch/nasgameshelf/nasgameshelf.nro"
+    }
+  ]
+}
