@@ -276,6 +276,11 @@ class HashTests(Base):
 
 
 class ValidationTests(Base):
+    def test_changelog_rejected(self):
+        with self.assertRaises(catalog.BuildError):
+            catalog.validate_package_source(package(changelog="1.0\n- notes"),
+                                            Path("packages/foo/manifest.json"))
+
     def test_library_packages(self):
         path = Path("packages/drako3d/manifest.json")
         lib = package("drako3d", asset="libdrako3d.so.1", target=catalog.LIBRARY_TARGET,

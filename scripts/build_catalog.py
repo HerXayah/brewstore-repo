@@ -827,6 +827,8 @@ def validate_package_source(package: Any, manifest_path: Path, *, allow_sensitiv
     name = package.get("name")
     if not isinstance(name, str) or not PACKAGE_NAME_RE.fullmatch(name):
         raise BuildError(f"invalid or missing package name: {name!r}")
+    if "changelog" in package:
+        raise BuildError(f"{name}: 'changelog' was removed from the manifest format")
     schema_layout = False
     if not resolved and "schema" in package:
         package = load_schema(package)
