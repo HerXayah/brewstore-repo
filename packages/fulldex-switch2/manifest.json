@@ -7,7 +7,6 @@
       "description": "Pokemon DS, GBA and 3DS launcher for Switch 2 with widescreen and 60 fps. Bring your own ROMs and put them in sdmc:/switch/pokemon-ds-wide/roms/; includes the FullDex 3DS player. This is the 1.9.3 prerelease build.",
       "icon": "https://github.com/InoriAizawa.png",
       "url": "https://github.com/InoriAizawa/fulldex_switch2",
-      "release": "prerelease",
       "prerelease": true,
       "asset": "pokemon-ds-wide-all-switch2.zip",
       "schema": "d99684c0c9ff8544",

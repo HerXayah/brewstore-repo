@@ -58,9 +58,9 @@ filename and `asset_stem` is that filename without its final extension.
 matching asset.
 
 `release: v1.2.3` pins that tag. Pinned packages do **not** auto-update in
-`build_catalog.py`; the scheduled bump workflow proposes a PR when a newer
-stable release exists. Merging that PR is the approval step. Pinned packages
-only update when that bump PR is merged.
+`build_catalog.py`; they only change when a maintainer edits the manifest.
+There is no automated bump flow: prefer `release: latest` unless a package
+must stay on an older build.
 
 ## Client limits
 

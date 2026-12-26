@@ -16,13 +16,11 @@ on:
       - "schemas/**"
       - "appids.json"
       - "scripts/build_catalog.py"
-      - "scripts/propose_bumps.py"
       - "tests/**"
       - ".github/workflows/catalog.yml"
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: brewstore-catalogue
@@ -74,6 +72,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/build_catalog.py
+      # The console skips entries its parser rejects without a word; check the
+      # generated catalogue with that same parser before publishing it.
+      - name: Check out brewstore
+        uses: actions/checkout@v4
+        with:
+          repository: HerXayah/brewstore
+          path: .brewstore
+      - name: Lint catalogue with brewstore's parser
+        run: |
+          make -C .brewstore/tools catalog_lint
+          .brewstore/tools/catalog_lint catalog.json
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
@@ -85,68 +94,3 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update catalog.json"
           git push
 
-  propose-bumps:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    needs: update
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-      - name: Configure git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Propose bumps
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          git fetch origin main
-          mapfile -t names < <(python3 -c 'import json,pathlib; names=[p["name"] for f in sorted(pathlib.Path("packages").glob("*/manifest.json")) for p in json.loads(f.read_text()).get("packages", []) if isinstance(p.get("name"), str) and str(p.get("release") or "latest").strip().lower() not in ("", "latest")]; print("\n".join(names), end="")')
-          for name in "${names[@]}"; do
-            if [ -z "$name" ]; then
-              continue
-            fi
-            git reset --hard origin/main
-            git clean -fd
-            python3 scripts/propose_bumps.py --only "$name" > /tmp/bump.json
-            if [ ! -s /tmp/bump.json ]; then
-              continue
-            fi
-            IFS=$'\t' read -r pkg old new asset sha url < <(python3 -c 'import json; d=json.load(open("/tmp/bump.json")); print("\t".join([d["name"], d["old"], d["new"], d["asset"], d["sha256"], d["release_url"]]))')
-            branch="bump/${pkg}-$(printf '%s' "$new" | tr '/' '-')"
-            existing_prs=$(gh pr list --head "$branch" --state all --json number --jq 'length')
-            if [ "$existing_prs" != "0" ]; then
-              echo "skip: PR for $branch already exists"
-              continue
-            fi
-            git checkout -B "$branch" origin/main
-            git add "packages/$pkg/manifest.json"
-            git commit -m "chore: bump $pkg to $new"
-            python3 scripts/build_catalog.py --validate-only
-            python3 scripts/build_catalog.py --strict --only "$pkg"
-            git push --force origin "$branch"
-            cat > /tmp/bump-body.md <<EOF
-          Pinned release bump for \`$pkg\`.
-          
-          - Old: \`$old\`
-          - New: \`$new\`
-          - Release: $url
-          - Asset: \`$asset\`
-          - SHA-256: \`$sha\`
-          
-          The catalogue is regenerated after merge.
-          EOF
-            gh pr create --base main --head "$branch" \
-              --title "chore: bump $pkg to $new" \
-              --body-file /tmp/bump-body.md
-          done

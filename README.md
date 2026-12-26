@@ -79,8 +79,9 @@ Use templates for asset names or archive prefixes that follow the release:
 and falls back to `asset` / `stripPrefix`.
 
 `release: latest` follows the newest stable release with a matching asset. A
-pinned value such as `"release": "v1.2.3"` only changes when a bump PR is
-reviewed and merged. Set `"prerelease": true` to allow prereleases, and
+pinned value such as `"release": "v1.2.3"` stays there until a maintainer
+edits the manifest; prefer `latest` unless a package must stay on an older
+build. Set `"prerelease": true` to allow prereleases, and
 `"rehash": true` to force a fresh asset download during hashing.
 
 See [docs/CATALOG.md](docs/CATALOG.md) for templates, client limits, sensitive
