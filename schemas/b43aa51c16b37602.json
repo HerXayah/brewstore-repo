@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "from": "subsdk2",
+      "to": "sdmc:/kaihen/contents/0400f2c0115b6000/exefs/subsdk2"
+    }
+  ]
+}

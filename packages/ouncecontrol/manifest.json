@@ -1,0 +1,23 @@
+{
+  "packages": [
+    {
+      "name": "ouncecontrol",
+      "title": "OunceControl",
+      "author": "rushinzz",
+      "description": "Use PS5, PS4, PS3, Xbox, Steam, Stadia, 8BitDo and other USB or Bluetooth controllers on Switch 2 with kaiHEN: up to 4 controllers, motion controls, remapping and an on-console setup app. Requires the latest kaiHEN release.",
+      "icon": "https://github.com/rushinzz.png",
+      "url": "https://github.com/rushinzz/OunceControl",
+      "release": "latest",
+      "asset": "OunceControl-kaiHEN.zip",
+      "extractOnly": [
+        "switch/ounce-control.nro",
+        "kaihen/plugins/ounce-control.nso",
+        "kaihen/preload/libounce_control_rumble.so"
+      ],
+      "target": "sdmc:/",
+      "marker": "sdmc:/switch/ounce-control.nro",
+      "allowUnsafeTarget": true,
+      "category": "sys"
+    }
+  ]
+}

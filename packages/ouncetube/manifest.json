@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "ouncetube",
+      "title": "OunceTube",
+      "author": "nyathea",
+      "description": "YouTube TV client for Switch 2 (kaiHEN) built on YouTube's Cobalt 25 LTS and Starboard: up to 4K docked, voice search, and optional TizenTube-based OunceTube Injector support. Not made or endorsed by Google or Nintendo.",
+      "icon": "https://github.com/nyathea.png",
+      "url": "https://github.com/nyathea/ouncetube",
+      "release": "v0.13",
+      "assetTemplate": "ouncetube-{version}.zip",
+      "stripPrefix": "switch/ouncetube/",
+      "target": "sdmc:/switch/ouncetube",
+      "marker": "sdmc:/switch/ouncetube/ouncetube.nro",
+      "category": "app"
+    }
+  ]
+}

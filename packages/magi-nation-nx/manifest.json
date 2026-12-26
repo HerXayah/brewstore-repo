@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "magi-nation-nx",
+      "title": "Magi Nation NX",
+      "author": "BelmontSlayer",
+      "description": "Unofficial port of the Game Boy Color RPG Magi Nation to Switch 2 with widescreen, screen filters, save states and a warp/debug room. Requires your own legal .gbc or .zip backup in sdmc:/switch/Magi-Nation-NX2/.",
+      "icon": "https://github.com/BelmontSlayer.png",
+      "url": "https://github.com/BelmontSlayer/Magi-Nation-NX",
+      "release": "latest",
+      "asset": "Magi-Nation-NX2.zip",
+      "stripPrefix": "switch/Magi-Nation-NX2/",
+      "target": "sdmc:/switch/Magi-Nation-NX2",
+      "marker": "sdmc:/switch/Magi-Nation-NX2/Magi-Nation-NX2.nro",
+      "category": "game"
+    }
+  ]
+}

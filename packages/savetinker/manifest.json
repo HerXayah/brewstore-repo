@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "savetinker",
+      "title": "SaveTinker",
+      "author": "mrissaoussama",
+      "description": "Universal save editor for Switch, Switch 2, 3DS and PC. Installs the Switch 2 build; each game is handled by a Lua editor installed from a repository or by hand.",
+      "icon": "https://github.com/mrissaoussama.png",
+      "url": "https://github.com/mrissaoussama/SaveTinker",
+      "release": "latest",
+      "asset": "SaveTinker-switch2.nro",
+      "schema": "a421e14120eb58c5",
+      "marker": "sdmc:/switch/SaveTinker/SaveTinker.nro",
+      "category": "uti"
+    }
+  ]
+}

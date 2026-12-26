@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "game-key-card-placeholder-installer",
+      "title": "Game-Key Card Placeholder Installer",
+      "author": "Kupie",
+      "description": "Registers an inserted Switch 2 game-key card's real Application key as a blank HOME menu placeholder so the game-key card fork of Local Update Tool can receive its update. No base game content is installed; creates a persistent HOME menu record. Tested with Pokopia; hold ZR+X to undo while the card is inserted.",
+      "icon": "https://github.com/Kupie.png",
+      "url": "https://github.com/Kupie/game-key-card-placeholder-installer",
+      "release": "latest",
+      "asset": "game-key-card-placeholder-installer.nro",
+      "target": "sdmc:/switch/game-key-card-placeholder-installer",
+      "marker": "sdmc:/switch/game-key-card-placeholder-installer/game-key-card-placeholder-installer.nro",
+      "category": "uti"
+    }
+  ]
+}

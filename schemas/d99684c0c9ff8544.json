@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "switch/pokemon-ds-wide/",
+      "to": "sdmc:/switch/pokemon-ds-wide/"
+    },
+    {
+      "from": "switch/fulldex-3ds-player/",
+      "to": "sdmc:/switch/fulldex-3ds-player/"
+    }
+  ]
+}

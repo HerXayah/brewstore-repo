@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "link-notes",
+      "title": "Link Notes",
+      "author": "thefriendlyhedgehog",
+      "description": "Local offline companion bridge for Zelda: Tears of the Kingdom - Switch 2 Edition. Installs subsdk2, the LayeredFS bridge that unlocks in-game ZELDA NOTES over LAN; needs the Android companion app or local server from the same release, TOTK S2 Edition and Nintendo servers blocked. The optional nearest-chests.ovl overlay is a separate release asset.",
+      "icon": "https://github.com/thefriendlyhedgehog.png",
+      "url": "https://github.com/thefriendlyhedgehog/link-notes",
+      "release": "latest",
+      "asset": "subsdk2",
+      "schema": "b43aa51c16b37602",
+      "marker": "sdmc:/kaihen/contents/0400f2c0115b6000/exefs/subsdk2",
+      "category": "sys"
+    }
+  ]
+}

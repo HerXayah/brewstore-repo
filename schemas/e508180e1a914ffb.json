@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "kaihen/plugins/",
+      "to": "sdmc:/kaihen/plugins/"
+    },
+    {
+      "from": "switch/nx2-imgui-demo.nro",
+      "to": "sdmc:/switch/nx2-imgui-demo.nro"
+    }
+  ]
+}

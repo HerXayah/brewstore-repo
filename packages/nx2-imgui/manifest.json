@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "nx2-imgui",
+      "title": "nx2-imgui",
+      "author": "capibawa",
+      "description": "Dear ImGui backends and overlay for Switch 2 homebrew: overlay plugins (FPS, cheats, mods, FTP, plugins), ImGui demo app and game-mod support. Needs kaiHEN from December 19, 2026 or newer built from source; remove Ultrahand/other overlays first as they do not work together.",
+      "icon": "https://github.com/capibawa.png",
+      "url": "https://github.com/capibawa/nx2-imgui",
+      "release": "latest",
+      "assetTemplate": "nx2-imgui-{release_tag}.zip",
+      "schema": "e508180e1a914ffb",
+      "marker": "sdmc:/kaihen/plugins/nx2-imgui.nso",
+      "category": "sys"
+    }
+  ]
+}

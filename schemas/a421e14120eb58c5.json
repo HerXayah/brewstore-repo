@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "from": "SaveTinker-switch2.nro",
+      "to": "sdmc:/switch/SaveTinker/SaveTinker.nro"
+    }
+  ]
+}

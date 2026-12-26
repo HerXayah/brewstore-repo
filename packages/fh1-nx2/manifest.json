@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "fh1-nx2",
+      "title": "FH1-nx2",
+      "author": "HDErick",
+      "description": "Unofficial Switch 2 build of the Forza Horizon 1 static recompilation FH1-nx, using drako3d. Work in progress; requires your own USA retail disc files in sdmc:/switch/fh1-nx2/game_root/ and launching in full application mode.",
+      "icon": "https://github.com/HDErick.png",
+      "url": "https://github.com/HDErick/fh1-nx2",
+      "release": "latest",
+      "asset": "fh1-nx2.zip",
+      "stripPrefix": "fh1-nx2/",
+      "target": "sdmc:/switch/fh1-nx2",
+      "marker": "sdmc:/switch/fh1-nx2/fh1-nx2.nro",
+      "category": "game"
+    }
+  ]
+}
