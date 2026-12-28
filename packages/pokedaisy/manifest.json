@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "pokedaisy",
+      "title": "PokeDaisy",
+      "author": "ffsmusher",
+      "description": "Unofficial PokeDaisy port for Switch 2",
+      "url": "https://github.com/ffsmusher/pokedaisy-switch2",
+      "release": "latest",
+      "asset": "pokedaisy.nro",
+      "version": "1.7.2-nx2-13",
+      "target": "sdmc:/switch/pokedaisy",
+      "category": "game"
+    }
+  ]
+}
