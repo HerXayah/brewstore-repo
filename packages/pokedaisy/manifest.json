@@ -4,7 +4,7 @@
       "name": "pokedaisy",
       "title": "PokeDaisy",
       "author": "ffsmusher",
-      "description": "Unofficial Switch 2 port of PokeDaisy by Lidor Itzhari for Game Boy, Game Boy Color, Game Boy Advance and Nintendo DS games. ROMs not included.",
+      "description": "Unofficial PokeDaisy port for Switch 2",
       "url": "https://github.com/ffsmusher/pokedaisy-switch2",
       "release": "latest",
       "asset": "pokedaisy.nro",
