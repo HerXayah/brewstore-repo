@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "kaihen/plugins/warmswitch-daemon/",
+      "to": "sdmc:/kaihen/plugins/warmswitch-daemon/"
+    },
+    {
+      "from": "switch/warmswitch/",
+      "to": "sdmc:/switch/warmswitch/"
+    }
+  ]
+}

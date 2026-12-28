@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "warmswitch",
+      "title": "WarmSwitch",
+      "author": "habs",
+      "description": "Night Light for Switch 2: a warm/dim tint over HOME and games with 16 temperature presets (config app included). Steps aside for lock screen, quick settings, power menu and volume changes.",
+      "icon": "https://raw.githubusercontent.com/hpr/warmswitch/main/docs/icon.png",
+      "url": "https://github.com/hpr/warmswitch",
+      "release": "latest",
+      "assetTemplate": "warmswitch-{release_tag}.zip",
+      "marker": "sdmc:/kaihen/plugins/warmswitch-daemon/warmswitch-daemon.nso",
+      "category": "app",
+      "shortcut": true,
+      "schema": "69ee066003c30790"
+    }
+  ]
+}
