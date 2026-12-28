@@ -4,13 +4,15 @@
       "name": "pokedaisy",
       "title": "PokeDaisy",
       "author": "ffsmusher",
-      "description": "Unofficial PokeDaisy port for Switch 2",
+      "description": "Unofficial Switch 2 port of PokeDaisy by Lidor Itzhari for Game Boy, Game Boy Color, Game Boy Advance and Nintendo DS games. ROMs not included.",
       "url": "https://github.com/ffsmusher/pokedaisy-switch2",
       "release": "latest",
       "asset": "pokedaisy.nro",
-      "version": "1.7.2-nx2-13",
       "target": "sdmc:/switch/pokedaisy",
-      "category": "game"
+      "marker": "sdmc:/switch/pokedaisy/pokedaisy.nro",
+      "category": "app",
+      "icon": "https://raw.githubusercontent.com/ffsmusher/pokedaisy-switch2/main/assets/brewstore/icon.png",
+      "banner_url": "https://raw.githubusercontent.com/ffsmusher/pokedaisy-switch2/main/assets/brewstore/banner.png"
     }
   ]
 }
