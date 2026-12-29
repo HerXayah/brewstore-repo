@@ -1,0 +1,15 @@
+{
+  "packages": [
+    {
+      "name": "model3nx2",
+      "title": "Model3NX2",
+      "author": "porkchopkiller",
+      "description": "A Sega Model 3 and Model 2 arcade emulator for the jailbroken Nintendo Switch 2, based on Supermodel and SuperModel NX. Gyro and Joy-Con mouse aiming, rumble in racing games, and two linked cabinets over GameShare (ban risk, see the README). Bring your own legally obtained game files.",
+      "icon": "https://raw.githubusercontent.com/porkchopkilla/Model3-NX2/main/Switch2/icon.jpg",
+      "url": "https://github.com/porkchopkilla/Model3-NX2",
+      "release": "latest",
+      "asset": "model3nx2.nro",
+      "category": "app"
+    }
+  ]
+}
