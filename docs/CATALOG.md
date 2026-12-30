@@ -17,7 +17,7 @@ Common optional fields:
 | `category` | Store category: `uti`, `app`, `game` (games, ports and recomps) or `sys` (kaiHEN, libraries, plugins). Defaults to `sys` for `system`/`provides` packages, otherwise `app`. |
 | `version` | Displayed/installed-version hint; the build replaces it with the resolved release version. |
 | `release` | `latest` (default) auto-updates; any other value pins that tag. |
-| `asset` | Static asset filename or suffix hint (also supports templates). |
+| `asset` | Static asset filename or suffix hint (also supports templates). Without `asset` or `assetTemplate`, the build takes the release's first `.nro`, else its first archive. |
 | `assetTemplate` | Asset filename template preferred over `asset`: `{release_tag}`, `{tag}`, `{version}`. |
 | `stripPrefix` | Static archive prefix to strip (also supports templates). |
 | `stripPrefixTemplate` | Archive prefix template preferred over `stripPrefix`; also supports `{asset}` and `{asset_stem}`. |
@@ -32,7 +32,7 @@ Common optional fields:
 | `allowUnsafeTarget` | Maintainer-only opt-in for sensitive targets. |
 | `branch` | README fallback branch. |
 | `extractOnly` | Archive paths (after `stripPrefix`) to install; everything else in the archive is skipped. A path ending in `/` takes that folder. |
-| `system` | Only for kaiHEN's own packages (`kaihen-libs`, `kaihen`, `okaihen`); see [kaiHEN's libraries](#kaihens-libraries). |
+| `system` | Only for kaiHEN's own packages (`kaihen-libs`, `kaihen`, `kaihen-bootstrap`, `okaihen`); see [kaiHEN's libraries](#kaihens-libraries). |
 | `provides` | Library packages only: the shared libraries (`libfoo.so.1`) the package installs into `sdmc:/kaihen/lib`. See [Library packages](#library-packages). |
 | `schema` | Package's 16-hex APPID referencing `schemas/<APPID>.json` for multi-path `files` layouts and/or APPID `depends` (installed/updated to latest alongside the package). |
 
@@ -120,7 +120,7 @@ archive extracted into `sdmc:/kaihen/lib` (use `stripPrefix` for a
 ### kaiHEN's libraries
 
 `kaihen-libs` keeps kaiHEN's own libraries current from kaiHEN's latest
-release: it downloads `kaiHEN-<tag>.zip` and, with `stripPrefix`
+release: it downloads the release's zip and, with `stripPrefix`
 `sdcard/kaihen/` and `extractOnly` `["lib/", "system.json"]`, installs only
 `sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json`.
 
@@ -133,14 +133,25 @@ target `sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin` and always specify
 |---|---|
 | `kaihen-libs` | `sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json` |
 | `kaihen` | kaiHEN's `sdcard/` minus `hbmenu.nro`: `kaihen/bin/`, `kaihen/lib/`, `system.json`, OunceShell |
+| `kaihen-bootstrap` | `bootstrap.bin` from the root of kaiHEN's zip into `sdmc:/kaihen/bin` |
 | `okaihen` | okaiHEN's `ro/`, `hen/`, `attach/` and `creport/` into `sdmc:/kaihen/bin` |
 | `hbmenu-official` | only `sdmc:/hbmenu.nro` from kaiHEN's zip (the stock ounce-hbmenu); not a system package |
 
-These only update the SD card. None writes `bootstrap.bin`: nothing on the
-console reads it. The PC launcher reads its own `bootstrap.bin` and copies its
-own kaiHEN to the SD card on every run, so the launcher's kaiHEN folder must be
-updated too. Brewstore shows a warning before installing `kaihen` or `okaihen`
-that the user can mute.
+The four packages that follow kaiHEN's releases set no `asset` or
+`assetTemplate`: the zip's name has changed between releases
+(`kaiHEN-20261201.1.zip`, `kaihen_1_0_0.zip`), and it is the only zip in each.
+
+Autoloaders that start kaiHEN from the SD card read
+`/kaihen/bin/bootstrap.bin`. kaiHEN 1.0.0 has that file at the zip's root,
+outside the `sdcard/` that `kaihen` takes, so `kaihen-bootstrap` installs it and
+`kaihen`'s schema depends on it. `kaihen-bootstrap` has no `marker` on purpose:
+a release that has the file only in `sdcard/kaihen/bin/` then still installs,
+with `kaihen` bringing the file, and `kaihen-bootstrap` can be dropped.
+
+These only update the SD card. The PC launcher reads its own `bootstrap.bin`
+and copies its own kaiHEN to the SD card on every run, so the launcher's kaiHEN
+folder must be updated too. Brewstore shows a warning
+before installing `kaihen` or `okaihen` that the user can mute.
 
 `hbmenu-official` and a custom hbmenu package both use the marker
 `sdmc:/hbmenu.nro`, so either one shows as installed and installing one

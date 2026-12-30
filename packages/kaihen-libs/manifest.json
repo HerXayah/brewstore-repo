@@ -7,7 +7,6 @@
       "description": "The shared libraries that dynamically linked apps use (libounce, libstdc++, OunceVK's Vulkan and OpenGL), from the latest kaiHEN release. Installs only sdmc:/kaihen/lib and system.json; kaiHEN itself is not changed.",
       "url": "https://github.com/ouncebrew/kaihen",
       "release": "latest",
-      "assetTemplate": "kaiHEN-{release_tag}.zip",
       "target": "sdmc:/kaihen",
       "stripPrefix": "sdcard/kaihen/",
       "extractOnly": [

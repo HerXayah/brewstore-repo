@@ -121,6 +121,21 @@ class ReleaseSelectionTests(Base):
         self.assertEqual(tag, "v1")
         self.assertIn("newest release has no matching asset", note)
 
+    def test_no_hint_follows_renamed_zip(self):
+        # kaiHEN's zip was renamed between releases; its packages set no hint.
+        new = release("1.0.0", assets=[asset("kaihen_1_0_0.zip")])
+        old = release("20261201.1", assets=[
+            asset("libkaihen-20261201.1-1-any.pkg.tar.zst"),
+            asset("libkaihen-20261201.1-1-any.pkg.tar.zst.sha256"),
+            asset("kaiHEN-20261201.1.zip"),
+        ])
+        for releases, name in (([new, old], "kaihen_1_0_0.zip"), ([old], "kaiHEN-20261201.1.zip")):
+            source = package()
+            source.pop("asset", None)
+            _, selected, _, _, note = catalog.choose_release("github", releases, source)
+            self.assertEqual(selected["name"], name)
+            self.assertIsNone(note)
+
     def test_release_prefix_filters_other_build_lines(self):
         releases = [
             release("nx-v2", assets=[asset("foo.nro")]),
@@ -302,7 +317,7 @@ class ValidationTests(Base):
         self.write_manifest(
             "kaihen-libs",
             [package("kaihen-libs", url="https://github.com/ouncebrew/kaihen",
-                     assetTemplate="kaiHEN-{release_tag}.zip", target=catalog.SYSTEM_TARGET,
+                     target=catalog.SYSTEM_TARGET,
                      stripPrefix="sdcard/kaihen/", extractOnly=["lib/", "system.json"],
                      provides=["libounce.so.1"], system=True)],
         )
@@ -318,7 +333,7 @@ class ValidationTests(Base):
     def test_system_package(self):
         path = Path("packages/kaihen-libs/manifest.json")
         system = package("kaihen-libs", url="https://github.com/ouncebrew/kaihen",
-                         assetTemplate="kaiHEN-{release_tag}.zip", target=catalog.SYSTEM_TARGET,
+                         target=catalog.SYSTEM_TARGET,
                          stripPrefix="sdcard/kaihen/", extractOnly=["lib/", "system.json"],
                          provides=["libounce.so.1", "libstdc++.so.6"], system=True)
         catalog.validate_package_source(system, path)
@@ -334,7 +349,7 @@ class ValidationTests(Base):
 
     def test_kaihen_release_packages(self):
         kaihen = package("kaihen", url="https://github.com/ouncebrew/kaihen",
-                         assetTemplate="kaiHEN-{release_tag}.zip", target="sdmc:/",
+                         target="sdmc:/",
                          allowUnsafeTarget=True, marker="sdmc:/kaihen/bin/hen/main",
                          stripPrefix="sdcard/", system=True,
                          extractOnly=["kaihen/bin/", "kaihen/lib/", "kaihen/system.json",

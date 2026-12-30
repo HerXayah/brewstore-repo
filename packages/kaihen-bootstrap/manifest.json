@@ -1,0 +1,19 @@
+{
+  "packages": [
+    {
+      "name": "kaihen-bootstrap",
+      "title": "kaiHEN bootstrap",
+      "author": "ouncebrew",
+      "description": "bootstrap.bin from the latest kaiHEN release, in sdmc:/kaihen/bin, where autoloaders that start kaiHEN from the SD card (Civ VII, Seedsow) read it. Installing kaiHEN installs it too.",
+      "url": "https://github.com/ouncebrew/kaihen",
+      "release": "latest",
+      "target": "sdmc:/kaihen/bin",
+      "extractOnly": [
+        "bootstrap.bin"
+      ],
+      "system": true,
+      "shortcut": false,
+      "category": "sys"
+    }
+  ]
+}

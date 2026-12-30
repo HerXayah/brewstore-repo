@@ -7,7 +7,6 @@
       "description": "The stock ounce-hbmenu from the latest kaiHEN release, in place of a custom hbmenu. It updates when kaiHEN does.",
       "url": "https://github.com/ouncebrew/kaihen",
       "release": "latest",
-      "assetTemplate": "kaiHEN-{release_tag}.zip",
       "target": "sdmc:/",
       "allowUnsafeTarget": true,
       "stripPrefix": "sdcard/",
