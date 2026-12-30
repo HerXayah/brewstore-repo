@@ -107,7 +107,7 @@ targets and the output contract.
 `hbmenu` (custom) and `hbmenu-official` (the stock ounce-hbmenu from the
 latest kaiHEN release) both install `sdmc:/hbmenu.nro`.
 
-[packages.example.json](packages.example.json) shows every field with a
+[packages.example.json](examples/packages.example.json) shows every field with a
 comment.
 
 ## Install layout
@@ -148,7 +148,7 @@ schema lives at `schemas/<APPID>.json` and the manifest references it with
 #### Schema format (`schemas/<APPID>.json`)
 
 A schema is a JSON object with `"files"`, `"depends"`, or both (no other keys;
-see [schema.example.json](schema.example.json)):
+see [schema.example.json](examples/schema.example.json)):
 
 ```json
 {
