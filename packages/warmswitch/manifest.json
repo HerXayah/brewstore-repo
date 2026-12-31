@@ -4,7 +4,7 @@
       "name": "warmswitch",
       "title": "WarmSwitch",
       "author": "habs",
-      "description": "Red-shift color temperature adjustment (aka Night Light, Night Mode, Night Shift) for Switch 2. Reduces blue light which can help with eye strain or post-concussive symptoms. Requires Ultrahand Overlay (Switch 2 build): open WarmSwitch from the Ultrahand menu, adjust warmth, and apply the tint over your game.",
+      "description": "Ultrahand overlay for red-shift color temperature adjustment (aka Night Light, Night Mode, Night Shift) for Switch 2. Reduces blue light which can help with eye strain or post-concussive symptoms. Requires Ultrahand (https://github.com/ppkantorski/Ultrahand-Overlay).",
       "icon": "https://raw.githubusercontent.com/hpr/warmswitch/main/docs/icon.png",
       "url": "https://github.com/hpr/warmswitch",
       "release": "latest",
