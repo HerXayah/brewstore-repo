@@ -1,0 +1,18 @@
+{
+  "packages": [
+    {
+      "name": "fnf-vslice",
+      "title": "Friday Night Funkin' V-Slice",
+      "author": "leleletus, The Funkin' Crew",
+      "description": "Friday Night Funkin' V-Slice 0.8.7 for Switch 2 (unofficial port): every week, Weekend 1, Erect and Pico mixes, Freeplay, cutscenes and V-Slice mods. Contains no game assets: the first launch downloads the official files (about 734 MB) from The Funkin' Crew's GitHub.",
+      "icon": "https://raw.githubusercontent.com/leleletus/Funkin/nx-develop/tools/nx-tools/branding/icon.png",
+      "banner_url": "https://raw.githubusercontent.com/leleletus/Funkin/nx-develop/tools/nx-tools/store/screen.png",
+      "url": "https://github.com/leleletus/Funkin",
+      "release": "latest",
+      "asset": "Funkin-Switch2.nro",
+      "target": "sdmc:/switch/Friday-Night-Funkin",
+      "marker": "sdmc:/switch/Friday-Night-Funkin/Funkin-Switch2.nro",
+      "category": "game"
+    }
+  ]
+}
