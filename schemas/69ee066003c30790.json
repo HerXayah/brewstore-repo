@@ -1,12 +1,8 @@
 {
   "files": [
     {
-      "from": "kaihen/plugins/warmswitch-daemon/",
-      "to": "sdmc:/kaihen/plugins/warmswitch-daemon/"
-    },
-    {
-      "from": "switch/warmswitch/",
-      "to": "sdmc:/switch/warmswitch/"
+      "from": "switch/.overlays/warmswitch.ovl",
+      "to": "sdmc:/switch/.overlays/warmswitch.ovl"
     }
   ]
 }
