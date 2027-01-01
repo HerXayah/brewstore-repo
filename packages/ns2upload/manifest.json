@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "ns2upload",
+      "title": "NS2Upload",
+      "author": "phantomptr",
+      "description": "A time machine for your Switch 2: backs up your saves and your whole homebrew setup to your computer over your home network and keeps older versions, so that you can put back the one that worked. The TV shows which games saved since the last backup. The connection is encrypted and paired with a code. Needs NS2Upload on a computer too (Windows, macOS or Linux): ns2upload.phantomptr.com",
+      "icon": "https://raw.githubusercontent.com/phantomptr/ns2upload/main/helper/icon.jpg",
+      "url": "https://github.com/phantomptr/ns2upload",
+      "category": "uti",
+      "release": "latest",
+      "asset": "ns2upload.nro",
+      "target": "sdmc:/switch",
+      "marker": "sdmc:/switch/ns2upload.nro"
+    }
+  ]
+}
