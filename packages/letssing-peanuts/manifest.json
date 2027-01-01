@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "letssing-peanuts",
+      "title": "Let's Sing (peanuts)",
+      "author": "leleletus",
+      "description": "Unofficial Switch 2 app that runs your own copy of Let's Sing 2026. Requires your own game data. The app shows how to prepare it on a PC.",
+      "icon": "https://raw.githubusercontent.com/leleletus/letssing-port/master/store/icon.jpg",
+      "url": "https://github.com/leleletus/letssing-port",
+      "category": "game",
+      "release": "latest",
+      "asset": "LetsSing-Peanuts.nro",
+      "target": "sdmc:/switch/peanuts",
+      "marker": "sdmc:/switch/peanuts/LetsSing-Peanuts.nro"
+    }
+  ]
+}
