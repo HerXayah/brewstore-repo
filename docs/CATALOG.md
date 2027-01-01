@@ -134,7 +134,8 @@ target `sdmc:/`, `sdmc:/kaihen` or `sdmc:/kaihen/bin` and always specify
 | `kaihen-libs` | `sdmc:/kaihen/lib` and `sdmc:/kaihen/system.json` |
 | `kaihen` | kaiHEN's `sdcard/` minus `hbmenu.nro`: `kaihen/bin/`, `kaihen/lib/`, `system.json`, OunceShell |
 | `kaihen-bootstrap` | `bootstrap.bin` from the root of kaiHEN's zip into `sdmc:/kaihen/bin` |
-| `okaihen` | okaiHEN's `ro/`, `hen/`, `attach/` and `creport/` into `sdmc:/kaihen/bin` |
+| `okaihen-bootstrap` | okaiHEN's own `bootstrap.bin` from the root of its zip into `sdmc:/kaihen/bin` |
+| `okaihen` | okaiHEN's `ro/`, `hen/`, `attach/` and `creport/` into `sdmc:/kaihen/bin`, plus okaiHEN's bootstrap through its `okaihen-bootstrap` dependency |
 | `hbmenu-official` | only `sdmc:/hbmenu.nro` from kaiHEN's zip (the stock ounce-hbmenu); not a system package |
 
 The four packages that follow kaiHEN's releases set no `asset` or
@@ -144,7 +145,9 @@ The four packages that follow kaiHEN's releases set no `asset` or
 Autoloaders that start kaiHEN from the SD card read
 `/kaihen/bin/bootstrap.bin`. kaiHEN 1.0.0 has that file at the zip's root,
 outside the `sdcard/` that `kaihen` takes, so `kaihen-bootstrap` installs it and
-`kaihen`'s schema depends on it. `kaihen-bootstrap` has no `marker` on purpose:
+`kaihen`'s schema depends on it; okaiHEN's bootstrap differs from the official
+one, so `okaihen`'s schema depends on `okaihen-bootstrap` instead.
+`kaihen-bootstrap` has no `marker` on purpose:
 a release that has the file only in `sdcard/kaihen/bin/` then still installs,
 with `kaihen` bringing the file, and `kaihen-bootstrap` can be dropped.
 

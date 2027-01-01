@@ -1,0 +1,20 @@
+{
+  "packages": [
+    {
+      "name": "okaihen-bootstrap",
+      "title": "okaiHEN bootstrap",
+      "author": "Doofenshmirtz Homebrew Incorporated (Miella Selene)",
+      "description": "okaiHEN's own bootstrap.bin from its latest build, in sdmc:/kaihen/bin, where autoloaders that start kaiHEN from the SD card (Civ VII, Seedsow) read it. It differs from the official kaiHEN bootstrap, so okaiHEN installs bring this one, not kaihen-bootstrap's. Installing okaiHEN installs it too.",
+      "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
+      "release": "latest",
+      "asset": "okaihen.zip",
+      "target": "sdmc:/kaihen/bin",
+      "extractOnly": [
+        "bootstrap.bin"
+      ],
+      "system": true,
+      "shortcut": false,
+      "category": "sys"
+    }
+  ]
+}

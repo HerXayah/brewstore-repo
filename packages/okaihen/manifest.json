@@ -4,7 +4,7 @@
       "name": "okaihen",
       "title": "okaiHEN",
       "author": "Doofenshmirtz Homebrew Incorporated (Miella Selene)",
-      "description": "okaiHEN's RO, HEN, attach module and crash reporter from its latest build. The PC launcher copies its own kaiHEN to the SD card on every run and keeps bootstrap.bin on the PC, so use okaiHEN's bootstrap.bin there too.",
+      "description": "okaiHEN's RO, HEN, attach module and crash reporter from its latest build. Installing it also installs okaiHEN's own bootstrap.bin for autoloaders (it differs from the official kaiHEN one). The PC launcher copies its own kaiHEN to the SD card on every run and uses okaiHEN's bootstrap.bin from its own folder; update the launcher's kaiHEN folder too.",
       "icon": "https://raw.githubusercontent.com/HerXayah/brewstore-repo/main/packages/okaihen/icon.jpg",
       "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/okaihen",
       "release": "latest",
