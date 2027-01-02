@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "ouncerpc-v2",
+      "title": "OunceRPC V2",
+      "author": "DaanVanHorssen",
+      "description": "Discord Rich Presence for Switch 2 on kaiHEN 1.0.0. This installs the Switch plugin only. The PC part (Vencord plugin and auto-repair) is in the release zip on GitHub and is required.",
+      "icon": "https://raw.githubusercontent.com/DaanVanHorssen/ouncerpc-v2/main/banner.png",
+      "url": "https://github.com/DaanVanHorssen/ouncerpc-v2",
+      "category": "sys",
+      "release": "latest",
+      "asset": "ouncerpc.nso",
+      "target": "sdmc:/kaihen/plugins/ouncerpc"
+    }
+  ]
+}
