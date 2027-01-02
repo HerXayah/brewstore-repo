@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "kaihen-tools-english",
+      "title": "kaiHEN Tools (English)",
+      "author": "DaanVanHorssen",
+      "description": "English fork of kaiHEN Tools. Ultrahand overlay to view, start, stop and restart kaiHEN plugins on Switch 2. Requires kaiHEN 1.0.0 and Ultrahand.",
+      "icon": "https://raw.githubusercontent.com/DaanVanHorssen/kaihen-tools-english/main/banner.png",
+      "url": "https://github.com/DaanVanHorssen/kaihen-tools-english",
+      "category": "sys",
+      "release": "latest",
+      "asset": "kaihen-tools.ovl",
+      "target": "sdmc:/switch/.overlays"
+    }
+  ]
+}
