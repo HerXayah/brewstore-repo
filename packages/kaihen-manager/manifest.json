@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "name": "kaihen-manager",
+      "title": "KaiHEN Manager",
+      "author": "kusan-reveur",
+      "description": "Updates kaiHEN or switches to a fork or another version, with backups to go back to. Installs, updates, starts and stops plugins, and shows whether Nintendo's blacklist blocks the game that starts your kaiHEN. Beta, not affiliated with kaiHEN.",
+      "icon": "https://raw.githubusercontent.com/kusan-reveur/kaihen-manager/main/icon.jpg",
+      "url": "https://github.com/kusan-reveur/kaihen-manager",
+      "release": "latest",
+      "asset": "kaihen-manager.nro",
+      "target": "sdmc:/switch",
+      "marker": "sdmc:/switch/kaihen-manager.nro",
+      "category": "uti"
+    }
+  ]
+}
